@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Duyệt Giáo Án – Wiky Spaces</title>
+<script>try{var _t=localStorage.getItem('wiky-theme')||localStorage.getItem('mn_theme');if(!_t)_t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.classList.toggle('dark',_t==='dark');document.documentElement.dataset.theme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js"></script>
+<style>
+:root{color-scheme:light;--w:15,23,42;--ink:#0f172a;--fg:#1d1d1f;--soft:#475569;--mut:#64748b;--blue:#0f172a;--blue2:#1e293b;--bg:#eef2f6;--pri:#0f172a;--on:#ffffff;--line:rgba(15,23,42,.13);--glass:rgba(255,255,255,.88);--glass2:rgba(255,255,255,.97);--field:#ffffff;--tint:rgba(15,23,42,.05);--green:#16a34a;--red:#dc2626;--shadow:0 14px 36px -18px rgba(15,23,42,.22);--ease:cubic-bezier(.32,.72,0,1);--ibg:linear-gradient(150deg,#ffffff,#e2e8f0);--ish:0 8px 20px rgba(15,23,42,.12)}
+.dark,:root[data-theme=dark]{color-scheme:dark;--w:255,255,255;--ink:#f5f5f7;--fg:#f5f5f7;--soft:#d2d2d7;--mut:#8e8e93;--blue:#f5f5f7;--blue2:#f5f5f7;--bg:#000;--pri:#fff;--on:#000;--line:rgba(255,255,255,.12);--glass:rgba(22,22,24,.64);--glass2:rgba(20,20,22,.94);--field:rgba(255,255,255,.05);--tint:rgba(255,255,255,.06);--green:#30d158;--red:#ff453a;--shadow:0 20px 50px -20px rgba(0,0,0,.85);--ibg:linear-gradient(150deg,#48484c,#141416 70%);--ish:0 8px 22px rgba(0,0,0,.6)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font:400 15px/1.55 'Be Vietnam Pro',-apple-system,'SF Pro Display',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;margin:0;overflow-x:hidden}
+body.in-app{height:100vh;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 60% 42% at 50% -6%,rgba(var(--w),.15),transparent 70%),linear-gradient(rgba(var(--w),.045) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(var(--w),.045) 1px,transparent 1px) 0 0/72px 72px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 78%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:-1}
+.orb.o1{width:640px;height:400px;background:rgba(var(--w),.14);top:-200px;left:50%;margin-left:-320px}
+.orb.o2{width:340px;height:340px;background:rgba(var(--w),.05);bottom:8%;right:-120px}
+.orb.o3{width:300px;height:300px;background:rgba(var(--w),.05);top:36%;left:-120px}
+.t-soft{color:var(--soft)}.t-mut{color:var(--mut)}.t-blue{color:var(--ink)}.t-ink{color:var(--ink)}
+.glass-bar{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--line)}
+.glass-panel{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);border-right:1px solid var(--line)}
+.glass-card,.glass-modal,.lp-glass{background:linear-gradient(160deg,rgba(var(--w),.075),rgba(var(--w),.015) 55%),var(--glass);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(var(--w),.12);border-radius:24px}
+.glass-modal{background:var(--glass2);animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.glass-tile,.glass-inset{background:var(--tint);border:1px solid var(--line)}
+.glass-tile{border-radius:20px}
+.field{color:var(--ink);background:var(--field);border:1px solid var(--line);min-height:2.75rem;font-size:.92rem;transition:border-color .25s,box-shadow .25s}
+.field::placeholder{color:var(--mut);opacity:.85}
+.field:focus{outline:none;border-color:rgba(var(--w),.5);box-shadow:0 0 0 3px rgba(var(--w),.1)}
+.dark select option{background:#1c1c1e;color:#f5f5f7}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.btn,.btn-soft,.btn-ghost,.btn-note,.btn-stop{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.7rem;padding:0 1.3rem;border-radius:9999px;font-weight:500;font-size:.9rem;white-space:nowrap;transition:transform .3s var(--ease),background .25s,box-shadow .25s,border-color .25s}
+.btn:active:not(:disabled),.btn-soft:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-note:active:not(:disabled),.icon-btn:active,.chip:active,.tab-btn:active{transform:scale(.95);transition-duration:.1s}
+.btn{color:var(--on);background:var(--pri);box-shadow:0 6px 24px rgba(var(--w),.14),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:hover:not(:disabled){box-shadow:0 8px 34px rgba(var(--w),.24),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-note{color:#0f2e17;background:linear-gradient(135deg,#86efac,#30d158);box-shadow:0 6px 20px rgba(48,209,88,.25),inset 0 1px 0 rgba(255,255,255,.6);font-weight:600}
+.btn-soft{color:var(--ink);background:rgba(var(--w),.05);border:1px solid rgba(var(--w),.18)}
+.btn-soft:hover:not(:disabled){background:rgba(var(--w),.11)}
+.btn-ghost{color:var(--mut)}.btn-ghost:hover{background:var(--tint);color:var(--ink)}
+.btn-stop{color:#b91c1c;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.32);font-weight:600}
+.dark .btn-stop{color:#ff6961;background:rgba(255,69,58,.14);border-color:rgba(255,69,58,.35)}
+.btn svg,.btn-soft svg,.btn-ghost svg,.btn-note svg,.btn-stop svg{width:17px;height:17px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.45rem;height:2.45rem;border-radius:9999px;color:var(--mut);background:var(--tint);border:1px solid var(--line);transition:transform .3s var(--ease),background .25s,color .25s}
+.icon-btn:hover{color:var(--ink);background:rgba(var(--w),.12)}.icon-btn svg{width:18px;height:18px}
+.icon-btn.is-ok{color:#16a34a;border-color:rgba(22,163,74,.4);background:rgba(22,163,74,.12)}.dark .icon-btn.is-ok{color:#30d158}
+.icon-btn.is-warn{color:#d97706;border-color:rgba(217,119,6,.45);background:rgba(217,119,6,.12)}.dark .icon-btn.is-warn{color:#ff9f0a}
+.tab-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;height:2.55rem;border-radius:9999px;font-weight:500;font-size:.88rem;color:var(--mut);transition:transform .3s var(--ease),background .25s,color .25s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--on);background:var(--pri);box-shadow:0 6px 24px rgba(var(--w),.14)}
+.chip{height:2rem;padding:0 .8rem;border-radius:9999px;font-size:.8rem;font-weight:500;color:var(--ink);background:var(--tint);border:1px solid var(--line);transition:background .25s}
+.chip:hover{background:rgba(var(--w),.12)}
+.note{border-left:2px solid rgba(var(--w),.45);background:var(--tint);border-radius:.7rem;padding:.6rem .8rem}
+.ibox{background:var(--pri)!important;color:var(--on)!important;box-shadow:0 4px 18px rgba(var(--w),.22)}
+.badge-pri{background:var(--pri);color:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .7rem;border-radius:9999px;font-size:.73rem;font-weight:600;background:var(--tint);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pill.ok{background:rgba(22,163,74,.14);color:#15803d;border-color:rgba(22,163,74,.25)}.dark .pill.ok{color:#30d158}
+.pill.warn{background:rgba(217,119,6,.14);color:#b45309;border-color:rgba(217,119,6,.25)}.dark .pill.warn{color:#ff9f0a}
+.pill.bad{background:rgba(220,38,38,.13);color:#b91c1c;border-color:rgba(220,38,38,.25)}.dark .pill.bad{color:#ff6961}
+.pill.plus{background:rgba(59,130,246,.14);color:#1d4ed8;border-color:rgba(59,130,246,.3)}.dark .pill.plus{color:#60a5fa}
+.pill.pro{background:rgba(168,85,247,.16);color:#7e22ce;border-color:rgba(168,85,247,.32)}.dark .pill.pro{color:#c084fc}
+
+/* ===== LANDING PAGE (HOME WIKY SPACE STYLE) ===== */
+.lp-nav{position:sticky;top:14px;z-index:40;max-width:1040px;margin:14px auto 0;padding:8px 12px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:99px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lp-links{display:flex;gap:4px;font-size:14px;color:var(--mut)}
+.lp-links a{padding:6px 14px;border-radius:99px;transition:.25s}
+.lp-links a:hover{color:var(--ink);background:var(--tint)}
+.lp-hero{position:relative;text-align:center;padding:64px 20px 36px;max-width:1040px;margin:0 auto}
+.lp-hero h1{font-size:clamp(38px,7vw,76px);font-weight:700;line-height:1.06;letter-spacing:-.04em;margin:22px auto 16px;max-width:860px;background:linear-gradient(180deg,var(--ink) 40%,var(--mut));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lp-promo{display:inline-flex;gap:8px;align-items:center;font-size:12px;padding:4px 13px 4px 4px;border-radius:99px;background:var(--tint);border:1px solid var(--line);color:var(--soft)}
+.lp-promo b{background:var(--pri);color:var(--on);padding:3px 10px;border-radius:99px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.lp-sec{max-width:1080px;margin:0 auto;padding:56px 20px}
+.lp-h2{font-size:clamp(28px,4vw,42px);font-weight:700;text-align:center;letter-spacing:-.03em;line-height:1.12;background:linear-gradient(180deg,var(--ink) 40%,var(--mut));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lp-sub{color:var(--mut);text-align:center;max-width:600px;margin:12px auto 34px;font-size:15.5px}
+.lp-ib{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--ink);background:var(--ibg);border:1px solid var(--line);box-shadow:var(--ish),inset 0 1px 0 rgba(255,255,255,.25)}
+.plan-card{padding:28px;border-radius:24px;display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .3s}
+.plan-card:hover{transform:translateY(-4px)}
+.plan-card.pop{border-color:rgba(var(--w),.4);background:linear-gradient(160deg,rgba(var(--w),.13),rgba(var(--w),.025)),var(--glass);box-shadow:0 0 60px rgba(var(--w),.07),var(--shadow),inset 0 1px 0 rgba(var(--w),.22)}
+.plan-price{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:8px 0 4px}
+.plan-price small{font-size:14px;color:var(--mut);font-weight:400;letter-spacing:0}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-radius:16px;background:var(--tint);border:1px solid transparent;color:var(--mut);cursor:pointer;transition:.25s;text-align:left;width:100%;font-size:14.5px;font-weight:500}
+.faq-q:hover{color:var(--ink);background:rgba(var(--w),.08)}
+.faq-q.on{color:var(--ink);border-color:rgba(var(--w),.32);background:rgba(var(--w),.08)}
+.lp-cta{position:relative;overflow:hidden;text-align:center;padding:72px 24px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,rgba(var(--w),.16),transparent 65%),var(--glass)}
+.spk{position:absolute;pointer-events:none;filter:drop-shadow(0 0 22px rgba(var(--w),.3));opacity:.85}
+.spk.s1{width:110px;right:4%;top:24px;animation:tw 9s ease-in-out infinite}
+.spk.s2{width:54px;left:5%;top:180px;animation:tw 11s ease-in-out -4s infinite}
+@keyframes tw{50%{transform:rotate(18deg) scale(1.08)}}
+.demo-mock{perspective:1200px;max-width:860px;margin:40px auto 0}
+.demo-mock-inner{transform:rotateX(6deg);transition:transform .4s var(--ease)}
+.demo-mock-inner:hover{transform:rotateX(0deg)}
+
+/* ===== AUTH MODAL (MOON & STARS LIKE HOME WIKY SPACE) ===== */
+.lgo{position:fixed;inset:0;z-index:70;display:none;padding:16px;overflow:auto;background:rgba(0,0,0,.64);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .35s}
+.lgo.on{display:flex}.lgo.vis{opacity:1}
+.lgm{position:relative;width:min(960px,100%);margin:auto;display:grid;grid-template-columns:1fr 1.05fr;border-radius:28px;overflow:hidden;background:var(--glass2);border:1px solid rgba(var(--w),.15);box-shadow:0 40px 100px rgba(0,0,0,.6);transform:scale(.97);transition:transform .45s var(--ease)}
+.lgo.vis .lgm{transform:none}
+.lgi{position:relative;overflow:hidden;padding:38px 34px;display:flex;flex-direction:column;min-height:540px;background:linear-gradient(#000,#0a0a0b 60%,#18181a);color:#fff}
+.lgcv,.lgmoon{position:absolute;pointer-events:none}
+.lgcv{inset:0;width:100%;height:100%;z-index:0}
+.lgmoon{left:0;bottom:0;width:100%;height:200px;z-index:1}
+.lgi>:not(.lgcv):not(.lgmoon){position:relative;z-index:2}
+.lgc{padding:36px 32px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:820px){.lp-links{display:none}.lgm{grid-template-columns:1fr}.lgi{min-height:190px;padding:24px}.lgmoon{height:110px}.lgc{border-left:0;border-top:1px solid var(--line);padding:24px 20px}.spk{display:none}.demo-mock-inner{transform:none}}
+
+/* ===== WORKSPACE STYLES (ORIGINAL DUYET GIAO AN) ===== */
+.dz{display:block;border:1.5px dashed var(--line);border-radius:18px;padding:1.3rem 1rem;text-align:center;cursor:pointer;color:var(--mut);transition:border-color .25s,background .25s}
+.dz:hover,.dz.over{border-color:var(--ink);background:var(--tint)}
+.rt{width:100%;min-width:520px;border-collapse:collapse;font-size:.8rem;line-height:1.5}
+.rt th{background:var(--tint);text-align:left;font-weight:600;padding:.5rem .6rem;border:1px solid var(--line);color:var(--ink);position:relative}
+.rt td{padding:.5rem .6rem;border:1px solid var(--line);vertical-align:top;white-space:pre-wrap;color:var(--ink);position:relative}
+.rbody p{margin:.3rem 0;font-size:.9rem;line-height:1.65}
+.rbody ul{list-style:disc;padding-left:1.25rem;margin:.3rem 0;font-size:.9rem;line-height:1.65}
+.hl-dot{width:.55rem;height:.55rem;border-radius:9999px;display:inline-block;flex-shrink:0}
+.hl-dot.yellow{background:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.25)}
+.hl-dot.green{background:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+.cc{position:absolute;top:2px;right:2px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--mut);background:var(--glass2);border:1px solid var(--line);opacity:0;transition:opacity .2s}
+.rt th:hover>.cc,.rt td:hover>.cc,.cc:focus-visible,.cc.is-ok{opacity:1}.cc svg{width:12px;height:12px}.cc.is-ok{color:#30d158}
+.dl-card{display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;padding:1.1rem;border-radius:18px;background:var(--tint);border:1px solid var(--line);position:relative;overflow:hidden}
+.dl-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .75rem;font-size:.76rem}
+.dl-meta-item{display:flex;flex-direction:column;min-width:0}
+.dl-meta-label{color:var(--mut);font-size:.71rem;font-weight:500}
+.dl-meta-val{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-lock-overlay{position:absolute;inset:0;background:var(--glass2);opacity:.96;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.1rem;gap:.65rem;border-radius:18px;z-index:5}
+.task-card{border:1px solid var(--line);border-radius:20px;background:var(--glass);overflow:hidden;box-shadow:var(--shadow)}
+.task-prog-track{height:6px;border-radius:9999px;background:var(--tint);overflow:hidden}
+.task-prog-fill{height:100%;border-radius:9999px;background:linear-gradient(90deg,#2563eb,#16a34a);transition:width .5s var(--ease)}
+.dark .task-prog-fill{background:linear-gradient(90deg,#60a5fa,#30d158)}
+.task-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;padding:.55rem .7rem;border-radius:12px}
+.task-row.is-run{background:rgba(37,99,235,.07)}.dark .task-row.is-run{background:rgba(96,165,250,.1)}
+.task-row.is-err{background:rgba(220,38,38,.07)}.dark .task-row.is-err{background:rgba(255,69,58,.1)}
+.task-timer{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tk-bar-bg{height:5px;border-radius:9999px;background:rgba(var(--w),.14);overflow:hidden}
+.tk-bar-fill{height:100%;border-radius:9999px;background:var(--ink);transition:width .4s var(--ease)}
+.tk-bar-fill.warn{background:#ff9f0a}.tk-bar-fill.crit{background:#ff453a}
+.badge-em{background:rgba(22,163,74,.14);color:#15803d}.dark .badge-em{color:#4ade80}
+.badge-am{background:rgba(217,119,6,.15);color:#b45309}.dark .badge-am{color:#fbbf24}
+.badge-ro{background:rgba(220,38,38,.14);color:#b91c1c}.dark .badge-ro{color:#f87171}
+.pv-badge{display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .5rem;border-radius:9999px;font-size:.66rem;font-weight:700;white-space:nowrap}
+.pv-gemini{background:rgba(59,130,246,.14);color:#1d4ed8}.dark .pv-gemini{color:#60a5fa}
+.pv-openai{background:rgba(16,185,129,.14);color:#047857}.dark .pv-openai{color:#34d399}
+.pv-anthropic{background:rgba(217,119,6,.15);color:#b45309}.dark .pv-anthropic{color:#fbbf24}
+.pv-deepseek{background:rgba(99,102,241,.15);color:#4338ca}.dark .pv-deepseek{color:#a5b4fc}
+.pv-groq{background:rgba(249,115,22,.14);color:#c2410c}.dark .pv-groq{color:#fb923c}
+.pv-openrouter{background:rgba(168,85,247,.14);color:#7e22ce}.dark .pv-openrouter{color:#c084fc}
+.pv-xai{background:rgba(100,116,139,.18);color:#334155}.dark .pv-xai{color:#cbd5e1}
+.pv-custom{background:rgba(20,184,166,.14);color:#0f766e}.dark .pv-custom{color:#2dd4bf}
+.pv-sel{height:2.2rem;padding:0 .5rem;border-radius:.65rem;font-size:.72rem;font-weight:600;color:var(--ink);background:var(--field);border:1px solid var(--line);cursor:pointer;max-width:7.2rem;flex-shrink:0}
+.key-row{display:flex;gap:.5rem}
+.secret-chip{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0;padding:.65rem .9rem;border-radius:.75rem;background:var(--tint);border:1px solid var(--line);color:var(--ink);font-size:.78rem;-webkit-user-select:none;user-select:none}
+.toast{display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;border-radius:9999px;font-size:.84rem;font-weight:500;color:var(--ink);background:var(--glass2);border:1px solid var(--line);box-shadow:var(--shadow);transition:opacity .3s}
+.toast::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--ink)}
+.toast.success::before{background:#30d158}.toast.error::before{background:#ff453a}.toast.warn::before{background:#ff9f0a}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(var(--w),.24);border-radius:9999px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="antialiased">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- ==================================================================
+     VIEW 1: LANDING PAGE (THAM KHẢO HOME WIKY SPACE)
+     ================================================================== -->
+<div id="landing-view" class="min-h-screen pb-10">
+  <div class="px-3">
+    <nav class="lp-nav">
+      <a href="#lp-top" class="flex items-center gap-2.5 font-semibold tracking-tight t-ink shrink-0">
+        <span class="w-8 h-8 rounded-xl flex items-center justify-center ibox"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+        <span>Duyệt Giáo Án</span>
+      </a>
+      <div class="lp-links">
+        <a href="#lp-top">Trang chủ</a>
+        <a href="#lp-features">Tính năng</a>
+        <a href="#lp-steps">Quy trình</a>
+        <a href="#lp-pricing">Gói thành viên</a>
+        <a href="#lp-faq">Hỏi đáp</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleDarkMode()" class="icon-btn !w-9 !h-9" title="Đổi giao diện sáng/tối"><i data-lucide="moon" id="lp-theme-icon"></i></button>
+        <button id="lp-auth-btn" onclick="onLandingAuthClick()" class="btn !h-9 !px-4 text-xs sm:text-sm">
+          <i data-lucide="log-in" class="w-4 h-4"></i><span id="lp-auth-label">Đăng nhập</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Banner thông báo chế độ xem thử nếu chưa dán AUTH_API_URL -->
+  <div id="demo-mode-banner" class="hidden max-w-4xl mx-auto px-4 mt-4">
+    <div class="glass-card !rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="flex items-center gap-2 t-soft"><i data-lucide="info" class="w-4 h-4 shrink-0" style="color:#f59e0b"></i><span>Đang ở <strong class="t-ink">chế độ xem thử cục bộ</strong> (chưa gắn URL Apps Script thật). Bạn có thể đăng ký, mô phỏng xác thực email và test khóa File Note ngay trên giao diện này.</span></span>
+      <button onclick="openDemoSwitchModal()" class="chip !h-7 text-[11px]">Đổi gói test</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="lp-top" class="lp-hero">
+    <svg class="spk s1" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#8e8e93"/><stop offset="1" stop-color="#e5e5ea"/></linearGradient></defs><path fill="url(#sk1)" d="M12 0c.6 7 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12C7 11.4 11.4 7 12 0z"/></svg>
+    <svg class="spk s2" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#sk1)" d="M12 0c.6 7 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12C7 11.4 11.4 7 12 0z"/></svg>
+    <div class="lp-promo"><b><i data-lucide="sparkles" class="w-3 h-3"></i>Mới</b><span>Xác thực email nhận ngay 1 lượt duyệt miễn phí mỗi ngày</span></div>
+    <h1>AI Duyệt Giáo Án</h1>
+    <p class="t-mut text-base sm:text-lg max-w-2xl mx-auto mb-8">Trợ lý thẩm định giáo án Mầm non toàn diện 4 bước theo chuẩn Chương trình GDMN. Tự động phát hiện lỗi chính tả, mâu thuẫn nội dung và xuất báo cáo Word chuyên nghiệp.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button onclick="enterWorkspaceOrAuth()" class="btn !h-12 !px-7 text-sm sm:text-base"><i data-lucide="rocket" class="w-4 h-4"></i>Bắt đầu duyệt miễn phí</button>
+      <a href="#lp-pricing" class="btn-soft !h-12 !px-6 text-sm sm:text-base">Xem bảng giá</a>
+    </div>
+
+    <!-- Mockup Preview -->
+    <div class="demo-mock px-2">
+      <div class="glass-card demo-mock-inner p-4 sm:p-6 text-left">
+        <div class="flex items-center gap-2 mb-4 pb-3" style="border-bottom:1px solid var(--line)">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+          <span class="text-xs t-mut ml-2 font-mono">duyetgiaoan.wiky.io.vn · 4 Bước Thẩm Định</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="glass-tile p-3.5 space-y-1.5"><div class="pill ok">Bước 1</div><div class="text-xs font-semibold t-ink">Lĩnh vực & GDMN</div><div class="text-[11px] t-mut">Đối chiếu mục tiêu, phương pháp, an toàn</div></div>
+          <div class="glass-tile p-3.5 space-y-1.5"><div class="pill ok">Bước 2</div><div class="text-xs font-semibold t-ink">Chính tả & Mốc</div><div class="text-[11px] t-mut">Rà lỗi dấu thanh, văn phong, năm học cũ</div></div>
+          <div class="glass-tile p-3.5 space-y-1.5"><div class="pill ok">Bước 3</div><div class="text-xs font-semibold t-ink">Đồng bộ & Lặp</div><div class="text-[11px] t-mut">Hoạt động góc, nhất quán, đối chiếu mẫu</div></div>
+          <div class="glass-tile p-3.5 space-y-1.5"><div class="pill ok">Bước 4</div><div class="text-xs font-semibold t-ink">Xuất 2 File Word</div><div class="text-[11px] t-mut">File Nhận xét + File Note 2 mã màu</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LỢI ÍCH -->
+  <section id="lp-features" class="lp-sec">
+    <div class="text-center"><span class="pill">Tính năng nổi bật</span></div>
+    <h2 class="lp-h2">Vì sao giáo viên chọn Wiky</h2>
+    <p class="lp-sub">Tối ưu riêng cho công tác tổ trưởng chuyên môn và giáo viên Mầm non tại Việt Nam.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-card p-6 space-y-4">
+        <div class="lp-ib"><i data-lucide="layers" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-lg t-ink mb-1">Toàn diện 4 bước song song</h3><p class="text-sm t-mut">Phân tích sâu cả lĩnh vực phát triển, chương trình GDMN, an toàn giáo dục, chính tả và tính nhất quán nội bộ chỉ trong vài chục giây.</p></div>
+      </div>
+      <div class="glass-card p-6 space-y-4">
+        <div class="lp-ib"><i data-lucide="highlighter" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-lg t-ink mb-1">Tô màu trực tiếp bản gốc</h3><p class="text-sm t-mut">Gói Plus & Pro mở khóa File Note giữ nguyên 100% định dạng Word: tô vàng lỗi chính tả và xanh lá lỗi mâu thuẫn, lặp đoạn.</p></div>
+      </div>
+      <div class="glass-card p-6 space-y-4">
+        <div class="lp-ib"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-lg t-ink mb-1">Bảo mật & chống spam</h3><p class="text-sm t-mut">Xác thực email tên miền riêng, chặn IP tạo tài khoản ảo, mã hóa API Key ngay trên trình duyệt bằng AES-256-GCM.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUY TRÌNH -->
+  <section id="lp-steps" class="lp-sec">
+    <div class="text-center"><span class="pill">Cách sử dụng</span></div>
+    <h2 class="lp-h2">Bắt đầu chỉ với 3 bước</h2>
+    <p class="lp-sub">Xác thực tài khoản qua Gmail để kích hoạt ngay 1 lượt thẩm định miễn phí mỗi ngày.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">01.</div><h3 class="font-semibold text-xl t-ink">Đăng ký & Xác thực</h3><p class="text-sm t-mut">Đăng nhập bằng Google hoặc tạo tài khoản email. Mở Gmail bấm nút xác thực gửi từ tên miền Wiky.</p></div>
+      <div class="glass-card p-6 space-y-2" style="background:var(--pri);color:var(--on);border-color:transparent"><div class="text-2xl font-bold opacity-60">02.</div><h3 class="font-semibold text-xl">Tải lên giáo án (.docx)</h3><p class="text-sm opacity-75">Tải giáo án chính và tệp tham khảo (tùy chọn). Bấm Bắt đầu thẩm định để AI chạy đồng thời 4 bước.</p></div>
+      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">03.</div><h3 class="font-semibold text-xl t-ink">Tải báo cáo Word</h3><p class="text-sm t-mut">Nhận File Báo cáo Nhận xét chuẩn thể thức. Nâng cấp Plus/Pro để tải thêm File Giáo án đã Note màu.</p></div>
+    </div>
+  </section>
+
+  <!-- BẢNG GIÁ -->
+  <section id="lp-pricing" class="lp-sec">
+    <div class="text-center"><span class="pill">Gói thành viên</span></div>
+    <h2 class="lp-h2">Chọn gói phù hợp với bạn</h2>
+    <p class="lp-sub">Lượt duyệt tự động làm mới sau mỗi 24 giờ. Xác thực tài khoản để dùng ngay gói Free.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto">
+      <!-- FREE -->
+      <div class="glass-card plan-card">
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Free</b><span class="pill">Trải nghiệm</span></div>
+        <div class="plan-price t-ink">0đ<small> /tháng</small></div>
+        <p class="text-xs t-mut mb-5">Cần xác thực tài khoản qua Gmail để kích hoạt</p>
+        <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">1 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong class="t-ink">4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong class="t-ink">File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
+          <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-500"></i><span>File 2: Note màu & File 3: Đã sửa lỗi (Khóa)</span></li>
+        </ul>
+        <button onclick="openAuthModal('register')" class="btn-soft w-full">Nhận Free 1 lượt/ngày</button>
+      </div>
+
+      <!-- PLUS -->
+      <div class="glass-card plan-card pop">
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Plus</b><span class="pill badge-pri">Đề xuất</span></div>
+        <div class="plan-price t-ink">49.000đ<small> /tháng</small></div>
+        <p class="text-xs t-soft mb-5">Dành cho giáo viên sử dụng thường xuyên</p>
+        <ul class="space-y-2.5 text-sm t-ink flex-1 mb-6">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong>10 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong>4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong>File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong>File 2: Giáo án đã Note màu</strong></span></li>
+          <li class="flex items-center gap-2 opacity-65"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-purple-400"></i><span>File 3: Bản đã sửa sẵn lỗi (Chỉ gói Pro)</span></li>
+        </ul>
+        <button onclick="openUpgradeModal('PLUS')" class="btn w-full">Nâng cấp Plus · 49k</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="glass-card plan-card">
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Pro</b><span class="pill pro">Tổ trưởng</span></div>
+        <div class="plan-price t-ink">99.000đ<small> /tháng</small></div>
+        <p class="text-xs t-mut mb-5">Cho Tổ chuyên môn & trường Mầm non</p>
+        <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">30 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong class="t-ink">4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 1 + File 2 Note màu</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 3: Bản .docx đã sửa sẵn lỗi</strong></span></li>
+        </ul>
+        <button onclick="openUpgradeModal('PRO')" class="btn-soft w-full">Nâng cấp Pro · 99k</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="lp-faq" class="lp-sec">
+    <div class="text-center"><span class="pill">Hỏi đáp</span></div>
+    <h2 class="lp-h2">Câu hỏi thường gặp</h2>
+    <p class="lp-sub">Những thắc mắc phổ biến về xác thực email, lượt miễn phí và nâng cấp gói.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+      <div class="space-y-2.5" id="lp-faq-list"></div>
+      <div class="glass-card p-6 flex flex-col justify-between min-h-[200px]">
+        <p id="lp-faq-ans" class="text-sm sm:text-base t-soft leading-relaxed"></p>
+        <div class="flex items-center justify-between pt-4 mt-4" style="border-top:1px solid var(--line)">
+          <span class="text-xs t-mut" id="lp-faq-idx">1 / 4</span>
+          <div class="flex gap-2">
+            <button onclick="stepFaq(-1)" class="icon-btn !w-9 !h-9"><i data-lucide="arrow-left"></i></button>
+            <button onclick="stepFaq(1)" class="icon-btn !w-9 !h-9"><i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-sec !pb-8">
+    <div class="lp-cta">
+      <h2 class="lp-h2">Sẵn sàng duyệt giáo án nhanh gấp 5 lần?</h2>
+      <p class="t-mut mt-3 mb-7 max-w-xl mx-auto">Đăng ký miễn phí hôm nay, xác thực qua Gmail và trải nghiệm ngay toàn bộ 4 bước thẩm định chuyên sâu.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="openAuthModal('register')" class="btn !h-12 !px-7">Tạo tài khoản miễn phí</button>
+        <button onclick="enterWorkspaceOrAuth()" class="btn-soft !h-12 !px-6">Mở không gian thẩm định</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-5xl mx-auto px-5 pt-8 pb-4 text-center text-xs t-mut" style="border-top:1px solid var(--line)">
+    &copy; <span id="lp-year">2026</span> <strong class="t-ink">AI Duyệt Giáo Án</strong> · Hệ sinh thái <a href="https://wiky.io.vn" target="_blank" class="t-ink font-semibold hover:underline">Wiky Spaces</a>
+  </footer>
+</div>
+
+<!-- ==================================================================
+     VIEW 2: WORKSPACE APP (THẨM ĐỊNH GIÁO ÁN)
+     ================================================================== -->
+<div id="app-view" class="hidden h-screen flex flex-col">
+  <header class="glass-bar px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-30 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button onclick="toggleSidebar()" class="icon-btn md:hidden shrink-0" title="Thông tin giáo án"><i data-lucide="sliders-horizontal"></i></button>
+      <button onclick="showLanding()" class="icon-btn shrink-0" title="Về trang chủ"><i data-lucide="home"></i></button>
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center ibox shrink-0 hidden sm:flex"><i data-lucide="clipboard-check" class="w-4 h-4"></i></div>
+      <div class="min-w-0">
+        <h1 class="font-semibold text-sm sm:text-base tracking-tight t-ink leading-tight truncate">AI Duyệt Giáo Án</h1>
+        <p class="text-[11px] t-mut hidden sm:block truncate">Đa nền tảng AI · Chuẩn khung GDMN</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Quota Badge -->
+      <button onclick="openAccountModal()" id="hdr-quota-btn" class="pill cursor-pointer hover:opacity-90 transition" title="Xem hạn mức & gói thành viên">
+        <span id="hdr-plan-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="hdr-plan-name">FREE</span>
+        <span class="opacity-60">·</span>
+        <span id="hdr-quota-text">1/1</span>
+      </button>
+      <button onclick="toggleDarkMode()" class="icon-btn !w-9 !h-9" title="Giao diện sáng/tối"><i data-lucide="moon" id="dark-mode-icon"></i></button>
+      <button onclick="openGuideModal()" class="icon-btn !w-9 !h-9 hidden sm:inline-flex" title="Hướng dẫn"><i data-lucide="help-circle"></i></button>
+      <button onclick="openAccountModal()" id="hdr-user-btn" class="icon-btn !w-9 !h-9 relative" title="Tài khoản & Cấu hình API"><i data-lucide="user-round"></i><span id="hdr-api-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span></button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex overflow-hidden relative">
+    <aside id="sidebar" class="w-80 md:w-[22rem] glass-panel flex flex-col shrink-0 transition-transform duration-200 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0">
+      <div class="p-4 grid grid-cols-2 gap-2 shrink-0" style="border-bottom:1px solid var(--line)">
+        <button onclick="setTab('review')" id="nav-review" class="tab-btn active"><i data-lucide="scan-search" class="w-4 h-4"></i>Thẩm Định</button>
+        <button onclick="setTab('history')" id="nav-history" class="tab-btn"><i data-lucide="history" class="w-4 h-4"></i>Lịch Sử <span id="history-badge" class="hidden px-1.5 rounded-full text-[11px] badge-pri">0</span></button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Thẻ gói & lượt dùng -->
+        <div id="sidebar-plan-card" class="glass-tile p-4 space-y-2.5"></div>
+
+        <div class="glass-tile p-4 space-y-3">
+          <div class="font-bold text-sm t-ink flex items-center gap-2"><i data-lucide="user-round" class="w-4 h-4"></i>Thông tin giáo án</div>
+          <input type="text" id="in-teacher" placeholder="Tên giáo viên (bỏ trống thì AI tự nhận diện)" class="field w-full px-3 rounded-xl">
+          <input type="text" id="in-class" placeholder="Lớp / độ tuổi (không bắt buộc)" class="field w-full px-3 rounded-xl">
+          <textarea id="in-note" rows="3" placeholder="Ghi chú cho AI, ví dụ: tuần 2 tháng 10, chủ đề Gia đình" class="field w-full px-3 py-2 rounded-xl resize-y"></textarea>
+        </div>
+
+        <div class="glass-tile p-4 space-y-2.5">
+          <div class="font-bold text-sm t-ink flex items-center gap-2"><i data-lucide="highlighter" class="w-4 h-4"></i>Quy chuẩn 2 mã màu Note</div>
+          <div class="space-y-2 text-[12px] t-soft">
+            <div class="flex items-start gap-2"><span class="hl-dot yellow mt-1.5"></span><span><strong class="t-ink">Màu vàng:</strong> lỗi chính tả, dấu thanh, dính chữ, dấu câu, gõ phím.</span></div>
+            <div class="flex items-start gap-2"><span class="hl-dot green mt-1.5"></span><span><strong class="t-ink">Màu xanh lá:</strong> mâu thuẫn dữ liệu, vênh nội dung, lặp câu/đoạn nội bộ, lệch chủ đề nhánh.</span></div>
+          </div>
+        </div>
+
+        <div class="glass-tile p-4 space-y-2.5">
+          <div class="font-bold text-sm t-ink flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4"></i>Quy trình 4 bước</div>
+          <ol id="stage-list" class="space-y-1.5 text-[12.5px] t-soft list-decimal pl-5"></ol>
+        </div>
+
+        <!-- Phân tích token -->
+        <div id="token-analytics-card" class="glass-tile p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-sm t-ink flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Token tiêu thụ</span></div>
+            <button type="button" onclick="toggleTokenLimitEdit()" class="text-[11.5px] font-semibold t-mut hover:text-[var(--ink)] flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[var(--tint)]"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Hạn mức</button>
+          </div>
+          <div id="token-limit-editor" class="hidden glass-inset p-2.5 rounded-xl space-y-2">
+            <div class="text-[11.5px] t-mut">Hạn mức tối đa / ngày</div>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="token-max-input" min="1000" step="1000" class="field !min-h-[2rem] !h-8 w-full px-2.5 rounded-lg text-xs font-mono" placeholder="250000">
+              <button type="button" onclick="saveTokenMaxLimit()" class="btn !h-8 !px-3 text-xs">Lưu</button>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" onclick="quickSetTokenLimit(32000)" class="chip !h-6 !px-2 text-[11px]">32K</button>
+              <button type="button" onclick="quickSetTokenLimit(250000)" class="chip !h-6 !px-2 text-[11px]">250K</button>
+              <button type="button" onclick="quickSetTokenLimit(1000000)" class="chip !h-6 !px-2 text-[11px]">1M</button>
+            </div>
+          </div>
+          <div id="token-keys-list" class="space-y-2.5"></div>
+          <div class="glass-inset px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-[11.5px]">
+            <span class="t-mut flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Làm mới token:</span>
+            <span id="token-reset-countdown" class="font-mono font-semibold t-ink tabular-nums">--:--:--</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-10 hidden md:hidden"></div>
+    <main class="flex-1 min-w-0 h-full overflow-y-auto p-4 md:p-8 relative z-10" id="main-scroll-container">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="text-center pt-1 pb-1 space-y-1">
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight t-ink">Thẩm định giáo án mầm non</h2>
+          <p class="text-sm t-mut">Toàn diện 4 bước · Chuẩn khung Chương trình GDMN</p>
+        </div>
+        <div id="workspace-content"></div>
+        <footer class="pt-4 pb-2 text-center text-xs t-mut">&copy; <span id="current-year">2026</span> <strong>Duyệt Giáo Án</strong> · <a href="https://wiky.io.vn" target="_blank" class="t-ink font-semibold hover:underline">Wiky</a></footer>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ==================================================================
+     MODAL ĐĂNG NHẬP / ĐĂNG KÝ / XÁC THỰC (PHONG CÁCH MOON & STARS)
+     ================================================================== -->
+<div class="lgo" id="auth-modal" role="dialog" aria-modal="true">
+  <div class="lgm">
+    <button class="icon-btn !w-9 !h-9 absolute right-3.5 top-3.5 z-10" onclick="closeAuthModal()" aria-label="Đóng"><i data-lucide="x"></i></button>
+    <section class="lgi">
+      <canvas class="lgcv" id="lgcv"></canvas>
+      <canvas class="lgmoon" id="lgmn"></canvas>
+      <div class="text-[11px] uppercase tracking-[.16em] text-zinc-400">WIKY SPACES · GIÁO DỤC MẦM NON</div>
+      <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-3 mb-2 text-white">AI Duyệt Giáo Án</h3>
+      <p class="text-sm text-zinc-400 max-w-xs">Xác thực tài khoản qua Gmail để nhận ngay 1 lượt thẩm định miễn phí mỗi ngày (đầy đủ 4 bước).</p>
+    </section>
+
+    <div class="lgc space-y-4">
+      <!-- Tabs -->
+      <div id="auth-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-full glass-inset">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="tab-btn active !h-9 text-xs sm:text-sm">Đăng nhập</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="tab-btn !h-9 text-xs sm:text-sm">Tạo tài khoản</button>
+      </div>
+
+      <!-- Form Login / Register -->
+      <form id="auth-form" class="space-y-3" autocomplete="off">
+        <div id="auth-name-wrap" class="hidden">
+          <label class="block text-xs font-semibold t-soft mb-1">Họ và tên giáo viên</label>
+          <input id="auth-name" type="text" class="field w-full px-3.5 rounded-xl" placeholder="VD: Nguyễn Thị Lan">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold t-soft mb-1">Email (khuyên dùng Gmail)</label>
+          <input id="auth-email" type="email" class="field w-full px-3.5 rounded-xl" placeholder="giaovien@gmail.com" required>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold t-soft mb-1">Mật khẩu</label>
+          <div class="relative">
+            <input id="auth-pass" type="password" class="field w-full px-3.5 pr-11 rounded-xl" placeholder="Tối thiểu 6 ký tự" required>
+            <button type="button" onclick="togglePassVis('auth-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 t-mut hover:text-[var(--ink)]"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div id="auth-pass2-wrap" class="hidden">
+          <label class="block text-xs font-semibold t-soft mb-1">Nhập lại mật khẩu</label>
+          <input id="auth-pass2" type="password" class="field w-full px-3.5 rounded-xl" placeholder="Xác nhận mật khẩu">
+        </div>
+
+        <div id="auth-forgot-link-wrap" class="flex justify-end -mt-1">
+          <button type="button" onclick="openForgotPanel()" class="text-xs font-medium t-mut hover:text-[var(--ink)] underline underline-offset-2">Quên mật khẩu?</button>
+        </div>
+        <div id="auth-error" class="text-xs min-h-[16px]" style="color:var(--red)"></div>
+        <button type="submit" id="auth-submit-btn" class="btn w-full">Đăng nhập</button>
+
+        <p class="text-[11px] t-mut leading-relaxed pt-1">
+          <i data-lucide="shield" class="w-3 h-3 inline mr-1"></i>Hệ thống giới hạn số tài khoản miễn phí trên mỗi địa chỉ IP để tránh spam.
+        </p>
+      </form>
+
+      <!-- Trạng thái chờ xác thực email (Mã OTP 4 số hoặc Link Gmail - hết hạn sau 5 phút) -->
+      <div id="auth-verify-panel" class="hidden space-y-3.5 text-center py-1">
+        <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ibox"><i data-lucide="mail-check" class="w-6 h-6"></i></div>
+        <div class="space-y-1">
+          <h4 class="text-lg font-bold t-ink">Xác thực tài khoản</h4>
+          <p class="text-xs t-soft leading-relaxed">
+            Đã gửi mã OTP 4 số & link xác nhận từ <strong class="t-ink" id="verify-sender-label">Gmail hệ thống</strong> đến <strong class="t-ink" id="verify-email-target"></strong>.
+          </p>
+          <p class="text-[11.5px] t-mut">Nhập mã 4 số bên dưới hoặc bấm <strong>Xác nhận tài khoản</strong> trong Gmail.</p>
+        </div>
+
+        <div class="space-y-2">
+          <input id="verify-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="one-time-code" class="field w-full text-center font-mono font-bold text-2xl tracking-[0.55em] !h-13 rounded-2xl" style="padding-left:0.55em">
+          <div class="flex items-center justify-between text-[11.5px] px-1">
+            <span id="verify-otp-err" style="color:var(--red)"></span>
+            <span class="t-mut shrink-0">Hết hạn sau: <b id="verify-otp-timer" class="font-mono t-ink">05:00</b></span>
+          </div>
+          <button type="button" id="btn-verify-otp" onclick="submitOtpVerify()" class="btn w-full"><i data-lucide="shield-check"></i>Xác nhận mã OTP</button>
+        </div>
+
+        <div class="space-y-1.5 pt-1">
+          <button type="button" onclick="resendVerifyEmail()" class="btn-soft w-full !h-9 text-xs"><i data-lucide="refresh-cw"></i>Gửi lại mã & link xác thực</button>
+          <button type="button" id="btn-demo-verify" onclick="simulateDemoVerify()" class="hidden btn-soft w-full !h-9 text-xs"><i data-lucide="external-link"></i>[Xem thử] Mô phỏng bấm link Gmail</button>
+          <button type="button" onclick="switchAuthTab('login')" class="btn-ghost w-full !h-8 text-xs">Quay lại đăng nhập</button>
+        </div>
+      </div>
+
+      <!-- Trạng thái Quên mật khẩu (gửi email tự động tới Admin) -->
+      <div id="auth-forgot-panel" class="hidden space-y-3.5 py-1">
+        <div class="text-center space-y-1">
+          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ibox"><i data-lucide="key-round" class="w-6 h-6"></i></div>
+          <h4 class="text-lg font-bold t-ink">Quên mật khẩu?</h4>
+          <p class="text-xs t-soft leading-relaxed">Nhập email đã đăng ký để gửi yêu cầu tự động đến quản trị viên. Admin sẽ kiểm tra tài khoản trên Google Sheet và cấp lại mật khẩu cho bạn.</p>
+        </div>
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-xs font-semibold t-soft mb-1">Email tài khoản</label>
+            <input id="forgot-email" type="email" class="field w-full px-3.5 rounded-xl" placeholder="giaovien@gmail.com">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold t-soft mb-1">Lời nhắn kèm theo <span class="font-normal t-mut">(không bắt buộc)</span></label>
+            <textarea id="forgot-note" rows="2" class="field w-full px-3.5 py-2 rounded-xl resize-none text-xs" placeholder="VD: Em quên mật khẩu tài khoản lớp Mầm 1, SĐT/Zalo..."></textarea>
+          </div>
+          <div id="forgot-status" class="hidden glass-inset p-2.5 rounded-xl text-xs"></div>
+          <button type="button" id="btn-forgot-send" onclick="submitForgotPassword()" class="btn w-full"><i data-lucide="send"></i>Gửi yêu cầu cho Admin</button>
+          <a id="forgot-mailto-link" href="#" onclick="prepareForgotMailto(event)" class="btn-soft w-full text-xs"><i data-lucide="mail"></i>Hoặc mở Gmail gửi trực tiếp</a>
+          <button type="button" onclick="switchAuthTab('login')" class="btn-ghost w-full !h-8 text-xs">← Quay lại đăng nhập</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================================================================
+     MODAL TÀI KHOẢN & QUẢN LÝ GÓI
+     ================================================================== -->
+<div id="account-modal" class="fixed inset-0 bg-black/55 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card glass-modal max-w-md w-full p-6 space-y-4">
+    <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--line)">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="user-round" class="w-5 h-5"></i></div>
+        <div class="min-w-0">
+          <h3 id="acc-name" class="font-bold text-base t-ink truncate">Tài khoản</h3>
+          <p id="acc-email" class="text-xs t-mut truncate"></p>
+        </div>
+      </div>
+      <button onclick="closeAccountModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="glass-inset p-4 rounded-2xl space-y-2.5 text-sm">
+      <div class="flex items-center justify-between"><span class="t-mut">Gói hiện tại</span><span id="acc-plan-badge" class="pill">FREE</span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">Lượt duyệt còn lại</span><span id="acc-quota-val" class="font-bold t-ink">1 / 1</span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">File 2 (Note màu)</span><span id="acc-note-status" class="text-xs font-semibold"></span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">Làm mới sau</span><span id="acc-reset-countdown" class="font-mono text-xs font-semibold t-ink">--:--:--</span></div>
+    </div>
+
+    <!-- Đổi gói nhanh khi ở chế độ demo -->
+    <div id="demo-plan-switcher" class="hidden glass-inset p-3 rounded-2xl space-y-2">
+      <div class="text-[11px] font-semibold t-mut uppercase tracking-wider">Chế độ xem thử · Chuyển gói để test UI</div>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="setDemoPlan('FREE')" class="chip !h-8 text-xs">Free (1)</button>
+        <button onclick="setDemoPlan('PLUS')" class="chip !h-8 text-xs">Plus (10)</button>
+        <button onclick="setDemoPlan('PRO')" class="chip !h-8 text-xs">Pro (30)</button>
+      </div>
+    </div>
+
+    <button type="button" onclick="closeAccountModal();openApiKeyModal()" class="w-full glass-inset px-4 py-3 rounded-2xl flex items-center justify-between gap-2 hover:bg-[var(--tint)] transition text-left">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <i data-lucide="key-round" class="w-4 h-4 shrink-0 t-ink"></i>
+        <span class="text-xs font-semibold t-ink truncate">Thiết lập API Key</span>
+      </span>
+      <span id="acc-api-status" class="pill warn !text-[10.5px]">Chưa cấu hình</span>
+    </button>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="closeAccountModal();openUpgradeModal('PLUS')" class="btn text-xs"><i data-lucide="crown"></i>Nâng cấp gói</button>
+      <button onclick="logoutUser()" class="btn-soft text-xs"><i data-lucide="log-out"></i>Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================================================================
+     MODAL NÂNG CẤP PLUS (49K) / PRO (99K)
+     ================================================================== -->
+<div id="upgrade-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card glass-modal max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+    <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--line)">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox"><i data-lucide="crown" class="w-5 h-5"></i></div>
+        <div>
+          <h3 class="font-bold text-base t-ink">Nâng cấp tài khoản</h3>
+          <p class="text-xs t-mut">Mở khóa File 2 Note màu & tăng lượt duyệt/ngày</p>
+        </div>
+      </div>
+      <button onclick="closeUpgradeModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3.5 text-left transition">
+        <div class="flex items-center justify-between mb-1"><b class="t-ink">Plus</b><span class="pill plus !text-[10px]">49k</span></div>
+        <div class="text-xs t-soft">10 lượt/ngày · Mở File Note</div>
+      </button>
+      <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3.5 text-left transition">
+        <div class="flex items-center justify-between mb-1"><b class="t-ink">Pro</b><span class="pill pro !text-[10px]">99k</span></div>
+        <div class="text-xs t-soft">30 lượt/ngày · Mở File Note</div>
+      </button>
+    </div>
+
+    <div class="glass-inset p-4 rounded-2xl space-y-2 text-xs sm:text-sm">
+      <div class="flex justify-between gap-2"><span class="t-mut">Gói chọn:</span><b id="upg-plan-label" class="t-ink">Plus (10 lượt/ngày)</b></div>
+      <div class="flex justify-between gap-2"><span class="t-mut">Số tiền:</span><b id="upg-amount-label" class="t-ink">49.000đ / 30 ngày</b></div>
+      <div class="flex justify-between gap-2"><span class="t-mut">Ngân hàng:</span><b id="upg-bank-label" class="t-ink">MB Bank (cấu hình trong PAYMENT_CONFIG)</b></div>
+      <div class="flex justify-between gap-2"><span class="t-mut">Số tài khoản:</span><b id="upg-stk-label" class="font-mono t-ink">0123456789</b></div>
+      <div class="flex justify-between items-center gap-2 pt-2" style="border-top:1px solid var(--line)">
+        <span class="t-mut shrink-0">Nội dung CK:</span>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <code id="upg-memo" class="font-mono font-bold t-ink text-xs truncate">WIKY USER PLUS</code>
+          <button type="button" onclick="copyText($('upg-memo').textContent)" class="icon-btn !w-7 !h-7"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="upg-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
+
+    <div class="flex flex-wrap justify-end gap-2">
+      <button onclick="closeUpgradeModal()" class="btn-ghost text-xs">Để sau</button>
+      <button onclick="submitUpgradeRequest()" id="upg-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP NHẬP API KEY MODAL (GIỮ NGUYÊN) -->
+<div id="api-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card glass-modal max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between pb-4 mb-4" style="border-bottom:1px solid var(--line)">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox"><i data-lucide="key-round" class="w-5 h-5"></i></div>
+        <div><h3 class="text-base font-bold t-ink">Cấu Hình API Key</h3><p class="text-xs t-mut">Tự nhận diện Gemini · ChatGPT · Claude · DeepSeek · Groq · OpenRouter</p></div>
+      </div>
+      <button onclick="closeApiKeyModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
+    </div>
+    <div class="space-y-4 text-sm">
+      <div class="flex flex-wrap gap-1.5">
+        <span class="pv-badge pv-gemini">AIza… Gemini</span><span class="pv-badge pv-openai">sk-… ChatGPT</span><span class="pv-badge pv-anthropic">sk-ant-… Claude</span><span class="pv-badge pv-deepseek">DeepSeek</span><span class="pv-badge pv-groq">gsk_… Groq</span><span class="pv-badge pv-openrouter">sk-or-… OpenRouter</span>
+      </div>
+      <div><label class="block font-bold t-soft mb-1.5">API Key chính <span class="text-rose-500">*</span></label><div id="main-key-slot"></div></div>
+      <div id="custom-endpoint-box" class="hidden glass-inset p-3 rounded-xl space-y-2">
+        <div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5"></i>Endpoint OpenAI-compatible tùy chỉnh</div>
+        <input type="url" id="custom-base-url" class="field !min-h-[2.3rem] !h-9 w-full px-3 rounded-lg text-xs font-mono" placeholder="https://api.example.com/v1">
+        <input type="text" id="custom-model-id" class="field !min-h-[2.3rem] !h-9 w-full px-3 rounded-lg text-xs font-mono" placeholder="Tên mô hình (vd: gpt-4o, qwen-plus...)">
+      </div>
+      <div>
+        <button type="button" onclick="toggleBackupKeys()" class="w-full flex items-center justify-between glass-inset px-4 py-3 rounded-xl font-bold t-ink">
+          <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 t-mut"></i>Key dự phòng <span id="backup-count" class="px-2 py-0.5 rounded-full bg-[var(--tint)] t-ink text-xs">0</span></span>
+          <i data-lucide="chevron-down" id="backup-chevron" class="w-5 h-5 transition-transform"></i>
+        </button>
+        <div id="backup-panel" class="hidden mt-2 space-y-2">
+          <div id="backup-list" class="space-y-2"></div>
+          <button type="button" onclick="addBackupRow()" class="w-full py-2.5 rounded-xl border border-dashed border-[var(--line)] t-mut font-bold flex items-center justify-center gap-2 hover:bg-[var(--tint)]"><i data-lucide="plus" class="w-4 h-4"></i>Thêm Key dự phòng</button>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5 gap-2">
+          <label class="font-bold t-soft">Mô Hình AI</label>
+          <button type="button" id="btn-probe-models" onclick="probeModelsFromModal()" class="chip !h-7 !px-3 text-[11px] flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Quét mô hình tối ưu</span></button>
+        </div>
+        <select id="model-select" class="field w-full px-3.5 py-2.5 rounded-xl font-medium text-xs cursor-pointer"></select>
+        <p id="model-hint" class="mt-1.5 text-xs t-mut leading-relaxed"></p>
+        <div id="model-probe-status" class="hidden mt-2 glass-inset px-3 py-2 rounded-xl text-xs"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3" style="border-top:1px solid var(--line)">
+        <button onclick="closeApiKeyModal()" class="btn-ghost">Hủy Bỏ</button>
+        <button onclick="saveApiKey()" class="btn"><i data-lucide="check" class="w-4 h-4"></i><span>Lưu Thiết Lập</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP HƯỚNG DẪN -->
+<div id="guide-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card glass-modal max-w-md w-full p-6 space-y-4">
+    <div class="flex items-center justify-between"><h3 class="font-bold text-base t-ink">HƯỚNG DẪN NHANH</h3><button onclick="closeGuideModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button></div>
+    <ol class="space-y-2 text-sm t-soft list-decimal pl-5">
+      <li>Đăng ký bằng Email & mật khẩu và <strong class="t-ink">xác thực OTP 4 số / link trong Gmail</strong> để nhận Free 1 lượt/ngày (làm mới sau 24 giờ).</li>
+      <li>Bấm biểu tượng chìa khóa để nhập API Key (hỗ trợ Gemini, ChatGPT, Claude, DeepSeek, Groq, OpenRouter).</li>
+      <li>Tải giáo án chính (ưu tiên <strong class="t-ink">.docx</strong>) và bấm <strong class="t-ink">Bắt đầu thẩm định</strong>.</li>
+      <li>Tài khoản <strong class="t-ink">Free</strong> tải được File 1 (Báo cáo Nhận xét). Gói <strong class="t-ink">Plus (49k / 10 lượt/ngày)</strong> và <strong class="t-ink">Pro (99k / 30 lượt/ngày)</strong> mở khóa thêm File 2 (Giáo án đã Note màu).</li>
+    </ol>
+    <button onclick="closeGuideModal()" class="btn w-full">Đã hiểu</button>
+  </div>
+</div>
+
+<input type="file" id="in-reattach-docx" class="hidden" accept=".docx">
+<input type="file" id="in-reattach-fix" class="hidden" accept=".docx">
+<div id="toast-container" class="fixed bottom-4 right-4 z-[80] flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100%-2rem)]"></div>
+
+<script>
+/* ==================================================================
+   CẤU HÌNH HỆ THỐNG (SỬA TẠI ĐÂY KHI TRIỂN KHAI THẬT)
+   ================================================================== */
+const API_BASE = "https://duyet-giao-an-proxy.huy102iq.workers.dev";
+const LICENSE_KEY = "1213aa54";
+
+const AUTH_CONFIG = {
+  // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
+  // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
+  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxrB5zsfipE9S8w-xmo9a6wJtuUWH4aBmlImvn3MQvzOjjHg5ewL-8m8-c33Qg2eQ6E/exec",
+  // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
+  SENDER_EMAIL: "Gmail Google Apps Script",
+  ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
+};
+
+const PAYMENT_CONFIG = {
+  bankName: "MB Bank",
+  accountNumber: "0123456789", // Thay bằng STK thật của bạn
+  accountName: "WIKY SPACES"
+};
+
+const PLAN_LIMITS = {
+  FREE: { name: "Free", daily: 1, price: 0, allowNote: false, allowFix: false, outputMode: 'report_only' },
+  PLUS: { name: "Plus", daily: 10, price: 49000, allowNote: true, allowFix: false, outputMode: 'report_note' },
+  PRO:  { name: "Pro", daily: 30, price: 99000, allowNote: true, allowFix: true, outputMode: 'report_note_fix' }
+};
+
+/* ==================== TIỆN ÍCH CƠ BẢN ==================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const safeLS = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const isDemoMode = () => !AUTH_CONFIG.AUTH_API_URL;
+function showToast(m,type='info'){
+  const t=document.createElement('div');t.className='toast '+type;t.innerHTML='<span></span>';t.firstChild.textContent=m;
+  $('toast-container').appendChild(t);
+  setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},3600);
+}
+function fmtRemain(iso){
+  if(!iso) return '--:--:--';
+  const diff = Math.max(0, Math.floor((new Date(iso).getTime() - Date.now())/1000));
+  const h=String(Math.floor(diff/3600)).padStart(2,'0'), m=String(Math.floor((diff%3600)/60)).padStart(2,'0'), s=String(diff%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+/* ==================== FAQ LANDING PAGE ==================== */
+const LP_FAQS = [
+  ["Tại sao tôi phải xác thực email mới nhận lượt Free?","Để đảm bảo công bằng và chống tạo tài khoản ảo hàng loạt, hệ thống gửi một đường dẫn xác thực từ email tên miền của Wiky về Gmail của bạn. Sau khi bấm vào link, tài khoản được kích hoạt ngay 1 lượt duyệt miễn phí/ngày."],
+  ["Gói Free có khác gì gói Plus (49k) và Pro (99k)?","Gói Free vẫn thẩm định đầy đủ cả 4 bước và xuất File 1 (Báo cáo Nhận xét Word). Gói Plus (10 lượt/ngày) và Pro (30 lượt/ngày) mở khóa thêm File 2 (Giáo án gốc đã tô màu vàng lỗi chính tả và xanh lá lỗi mâu thuẫn/lặp)."],
+  ["Lượt duyệt trong ngày được làm mới khi nào?","Hệ thống tự động làm mới hạn mức sau đúng 24 giờ kể từ chu kỳ bắt đầu của tài khoản. Bạn luôn thấy đồng hồ đếm ngược trực tiếp trong thanh công cụ và mục Tài khoản."],
+  ["Mạng trường học dùng chung Wi-Fi có bị chặn IP không?","Hệ thống giới hạn số tài khoản miễn phí trên cùng một địa chỉ IP để chống spam. Nếu nhiều giáo viên trong cùng một trường muốn dùng riêng, bạn có thể liên hệ hỗ trợ hoặc dùng chung 1 gói Pro (30 lượt/ngày)."]
+];
+let lpFaqIdx = 0;
+function renderFaq(){
+  const list=$('lp-faq-list'), ans=$('lp-faq-ans'), idx=$('lp-faq-idx');
+  if(!list) return;
+  list.innerHTML = LP_FAQS.map((f,i)=>`<button type="button" onclick="pickFaq(${i})" class="faq-q ${i===lpFaqIdx?'on':''}"><span>${esc(f[0])}</span><i data-lucide="plus" class="w-4 h-4 shrink-0 ${i===lpFaqIdx?'rotate-45':''} transition-transform"></i></button>`).join('');
+  ans.textContent = LP_FAQS[lpFaqIdx][1];
+  idx.textContent = `${lpFaqIdx+1} / ${LP_FAQS.length}`;
+  lucide.createIcons();
+}
+function pickFaq(i){ lpFaqIdx=i; renderFaq(); }
+function stepFaq(d){ lpFaqIdx=(lpFaqIdx+d+LP_FAQS.length)%LP_FAQS.length; renderFaq(); }
+
+/* ==================== QUẢN LÝ AUTH & TÀI KHOẢN ==================== */
+const AUTH_TOKEN_KEY = 'wk_auth_token_v1';
+const DEMO_USER_KEY  = 'wk_demo_user_v1';
+const DEMO_PENDING_KEY = 'wk_demo_pending_v1';
+
+let authToken = safeLS.get(AUTH_TOKEN_KEY) || '';
+let currentUser = null;
+let authTabMode = 'login';
+let pendingVerifyEmail = '';
+let selectedUpgradePlan = 'PLUS';
+
+function getDeviceFp(){
+  let fp = safeLS.get('wk_device_fp');
+  if(!fp){
+    fp = 'dfp_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+    safeLS.set('wk_device_fp', fp);
+  }
+  return fp;
+}
+
+async function callAuthApi(action, payload={}){
+  if(isDemoMode()) return { ok:false, demo:true };
+  const body = { action, token: authToken, deviceFp: getDeviceFp(), ...payload };
+  const res = await fetch(AUTH_CONFIG.AUTH_API_URL, {
+    method: 'POST',
+    // Dùng text/plain để tránh lỗi CORS preflight OPTIONS khi gọi trực tiếp URL Google Apps Script (/exec)
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body)
+  });
+  const raw = await res.text();
+  try { return JSON.parse(raw); }
+  catch(e) { throw new Error('Máy chủ xác thực trả về phản hồi không hợp lệ (hãy kiểm tra quyền Deploy "Bất kỳ ai").'); }
+}
+
+function getDemoUser(){
+  try{
+    const u = JSON.parse(safeLS.get(DEMO_USER_KEY) || 'null');
+    if(!u) return null;
+    if(!u.quotaResetAt || new Date(u.quotaResetAt).getTime() <= Date.now()){
+      u.quotaUsed = 0;
+      u.quotaResetAt = new Date(Date.now() + 24*3600*1000).toISOString();
+      safeLS.set(DEMO_USER_KEY, JSON.stringify(u));
+    }
+    const cfg = PLAN_LIMITS[u.plan] || PLAN_LIMITS.FREE;
+    u.quotaLimit = cfg.daily;
+    u.quotaRemaining = Math.max(0, cfg.daily - (u.quotaUsed||0));
+    u.allowNote = cfg.allowNote;
+    u.allowFix = cfg.allowFix;
+    u.outputMode = cfg.outputMode;
+    return u;
+  }catch(e){ return null; }
+}
+
+function saveDemoUser(u){
+  safeLS.set(DEMO_USER_KEY, JSON.stringify(u));
+  currentUser = getDemoUser();
+  syncAuthUI();
+}
+
+async function restoreSession(){
+  if(isDemoMode()){
+    $('demo-mode-banner')?.classList.remove('hidden');
+    $('demo-plan-switcher')?.classList.remove('hidden');
+    currentUser = getDemoUser();
+    syncAuthUI();
+    return;
+  }
+  if(!authToken){ currentUser = null; syncAuthUI(); return; }
+  try{
+    const r = await callAuthApi('me');
+    if(r.ok && r.user){ currentUser = r.user; }
+    else { authToken = ''; safeLS.del(AUTH_TOKEN_KEY); currentUser = null; }
+  }catch(e){
+    currentUser = null;
+  }
+  syncAuthUI();
+}
+
+function syncAuthUI(){
+  const lpBtnLabel = $('lp-auth-label');
+  if(currentUser){
+    if(lpBtnLabel) lpBtnLabel.textContent = currentUser.name.split(' ').pop() || 'Vào App';
+    const plan = String(currentUser.plan||'FREE').toUpperCase();
+    const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+    const rem = currentUser.quotaRemaining ?? Math.max(0, cfg.daily - (currentUser.quotaUsed||0));
+    const lim = currentUser.quotaLimit ?? cfg.daily;
+
+    if($('hdr-plan-name')) $('hdr-plan-name').textContent = plan;
+    if($('hdr-quota-text')) $('hdr-quota-text').textContent = `${rem}/${lim} lượt`;
+    const dot = $('hdr-plan-dot');
+    if(dot) dot.style.background = rem>0 ? '#22c55e' : '#ef4444';
+
+    // Sidebar Plan Card
+    const sc = $('sidebar-plan-card');
+    if(sc){
+      const badgeCls = plan==='PRO'?'pro':plan==='PLUS'?'plus':'';
+      const pct = Math.min(100, Math.round(((currentUser.quotaUsed||0)/Math.max(1,lim))*100));
+      sc.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="pill ${badgeCls}">${esc(plan)}</span>
+            <span class="text-xs font-semibold t-ink truncate">${esc(currentUser.name)}</span>
+          </div>
+          <button onclick="openUpgradeModal('${plan==='FREE'?'PLUS':'PRO'}')" class="text-[11px] font-semibold t-ink underline shrink-0">${plan==='PRO'?'Quản lý':'Nâng cấp'}</button>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt duyệt còn lại</span><b class="t-ink">${rem}/${lim} lượt</b></div>
+          <div class="tk-bar-bg"><div class="tk-bar-fill ${rem===0?'crit':''}" style="width:${100-pct}%"></div></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] t-mut">
+          <span>${cfg.allowNote?'Đã mở File 2 Note':'Khóa File 2 Note'}</span>
+          <span class="font-mono font-semibold t-ink" id="sb-reset-cd">${fmtRemain(currentUser.quotaResetAt)}</span>
+        </div>`;
+    }
+
+    // Account modal
+    if($('acc-name')) $('acc-name').textContent = currentUser.name;
+    if($('acc-email')) $('acc-email').textContent = currentUser.email;
+    if($('acc-plan-badge')){
+      $('acc-plan-badge').textContent = plan;
+      $('acc-plan-badge').className = 'pill ' + (plan==='PRO'?'pro':plan==='PLUS'?'plus':'');
+    }
+    if($('acc-quota-val')) $('acc-quota-val').textContent = `${rem} / ${lim} lượt`;
+    if($('acc-note-status')) {
+      $('acc-note-status').innerHTML = cfg.allowFix
+        ? '<span style="color:#7e22ce">Note + Sửa lỗi (Pro)</span>'
+        : (cfg.allowNote ? '<span style="color:#16a34a">Đã mở Note màu</span>' : '<span style="color:#d97706">Cần nâng cấp</span>');
+    }
+  } else {
+    if(lpBtnLabel) lpBtnLabel.textContent = 'Đăng nhập';
+    if($('hdr-plan-name')) $('hdr-plan-name').textContent = 'KHÁCH';
+    if($('hdr-quota-text')) $('hdr-quota-text').textContent = '0 lượt';
+    const sc = $('sidebar-plan-card');
+    if(sc){
+      sc.innerHTML = `<div class="space-y-2 text-center"><p class="text-xs t-mut">Đăng nhập & xác thực Gmail để nhận 1 lượt duyệt miễn phí/ngày.</p><button onclick="openAuthModal('login')" class="btn w-full !h-9 text-xs">Đăng nhập ngay</button></div>`;
+    }
+  }
+  if(cur && Object.keys(cur.subs||{}).length) renderRes();
+  lucide.createIcons();
+}
+
+function showLanding(){
+  document.body.classList.remove('in-app');
+  $('app-view').classList.add('hidden');
+  $('landing-view').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  lucide.createIcons();
+}
+function showWorkspace(){
+  document.body.classList.add('in-app');
+  $('landing-view').classList.add('hidden');
+  $('app-view').classList.remove('hidden');
+  syncAuthUI();
+  render();
+  lucide.createIcons();
+}
+function onLandingAuthClick(){
+  if(currentUser) showWorkspace();
+  else openAuthModal('login');
+}
+function enterWorkspaceOrAuth(){
+  if(currentUser) showWorkspace();
+  else openAuthModal('register');
+}
+
+/* ==================== AUTH MODAL + MOON/STARS CANVAS ==================== */
+function openAuthModal(tab='login'){
+  switchAuthTab(tab);
+  $('verify-sender-label').textContent = AUTH_CONFIG.SENDER_EMAIL;
+  const m = $('auth-modal');
+  m.classList.add('on');
+  void m.offsetWidth;
+  m.classList.add('vis');
+  requestAnimationFrame(cvStart);
+  lucide.createIcons();
+}
+function closeAuthModal(){ clearInterval(otpTimerId);
+  const m = $('auth-modal');
+  m.classList.remove('vis');
+  setTimeout(()=>{ if(!m.classList.contains('vis')){ m.classList.remove('on'); cvStop(); } }, 350);
+}
+function switchAuthTab(tab){
+  authTabMode = tab;
+  $('auth-form').classList.remove('hidden');
+  $('auth-tabs').classList.remove('hidden');
+  $('auth-verify-panel').classList.add('hidden');
+  $('auth-forgot-panel')?.classList.add('hidden');
+  $('auth-forgot-link-wrap')?.classList.toggle('hidden', tab!=='login');
+  $('auth-error').textContent = '';
+  $('auth-tab-login').classList.toggle('active', tab==='login');
+  $('auth-tab-register').classList.toggle('active', tab==='register');
+  $('auth-name-wrap').classList.toggle('hidden', tab!=='register');
+  $('auth-pass2-wrap').classList.toggle('hidden', tab!=='register');
+  $('auth-submit-btn').textContent = tab==='register' ? 'Tạo tài khoản & Gửi link xác thực' : 'Đăng nhập';
+}
+let otpTimerId = null, otpExpiresAt = 0, demoOtpCode = '';
+function startOtpTimer(sec=300){
+  clearInterval(otpTimerId);
+  otpExpiresAt = Date.now() + sec * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.floor((otpExpiresAt - Date.now()) / 1000));
+    const el = $('verify-otp-timer');
+    if(el){
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const ss = String(left % 60).padStart(2, '0');
+      el.textContent = m + ':' + ss;
+    }
+    if(left <= 0) clearInterval(otpTimerId);
+  };
+  tick();
+  otpTimerId = setInterval(tick, 1000);
+}
+function openForgotPanel(){
+  $('auth-form').classList.add('hidden');
+  $('auth-tabs').classList.add('hidden');
+  $('auth-verify-panel').classList.add('hidden');
+  $('auth-forgot-panel').classList.remove('hidden');
+  $('forgot-email').value = $('auth-email').value.trim();
+  $('forgot-status').classList.add('hidden');
+  lucide.createIcons();
+}
+function buildForgotMailtoUrl(email, note){
+  const to = AUTH_CONFIG.ADMIN_EMAIL || 'hotro@wiky.io.vn';
+  const subject = `[AI Duyệt Giáo Án] Yêu cầu cấp lại mật khẩu - ${email || 'Tài khoản'}`;
+  const body = `Xin chào Admin,\n\nTôi bị quên mật khẩu tài khoản AI Duyệt Giáo Án.\n- Email đăng ký: ${email || '(chưa nhập)'}\n- Lời nhắn: ${note || 'Nhờ Admin kiểm tra trên Google Sheet và cấp lại mật khẩu giúp tôi.'}\n\nXin cảm ơn!`;
+  return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function prepareForgotMailto(e){
+  const email = $('forgot-email').value.trim();
+  const note = $('forgot-note').value.trim();
+  if(!email){ e.preventDefault(); showToast('Vui lòng nhập email đăng ký trước', 'warn'); return; }
+  $('forgot-mailto-link').href = buildForgotMailtoUrl(email, note);
+}
+async function submitForgotPassword(){
+  const email = $('forgot-email').value.trim().toLowerCase();
+  const note = $('forgot-note').value.trim();
+  const st = $('forgot-status'), btn = $('btn-forgot-send');
+  if(!email || !email.includes('@')){ st.classList.remove('hidden'); st.innerHTML='<span style="color:var(--red)">Vui lòng nhập email hợp lệ.</span>'; return; }
+  if(isDemoMode()){
+    st.classList.remove('hidden');
+    st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã tạo yêu cầu gửi tới <b>${esc(AUTH_CONFIG.ADMIN_EMAIL)}</b> kèm lời nhắn tự động.</span>`;
+    showToast('Bạn có thể bấm "Hoặc mở Gmail gửi trực tiếp" để test mailto!', 'info');
+    return;
+  }
+  btn.disabled = true;
+  try{
+    const r = await callAuthApi('forgot_password', {email, note});
+    st.classList.remove('hidden');
+    st.innerHTML = r.ok
+      ? `<span style="color:#16a34a">✓ ${esc(r.message)}</span>`
+      : `<span style="color:var(--red)">${esc(r.error||'Không gửi được yêu cầu.')}</span>`;
+    if(r.ok) showToast('Đã gửi yêu cầu tới Admin!', 'success');
+  }catch(e){
+    st.classList.remove('hidden');
+    st.innerHTML = '<span style="color:var(--red)">Lỗi kết nối. Bạn có thể bấm nút mở Gmail bên dưới.</span>';
+  }finally{ btn.disabled = false; }
+}
+function showVerifyPanel(email, expiresInSec=300){
+  pendingVerifyEmail = email;
+  $('auth-form').classList.add('hidden');
+  $('auth-tabs').classList.add('hidden');
+  $('auth-verify-panel').classList.remove('hidden');
+  $('verify-email-target').textContent = email;
+  if($('verify-otp-input')) $('verify-otp-input').value = '';
+  if($('verify-otp-err')) $('verify-otp-err').textContent = '';
+  $('btn-demo-verify').classList.toggle('hidden', !isDemoMode());
+  startOtpTimer(expiresInSec);
+  setTimeout(()=>$('verify-otp-input')?.focus(), 100);
+  lucide.createIcons();
+}
+async function submitOtpVerify(){
+  const inp = $('verify-otp-input'), err = $('verify-otp-err'), btn = $('btn-verify-otp');
+  const otp = String(inp?.value || '').replace(/\D/g, '').trim();
+  err.textContent = '';
+  if(otp.length !== 4){ err.textContent = 'Nhập đủ 4 chữ số.'; return; }
+  if(Date.now() > otpExpiresAt){ err.textContent = 'Mã đã hết hạn (5 phút). Hãy gửi lại.'; return; }
+  if(isDemoMode()){
+    if(demoOtpCode && otp !== demoOtpCode){ err.textContent = 'Sai mã OTP (mã xem thử: ' + demoOtpCode + ').'; return; }
+    simulateDemoVerify();
+    return;
+  }
+  btn.disabled = true;
+  try{
+    const r = await callAuthApi('verify_otp', { email: pendingVerifyEmail, otp });
+    if(!r.ok){ err.textContent = r.error || 'Mã OTP không đúng.'; return; }
+    clearInterval(otpTimerId);
+    authToken = r.token; safeLS.set(AUTH_TOKEN_KEY, authToken);
+    currentUser = r.user; syncAuthUI(); closeAuthModal(); showWorkspace();
+    showToast(r.message || 'Xác thực thành công!', 'success');
+  }catch(e){ err.textContent = 'Không kết nối được máy chủ.'; }
+  finally{ btn.disabled = false; }
+}
+function togglePassVis(id){
+  const el=$(id); if(!el) return;
+  el.type = el.type==='password' ? 'text' : 'password';
+}
+
+$('auth-form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const errEl = $('auth-error'); errEl.textContent = '';
+  const email = $('auth-email').value.trim().toLowerCase();
+  const password = $('auth-pass').value;
+  const name = $('auth-name').value.trim();
+  const pass2 = $('auth-pass2').value;
+  const btn = $('auth-submit-btn');
+
+  if(authTabMode === 'register'){
+    if(name.length < 2){ errEl.textContent = 'Vui lòng nhập họ tên hợp lệ.'; return; }
+    if(password.length < 6){ errEl.textContent = 'Mật khẩu cần tối thiểu 6 ký tự.'; return; }
+    if(password !== pass2){ errEl.textContent = 'Mật khẩu nhập lại không khớp.'; return; }
+    if(isDemoMode()){
+      demoOtpCode = String(Math.floor(1000 + Math.random() * 9000));
+      safeLS.set(DEMO_PENDING_KEY, JSON.stringify({name, email, password, plan:'FREE', otp:demoOtpCode}));
+      showVerifyPanel(email, 300);
+      showToast('[Xem thử] Mã OTP 4 số giả lập của bạn: ' + demoOtpCode + ' (hết hạn 5 phút)', 'info');
+      return;
+    }
+    btn.disabled = true;
+    try{
+      const r = await callAuthApi('register', {name, email, password});
+      if(!r.ok){ errEl.textContent = r.error || 'Không thể đăng ký.'; return; }
+      showVerifyPanel(email, r.expiresInSec || 300);
+      showToast(r.message || 'Đã gửi mã OTP 4 số & link xác nhận!', 'success');
+    }catch(err){ errEl.textContent = 'Không kết nối được máy chủ xác thực.'; }
+    finally{ btn.disabled = false; }
+  } else {
+    if(!email || !password){ errEl.textContent = 'Vui lòng nhập email và mật khẩu.'; return; }
+    if(isDemoMode()){
+      const u = getDemoUser();
+      if(u && u.email === email){
+        currentUser = u; syncAuthUI(); closeAuthModal(); showWorkspace();
+        showToast('Đăng nhập thành công (chế độ xem thử)!', 'success');
+        return;
+      }
+      saveDemoUser({
+        id: 'WKDEMO01', name: email.split('@')[0], email, verified: true,
+        plan: 'FREE', quotaUsed: 0, quotaResetAt: new Date(Date.now()+24*3600*1000).toISOString()
+      });
+      closeAuthModal(); showWorkspace();
+      showToast('Đã vào chế độ xem thử với gói Free (1 lượt/ngày)!', 'success');
+      return;
+    }
+    btn.disabled = true;
+    try{
+      const r = await callAuthApi('login', {email, password});
+      if(r.needVerify){ showVerifyPanel(email); showToast(r.error, 'warn'); return; }
+      if(!r.ok){ errEl.textContent = r.error || 'Đăng nhập thất bại.'; return; }
+      authToken = r.token; safeLS.set(AUTH_TOKEN_KEY, authToken);
+      currentUser = r.user; syncAuthUI(); closeAuthModal(); showWorkspace();
+      showToast('Chào mừng ' + currentUser.name + '!', 'success');
+    }catch(err){ errEl.textContent = 'Không kết nối được máy chủ đăng nhập.'; }
+    finally{ btn.disabled = false; }
+  }
+});
+
+async function resendVerifyEmail(){
+  if(!pendingVerifyEmail) return;
+  if(isDemoMode()){
+    demoOtpCode = String(Math.floor(1000 + Math.random() * 9000));
+    startOtpTimer(300);
+    showToast('[Xem thử] Mã OTP mới: ' + demoOtpCode + ' (hết hạn 5 phút)', 'success');
+    return;
+  }
+  try{
+    const r = await callAuthApi('resend_verify', {email: pendingVerifyEmail});
+    if(r.ok) startOtpTimer(r.expiresInSec || 300);
+    showToast(r.message || r.error || 'Đã xử lý yêu cầu', r.ok ? 'success' : 'error');
+  }catch(e){ showToast('Lỗi gửi lại email xác thực', 'error'); }
+}
+
+function simulateDemoVerify(){
+  const p = JSON.parse(safeLS.get(DEMO_PENDING_KEY) || '{}');
+  saveDemoUser({
+    id: 'WKDEMO' + Math.floor(Math.random()*900+100),
+    name: p.name || 'Giáo viên Mầm non',
+    email: p.email || pendingVerifyEmail || 'demo@gmail.com',
+    verified: true,
+    plan: 'FREE',
+    quotaUsed: 0,
+    quotaResetAt: new Date(Date.now()+24*3600*1000).toISOString()
+  });
+  safeLS.del(DEMO_PENDING_KEY);
+  closeAuthModal(); showWorkspace();
+  showToast('Xác thực thành công! Đã mở 1 lượt Free/ngày (File Note đang khóa).', 'success');
+}
+
+function openAccountModal(){
+  if(!currentUser){ openAuthModal('login'); return; }
+  syncAuthUI(); updateApiKeyUI();
+  $('account-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+function closeAccountModal(){ $('account-modal').classList.add('hidden'); }
+function openDemoSwitchModal(){
+  if(!currentUser){
+    saveDemoUser({id:'WKDEMO01',name:'Giáo viên Demo',email:'demo@gmail.com',verified:true,plan:'FREE',quotaUsed:0,quotaResetAt:new Date(Date.now()+24*3600*1000).toISOString()});
+  }
+  openAccountModal();
+}
+function setDemoPlan(plan){
+  const u = getDemoUser() || {id:'WKDEMO01',name:'Giáo viên Demo',email:'demo@gmail.com',verified:true};
+  u.plan = plan; u.quotaUsed = 0; u.quotaResetAt = new Date(Date.now()+24*3600*1000).toISOString();
+  saveDemoUser(u);
+  showToast(`Đã chuyển sang gói ${plan} (chế độ xem thử)`, 'success');
+}
+async function logoutUser(){
+  if(!isDemoMode() && authToken){ try{ await callAuthApi('logout'); }catch(e){} }
+  authToken = ''; safeLS.del(AUTH_TOKEN_KEY); safeLS.del(DEMO_USER_KEY);
+  currentUser = null;
+  closeAccountModal(); syncAuthUI(); showLanding();
+  showToast('Đã đăng xuất tài khoản', 'info');
+}
+
+/* ==================== UPGRADE MODAL ==================== */
+function openUpgradeModal(plan='PLUS'){
+  selectedUpgradePlan = (plan==='PRO') ? 'PRO' : 'PLUS';
+  selectUpgradePlan(selectedUpgradePlan);
+  $('upg-status').classList.add('hidden');
+  $('upgrade-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+function closeUpgradeModal(){ $('upgrade-modal').classList.add('hidden'); }
+function selectUpgradePlan(plan){
+  selectedUpgradePlan = plan;
+  const p = PLAN_LIMITS[plan] || PLAN_LIMITS.PLUS;
+  $('upg-sel-PLUS').style.borderColor = plan==='PLUS' ? 'var(--ink)' : 'var(--line)';
+  $('upg-sel-PRO').style.borderColor  = plan==='PRO'  ? 'var(--ink)' : 'var(--line)';
+  $('upg-plan-label').textContent = `${p.name} (${p.daily} lượt/ngày · Mở File Note)`;
+  $('upg-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ / 30 ngày`;
+  $('upg-bank-label').textContent = PAYMENT_CONFIG.bankName;
+  $('upg-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
+  const uid = currentUser ? currentUser.id : 'KHACH';
+  $('upg-memo').textContent = `WIKY ${uid} ${plan}`;
+}
+async function submitUpgradeRequest(){
+  if(!currentUser){ closeUpgradeModal(); openAuthModal('login'); showToast('Vui lòng đăng nhập trước khi nâng cấp.', 'warn'); return; }
+  const st = $('upg-status'); st.classList.remove('hidden');
+  if(isDemoMode()){
+    setDemoPlan(selectedUpgradePlan);
+    st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã kích hoạt ngay gói <strong>${selectedUpgradePlan}</strong> để bạn test mở khóa File 2 Note!</span>`;
+    return;
+  }
+  const btn = $('upg-submit-btn'); btn.disabled = true;
+  try{
+    const r = await callAuthApi('request_upgrade', {plan: selectedUpgradePlan});
+    if(r.ok){
+      st.innerHTML = `<span style="color:#16a34a">✓ ${esc(r.message)} (Mã đơn: <strong>${esc(r.orderId)}</strong>)</span>`;
+      showToast('Đã gửi yêu cầu nâng cấp!', 'success');
+    } else {
+      st.innerHTML = `<span style="color:#dc2626">${esc(r.error||'Lỗi gửi yêu cầu')}</span>`;
+    }
+  }catch(e){ st.innerHTML = '<span style="color:#dc2626">Không kết nối được máy chủ.</span>'; }
+  finally{ btn.disabled = false; }
+}
+
+/* ==================== BẦU TRỜI SAO & MẶT TRĂNG (EXACT 1:1 HOME WIKY SPACE) ==================== */
+let cW=0,cH=0,stars=[],ps=[],sh=[],raf=0;
+function cvSize(){
+  const cv=$('lgcv'); if(!cv) return;
+  const r=cv.parentNode.getBoundingClientRect(), d=devicePixelRatio||1;
+  cW=r.width; cH=r.height; cv.width=cW*d; cv.height=cH*d;
+  const g2=cv.getContext('2d'); g2.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(cW*cH/2400)},()=>({x:Math.random()*cW,y:Math.random()*cH*.85,r:Math.random()*1.2+.25,t:Math.random()*6.3,s:.01+Math.random()*.03}));
+}
+function cvFrame(){
+  const cv=$('lgcv'); if(!cv) return;
+  const g2=cv.getContext('2d');
+  g2.clearRect(0,0,cW,cH);g2.fillStyle='#fff';
+  stars.forEach(s=>{s.t+=s.s;g2.globalAlpha=.3+.7*Math.abs(Math.sin(s.t));g2.beginPath();g2.arc(s.x,s.y,s.r,0,6.283);g2.fill()});
+  if(Math.random()<.02)sh.push({x:cW*(.3+Math.random()*.8),y:Math.random()*cH*.3,vx:-(6+Math.random()*4),vy:3+Math.random()*2,l:0});
+  sh=sh.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.l++;const a=Math.max(0,1-s.l/55),gr=g2.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);
+   gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(1,'rgba(255,255,255,0)');g2.globalAlpha=1;g2.strokeStyle=gr;g2.lineWidth=1.8;g2.beginPath();g2.moveTo(s.x,s.y);g2.lineTo(s.x-s.vx*9,s.y-s.vy*9);g2.stroke();return s.l<55});
+  ps=ps.filter(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.01;q.l++;const a=1-q.l/q.m;g2.globalAlpha=Math.max(0,a);g2.fillStyle=q.c;g2.beginPath();g2.arc(q.x,q.y,q.r*(.5+a/2),0,6.283);g2.fill();return q.l<q.m});
+  raf=requestAnimationFrame(cvFrame);
+}
+function drawMoon(){
+  const c=$('lgmn'); if(!c) return;
+  const b=c.getBoundingClientRect(); if(!b.width) return;
+  const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(b.width*d),h=Math.round(b.height*d);c.width=w;c.height=h;
+  const g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data,R=w*.92,cx=w/2,top=46*d,cy=top+R;
+  let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const hs=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return hs(xi,yi)*(1-u)*(1-v)+hs(xi+1,yi)*u*(1-v)+hs(xi,yi+1)*(1-u)*v+hs(xi+1,yi+1)*u*v};
+  const fb=(x,y)=>{let a=.5,s=0,f=1;for(let i=0;i<5;i++){s+=a*vn(x*f,y*f);a*=.5;f*=2.03}return s};
+  const cr=[];
+  for(let i=0;i<90;i++){const nx=(rnd()-.5)*1.9,ny=-1+rnd()*.46;if(nx*nx+ny*ny>.985)continue;const rp=(5+40*Math.pow(rnd(),3))*d;cr.push({x:nx,y:ny,z:Math.sqrt(1-nx*nx-ny*ny),r:rp,dep:rp*.28,rim:rp*.07})}
+  const hm=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const nx=(x-cx)/R,ny=(y-cy)/R,q=nx*nx+ny*ny;if(q>=1)continue;
+   const nz=Math.sqrt(1-q);let v=(fb(nx*7+3,ny*7+9)-.5)*10*d+(fb(nx*28,ny*28)-.5)*2.4*d;
+   for(const k of cr){const dx=nx-k.x,dy=ny-k.y,dz=nz-k.z,dd=Math.sqrt(dx*dx+dy*dy+dz*dz)*R/k.r;if(dd<1.7){if(dd<1)v-=(1-dd*dd)*k.dep;const t=(dd-1)/.14;v+=k.rim*Math.exp(-t*t)}}
+   hm[y*w+x]=v;
+  }
+  const L=[-.18,-.86,.2],ll=Math.hypot(L[0],L[1],L[2]);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const nx=(x-cx)/R,ny=(y-cy)/R,q=nx*nx+ny*ny,rr=Math.sqrt(q),i=(y*w+x)*4,tp=Math.max(0,-ny/(rr||1)),gt=.3+.7*tp*tp*tp;
+   if(rr>=1){const e=(rr-1)*R/d;if(e>220)continue;const gl=gt*Math.min(1,y/(34*d))*(.9*Math.exp(-e/3.5)+.4*Math.exp(-e/16)+.12*Math.exp(-e/50)),t=Math.max(0,Math.min(1,(gl-.5)*2));
+    D[i]=190+65*t;D[i+1]=190+65*t;D[i+2]=195+60*t;D[i+3]=Math.min(255,gl*255);continue}
+   const nz=Math.sqrt(1-q),x1=Math.min(w-1,x+1),x0=Math.max(0,x-1),y1=Math.min(h-1,y+1),y0=Math.max(0,y-1);
+   const gx=(hm[y*w+x1]-hm[y*w+x0])/2,gy=(hm[y1*w+x]-hm[y0*w+x])/2;
+   let ax=nx-gx*1.3,ay=ny-gy*1.3,az=nz;const m=Math.hypot(ax,ay,az);ax/=m;ay/=m;az/=m;
+   const lam=Math.max(0,(ax*L[0]+ay*L[1]+az*L[2])/ll),depth=(y-top)/d,fade=.16+.84*Math.exp(-depth/75);
+   const mare=Math.max(0,Math.min(1,(fb(nx*2.4+9,ny*2.4+1)-.5)*5+.5)),s=(.04+lam*.95)*fade*(.95-.4*mare),edge=Math.pow(1-nz,5)*.9*gt;
+   D[i]=Math.min(255,190*s+200*edge);D[i+1]=Math.min(255,190*s+200*edge);D[i+2]=Math.min(255,195*s+205*edge);D[i+3]=255;
+  }
+  g.putImageData(im,0,0);
+}
+function cvStart(){
+  cvSize(); drawMoon(); cancelAnimationFrame(raf);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const g2=$('lgcv')?.getContext('2d');
+    if(g2){g2.fillStyle='#fff';stars.forEach(s=>{g2.globalAlpha=.7;g2.beginPath();g2.arc(s.x,s.y,s.r,0,6.283);g2.fill()})}
+  } else cvFrame();
+}
+function cvStop(){ cancelAnimationFrame(raf); ps=[]; sh=[]; }
+addEventListener('pointermove',e=>{
+  const m=$('auth-modal'), cv=$('lgcv');
+  if(!m||!cv||!m.classList.contains('vis')) return;
+  const r=cv.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return;
+  const C=['#ffffff','#d2d2d7','#ffffff','#8e8e93'];
+  for(let i=0;i<3;i++){const a=Math.random()*6.283,v=.4+Math.random()*1.6;ps.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.3,r:1+Math.random()*2.2,l:0,m:40+Math.random()*40,c:C[Math.floor(Math.random()*4)]})}
+},{passive:true});
+addEventListener('resize',()=>{if($('auth-modal')?.classList.contains('vis')){cvSize();drawMoon()}});
+
+/* ==================================================================
+   PHẦN LÕI THẨM ĐỊNH GIÁO ÁN (GIỮ NGUYÊN 100% TỪ DUYET_GIAO_AN.HTML)
+   ================================================================== */
+const FRAME = [
+  {k:'tq', t:'KẾT QUẢ THẨM ĐỊNH:', i:'clipboard-list', s:[['tq1','Đối tượng thẩm định'],['tq2','Chủ đề nhánh'],['tq3','Đánh giá chung']]},
+  {k:'p1', t:'I. LĨNH VỰC PHÁT TRIỂN TRẺ', i:'sprout', s:[['p1a','1.1 Đánh giá chung:'],['p1b','1.2 Lĩnh vực vượt trội:'],['p1c','1.3 Lĩnh vực bị mờ nhạt & hạn chế:'],['p1d','+ Giải pháp lồng ghép bổ sung:', 2]]},
+  {k:'p2', t:'II. ĐỐI CHIẾU CHƯƠNG TRÌNH GDMN HIỆN HÀNH', i:'book-open-check', s:[['p2a','2.1 Mục tiêu bài dạy:'],['p2b','2.2 Nội dung giáo dục:'],['p2c','2.3 Phương pháp:'],['p2d','2.4 Đánh giá trẻ:'],['p2e','+ Tiêu chí đạt chuẩn:', 2],['p2f','+ Tiêu chí chưa đạt:', 2]]},
+  {k:'p3', t:'III. LỒNG GHÉP PHƯƠNG PHÁP GIÁO DỤC', i:'puzzle', s:[['p3a','3.1 Phân tích lồng ghép phương pháp giáo dục:'],['p3b','3.2 Phân tích giảng dạy:']]},
+  {k:'p4', t:'IV. KIỂM TRA AN TOÀN GIÁO DỤC', i:'shield-check', s:[['p4a','4.1 Vật tư, đồ dùng dạy học:'],['p4b','4.2 Không gian và vận động:'],['p4c','4.3 Tâm lý và âm thanh:']]},
+  {k:'p5', t:'V. BẢNG CHỈ MỤC RÀ SOÁT LỖI', i:'spell-check', s:[['p51','5.1 Rà soát Lỗi Chính Tả & Văn Phong Ngôn Ngữ:'],['p52','5.2 Rà soát Mốc Thời Gian Cũ / Sai Quy Định:'],['','5.3 Kiểm tra tính đồng bộ hoạt động và mục tiêu:'],['p53a','A. Kiểm tra sự thay đổi hoạt động chơi ở góc trong tuần:', 2],['p53b','B. Kiểm tra tính đồng bộ giữa nhận xét trong tiết học và nhận xét cuối ngày:', 2],['p54','5.4 Kiểm tra tính nhất quán nội dung:'],['p55','5.5 Đối chiếu trùng lặp kịch bản / nội dung:', 1, true]]},
+  {k:'p6', t:'VI. ƯU ĐIỂM – HẠN CHẾ & ĐIỂM SÁNG TẠO', i:'award', s:[['','6.1 Đánh giá hai mặt chuyên môn:'],['p6a','- Ưu điểm:', 2],['p6b','- Hạn chế:', 2],['p6c','6.2 Điểm sáng tạo chuyên môn:'],['p6d','6.3 Đánh giá chung:']]}
+];
+const STAGES = [
+  { n: "Tổng quan, Lĩnh vực, Chương trình GDMN, Phương pháp & An toàn" },
+  { n: "Rà soát chính tả, văn phong & mốc thời gian" },
+  { n: "Hoạt động góc, đồng bộ nhận xét, nhất quán & trùng lặp" },
+  { n: "Ưu điểm, hạn chế, điểm sáng tạo & đánh giá chung" }
+];
+const cl = s => String(s==null?'':s).replace(/\*\*|__|`/g,'').replace(/^#{1,6}\s*/gm,'').replace(/\r/g,'').trim();
+const clKeepSpace = s => String(s==null?'':s).replace(/\r/g,'');
+function norm(b){
+  if(b==null)return[];
+  if(typeof b==='string')return[{t:'p',x:cl(b)}];
+  if(!Array.isArray(b))b=[b];
+  return b.map(x=>{
+    if(x==null)return null;
+    if(typeof x==='string')return{t:'p',x:cl(x)};
+    if(Array.isArray(x))return{t:'ul',x:x.map(cl)};
+    if(x.t==='table'||(x.cols&&x.rows))return{t:'table',cols:(x.cols||[]).map(cl),rows:(x.rows||[]).map(r=>(Array.isArray(r)?r:Object.values(r)).map((v,ci)=>ci===0?clKeepSpace(v):cl(v)))};
+    if(x.t==='kv')return{t:'kv',x:(x.x||[]).map(r=>[cl(r[0]),cl(r[1])])};
+    if(x.t==='ul'||Array.isArray(x.x))return{t:'ul',x:(x.x||[]).map(cl)};
+    return{t:'p',x:cl(x.x??x.text??'')};
+  }).filter(Boolean);
+}
+function blkText(b){
+  if(b.t==='ul')return b.x.map(s=>'- '+s).join('\n');
+  if(b.t==='kv')return b.x.map(r=>r[0]+': '+r[1]).join('\n');
+  if(b.t==='table')return[b.cols.join('\t'),...b.rows.map(r=>r.join('\t'))].join('\n');
+  return b.x;
+}
+const subVisible = (e,rep) => !e[3] || !!(rep && rep.hasRefs);
+const subText = (e,rep) => { const bl = e[0]?norm(rep.subs[e[0]]):[]; return (e[2]===2?'  ':'')+e[1]+(bl.length?'\n'+bl.map(blkText).join('\n'):''); };
+function groupText(sec,rep,i){ let t=[subText(sec.s[i],rep)]; for(let j=i+1;j<sec.s.length&&sec.s[j][2]===2;j++){if(subVisible(sec.s[j],rep))t.push(subText(sec.s[j],rep))} return t.join('\n\n'); }
+const secText = (sec,rep) => sec.t+'\n\n'+sec.s.filter(e=>subVisible(e,rep)).map(e=>subText(e,rep)).join('\n\n');
+const hasSec = (sec,rep) => sec.s.some(e=>subVisible(e,rep)&&e[0]&&rep.subs[e[0]]);
+const slug = s => (String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'').toUpperCase())||'GIAO_VIEN';
+const fileStamp = ts => { const d = new Date(ts||Date.now()); return String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+d.getFullYear(); };
+const fmtBytes = b => b>=1048576?(b/1048576).toFixed(2)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+
+function parseJson(t){
+  t=String(t||'').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'').trim();
+  try{return JSON.parse(t)}catch(e){}
+  const a=t.indexOf('{');if(a<0)throw new Error('Phản hồi của AI không phải JSON hợp lệ');
+  const b=t.lastIndexOf('}');
+  if(b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
+  let r=t.slice(a);
+  const close=s=>{const st=[];let inS=false,ex=false;for(const c of s){if(inS){if(ex)ex=false;else if(c==='\\')ex=true;else if(c==='"')inS=false}else if(c==='"')inS=true;else if(c==='{'||c==='[')st.push(c);else if(c==='}'||c===']')st.pop()}return s+(inS?'"':'')+st.reverse().map(c=>c==='{'?'}':']').join('')};
+  for(let n=0;n<400;n++){try{const o=JSON.parse(close(r));o._cut=true;return o}catch(e){const i=r.lastIndexOf(',');if(i<0)break;r=r.slice(0,i)}}
+  throw new Error('Không đọc được cấu trúc JSON do AI trả về');
+}
+
+function buildReportDoc(D, rep){
+  const {Document,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType,BorderStyle,ShadingType,Footer,PageNumber,LevelFormat,VerticalAlign,HeadingLevel} = D;
+  const F='Times New Roman', W=9355, NAVY='1F3864';
+  const run=(t,o={})=>new TextRun({text:String(t??''),font:F,size:o.size||24,bold:o.bold,italics:o.i,color:o.color});
+  const para=(t,o={})=>new Paragraph({alignment:o.al||AlignmentType.JUSTIFIED,spacing:{before:o.before||0,after:o.after??80,line:290},indent:o.ind,keepNext:o.kn,children:[run(t,o)]});
+  const bd={style:BorderStyle.SINGLE,size:4,color:'7F7F7F'}, borders={top:bd,bottom:bd,left:bd,right:bd};
+  function widths(cols,rows,n){
+    const w=Array.from({length:n},(_,j)=>{const a=[(cols&&cols[j]?String(cols[j]).length*.5:0),...rows.map(r=>Math.min(String(r[j]??'').length,220))];return Math.sqrt(Math.max(14,a.reduce((x,y)=>x+y,0)/a.length))});
+    const s=w.reduce((x,y)=>x+y,0);let o=w.map(x=>Math.max(1000,Math.round(x/s*W)));o[o.indexOf(Math.max(...o))]+=W-o.reduce((x,y)=>x+y,0);return o;
+  }
+  const cell=(t,w,o={})=>new TableCell({width:{size:w,type:WidthType.DXA},borders,verticalAlign:VerticalAlign.TOP,margins:{top:60,bottom:60,left:90,right:90},shading:o.fill?{type:ShadingType.CLEAR,fill:o.fill,color:'auto'}:undefined,children:String(t??'').split('\n').map(l=>new Paragraph({alignment:o.al||AlignmentType.LEFT,spacing:{after:30,line:250},children:[run(l,{size:21,bold:o.bold})]}))});
+  function table(cols,rows,kv){
+    const n=kv?2:cols.length;if(!n)return[];
+    rows=rows.map(r=>{r=r.slice(0,n);while(r.length<n)r.push('');return r});
+    const ws=kv?[2700,W-2700]:widths(cols,rows,n), trs=[];
+    if(!kv)trs.push(new TableRow({tableHeader:true,cantSplit:true,children:cols.map((c,j)=>cell(c,ws[j],{fill:'D9E2F3',bold:true,al:AlignmentType.CENTER}))}));
+    rows.forEach(r=>trs.push(new TableRow({cantSplit:true,children:r.map((c,j)=>cell(c,ws[j],kv&&j===0?{fill:'F2F2F2',bold:true}:{}))})));
+    return[new Table({width:{size:W,type:WidthType.DXA},columnWidths:ws,rows:trs}),new Paragraph({spacing:{after:80},children:[]})];
+  }
+  function blocks(bl){
+    const out=[];
+    norm(bl).forEach(b=>{
+      if(b.t==='ul')b.x.forEach(s=>out.push(new Paragraph({numbering:{reference:'bul',level:0},alignment:AlignmentType.JUSTIFIED,spacing:{after:50,line:290},children:[run(s)]})));
+      else if(b.t==='table')out.push(...table(b.cols,b.rows,false));
+      else if(b.t==='kv')out.push(...table(null,b.x,true));
+      else String(b.x).split('\n').filter(x=>x.trim()).forEach(s=>{
+        const tr=s.trim();
+        if(/^[-•]\s+/.test(tr)) out.push(new Paragraph({numbering:{reference:'bul',level:0},alignment:AlignmentType.JUSTIFIED,spacing:{after:50,line:290},children:[run(tr.replace(/^[-•]\s+/,''))]}));
+        else out.push(para(tr));
+      });
+    });
+    return out;
+  }
+  const meta=rep.meta||{}, kids=[];
+  kids.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:40},children:[run('BÁO CÁO THẨM ĐỊNH GIÁO ÁN MẦM NON',{size:30,bold:true,color:NAVY})]}));
+  const info=[meta.giao_vien&&'Giáo viên: '+meta.giao_vien,meta.lop_tuoi&&'Lớp: '+meta.lop_tuoi].filter(Boolean).join('  –  ');
+  if(info)kids.push(para(info,{al:AlignmentType.CENTER,size:23,i:true,after:20}));
+  kids.push(para('Ngày thẩm định: '+new Date(rep.time||Date.now()).toLocaleDateString('vi-VN'),{al:AlignmentType.CENTER,size:22,i:true,after:140}));
+  FRAME.forEach(sec=>{
+    if(!hasSec(sec,rep))return;
+    kids.push(new Paragraph({heading:HeadingLevel.HEADING_1,keepNext:true,spacing:{before:260,after:110},shading:{type:ShadingType.CLEAR,fill:NAVY,color:'auto'},children:[run(sec.t,{bold:true,color:'FFFFFF',size:24})]}));
+    sec.s.forEach(e=>{
+      if(!subVisible(e,rep))return;if(e[0]&&!rep.subs[e[0]])return;const lv2=e[2]===2;
+      kids.push(new Paragraph({heading:lv2?HeadingLevel.HEADING_3:HeadingLevel.HEADING_2,keepNext:true,spacing:{before:lv2?90:150,after:60},indent:lv2?{left:284}:undefined,children:[run(e[1],{bold:true,i:lv2,color:lv2?'2F5496':NAVY,size:24})]}));
+      if(e[0])kids.push(...blocks(rep.subs[e[0]]));
+    });
+  });
+  const hs=sz=>({run:{font:F,size:sz,bold:true},paragraph:{spacing:{before:180,after:60},keepNext:true}});
+  return new Document({creator:'Duyệt Giáo Án – Wiky',title:'Báo cáo nhận xét giáo án',styles:{default:{document:{run:{font:F,size:24,language:{value:'vi-VN'}}},heading1:hs(24),heading2:hs(24),heading3:hs(24)}},numbering:{config:[{reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'-',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:480,hanging:220}}}}]}]},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1417,right:1134}}},footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({children:['Trang ',PageNumber.CURRENT,' / ',PageNumber.TOTAL_PAGES],font:F,size:20})]})]})},children:kids}]});
+}
+
+function collectHighlightItems(rep){
+  const items=[], seen=new Set();
+  const push=(text,color,note,dupOnly=false)=>{const raw=String(text||'').replace(/\r/g,'');if(!raw.trim()||raw.trim().length<2)return;const key=color+'|'+(dupOnly?'1':'0')+'|'+raw;if(seen.has(key))return;seen.add(key);items.push({text:raw,color:color==='green'?'green':'yellow',note:String(note||''),dupOnly:!!dupOnly})};
+  if(Array.isArray(rep.highlights)) rep.highlights.forEach(h=>{if(h&&h.text)push(h.text,h.color,h.note,!!h.dupOnly)});
+  if(rep.subs&&rep.subs.p51) norm(rep.subs.p51).forEach(b=>{if(b.t==='table'&&Array.isArray(b.rows))b.rows.forEach(r=>{if(r[0]&&String(r[0]).trim().length>=2&&String(r[0]).trim().length<=160)push(String(r[0]).replace(/^[“"']|[”"']$/g,''),'yellow',r[2]||'',false)})});
+  return items;
+}
+const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const localName=el=>el.localName||(el.nodeName||'').split(':').pop();
+const childByLocal=(el,name)=>{for(const c of el.childNodes){if(c.nodeType===1&&localName(c)===name)return c}return null};
+function setHighlightOnRun(docXml,runEl,color){
+  let rPr=childByLocal(runEl,'rPr');
+  if(!rPr){rPr=docXml.createElementNS(W_NS,'w:rPr');runEl.insertBefore(rPr,runEl.firstChild)}
+  const ex=childByLocal(rPr,'highlight');if(ex)rPr.removeChild(ex);
+  const hl=docXml.createElementNS(W_NS,'w:highlight');hl.setAttribute('w:val',color==='green'?'green':'yellow');rPr.appendChild(hl);
+}
+function applyHighlightsToParagraph(docXml,pEl,items,dupSeen){
+  const runInfos=[];let fullText='';
+  const collectRuns=container=>{
+    for(const child of container.childNodes){
+      if(child.nodeType!==1)continue;const ln=localName(child);
+      if(ln==='r'){
+        if(Array.from(child.childNodes).some(n=>n.nodeType===1&&/^(drawing|pict|object|fldChar|instrText)$/.test(localName(n))))continue;
+        const tNodes=Array.from(child.childNodes).filter(n=>n.nodeType===1&&localName(n)==='t');
+        if(tNodes.length===1){const txt=tNodes[0].textContent||'';if(txt.length){runInfos.push({run:child,parent:container,tNode:tNodes[0],start:fullText.length,end:fullText.length+txt.length,text:txt});fullText+=txt}}
+      } else if(ln==='hyperlink'||ln==='ins'||ln==='smartTag') collectRuns(child);
+    }
+  };
+  collectRuns(pEl);if(!fullText.trim())return{yellow:0,green:0};
+  const matches=[];
+  for(const item of items){
+    const needle=item.text;let from=0;
+    while(from<=fullText.length-needle.length){
+      const idx=fullText.indexOf(needle,from);if(idx<0)break;from=idx+Math.max(1,needle.length);
+      if(item.dupOnly){const k=item.color+'|'+needle,cnt=(dupSeen.get(k)||0)+1;dupSeen.set(k,cnt);if(cnt===1)continue}
+      matches.push({start:idx,end:idx+needle.length,color:item.color});
+    }
+  }
+  if(!matches.length)return{yellow:0,green:0};
+  matches.sort((a,b)=>(a.start-b.start)||((a.end-a.start)-(b.end-b.start)));
+  const merged=[];let yCount=0,gCount=0;
+  for(const m of matches){const prev=merged[merged.length-1];if(prev&&m.start<prev.end){if(prev.color!=='yellow'&&m.color==='yellow'&&m.start===prev.start&&m.end===prev.end)prev.color='yellow';continue}merged.push({...m})}
+  merged.forEach(m=>{if(m.color==='green')gCount++;else yCount++});
+  for(const info of runInfos){
+    const overlapping=merged.filter(m=>m.end>info.start&&m.start<info.end);if(!overlapping.length)continue;
+    const cuts=new Set([0,info.text.length]);overlapping.forEach(m=>{cuts.add(Math.max(0,m.start-info.start));cuts.add(Math.min(info.text.length,m.end-info.start))});
+    const sorted=Array.from(cuts).sort((a,b)=>a-b), frag=docXml.createDocumentFragment();
+    for(let i=0;i<sorted.length-1;i++){
+      const s=sorted[i],e=sorted[i+1];if(e<=s)continue;
+      const segText=info.text.slice(s,e),hit=overlapping.find(m=>m.start<=info.start+s&&m.end>=info.start+e);
+      const newRun=info.run.cloneNode(true),newT=childByLocal(newRun,'t');newT.textContent=segText;newT.setAttribute('xml:space','preserve');
+      if(hit)setHighlightOnRun(docXml,newRun,hit.color);frag.appendChild(newRun);
+    }
+    info.parent.replaceChild(frag,info.run);
+  }
+  return{yellow:yCount,green:gCount};
+}
+async function buildNoteDocx(arrayBuffer, rep){
+  if(!window.JSZip)throw new Error('Chưa tải được thư viện JSZip.');
+  const zip=await JSZip.loadAsync(arrayBuffer), items=collectHighlightItems(rep);
+  const targetXmlFiles=Object.keys(zip.files).filter(n=>/^word\/(document|header\d+|footer\d+)\.xml$/i.test(n));
+  const parser=new DOMParser(), serializer=new XMLSerializer(), dupSeen=new Map();
+  let yellowCount=0,greenCount=0;
+  for(const path of targetXmlFiles){
+    const xmlDoc=parser.parseFromString(await zip.file(path).async('string'),'application/xml');
+    if(xmlDoc.getElementsByTagName('parsererror').length)continue;
+    const allNodes=xmlDoc.getElementsByTagName('*'), paragraphs=[];
+    for(let i=0;i<allNodes.length;i++)if(localName(allNodes[i])==='p')paragraphs.push(allNodes[i]);
+    for(const p of paragraphs){const r=applyHighlightsToParagraph(xmlDoc,p,items,dupSeen);yellowCount+=r.yellow;greenCount+=r.green}
+    zip.file(path,serializer.serializeToString(xmlDoc));
+  }
+  return{blob:await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),yellowCount,greenCount,totalMatched:yellowCount+greenCount,totalItems:items.length};
+}
+
+/* ===== TẠO FILE 3 (GÓI PRO): SỬA SẴN LỖI CHÍNH TẢ & NỘI DUNG, GIỮ 100% ĐỊNH DẠNG GỐC ===== */
+function collectFixItems(rep){
+  const items=[], seen=new Set();
+  const push=(find,replace,type='spelling',note='')=>{
+    const f=String(find||'').replace(/\r/g,'').trim();
+    const r=String(replace||'').replace(/\r/g,'').trim();
+    if(!f||!r||f===r||f.length<2||f.length>240)return;
+    const k=f+'=>'+r;if(seen.has(k))return;seen.add(k);
+    items.push({find:f,replace:r,type:type==='content'?'content':'spelling',note:String(note||'')});
+  };
+  if(Array.isArray(rep.fixes)){
+    rep.fixes.forEach(x=>{ if(x&&x.find&&x.replace) push(x.find,x.replace,x.type,x.note); });
+  }
+  // Bổ sung chắc chắn mọi cặp sửa chính tả từ bảng 5.1 (cột 0 = lỗi, cột 1 = đề xuất sửa)
+  if(rep.subs&&rep.subs.p51){
+    norm(rep.subs.p51).forEach(b=>{
+      if(b.t==='table'&&Array.isArray(b.rows)){
+        b.rows.forEach(r=>{
+          const f=String(r[0]||'').replace(/^[“"']|[”"']$/g,'').trim();
+          const repTxt=String(r[1]||'').replace(/^[“"']|[”"']$/g,'').trim();
+          if(f&&repTxt&&repTxt.length<=240) push(f,repTxt,'spelling',r[2]||'');
+        });
+      }
+    });
+  }
+  // Ưu tiên thay cụm dài trước để tránh cắt vụn cụm ngắn
+  return items.sort((a,b)=>b.find.length-a.find.length);
+}
+function applyFixesToParagraph(pEl, items){
+  const runInfos=[]; let fullText='';
+  const collectRuns=container=>{
+    for(const child of container.childNodes){
+      if(child.nodeType!==1)continue; const ln=localName(child);
+      if(ln==='r'){
+        if(Array.from(child.childNodes).some(n=>n.nodeType===1&&/^(drawing|pict|object|fldChar|instrText)$/.test(localName(n))))continue;
+        const tNodes=Array.from(child.childNodes).filter(n=>n.nodeType===1&&localName(n)==='t');
+        if(tNodes.length===1){const txt=tNodes[0].textContent||'';if(txt.length){runInfos.push({tNode:tNodes[0],start:fullText.length,end:fullText.length+txt.length,text:txt});fullText+=txt}}
+      } else if(ln==='hyperlink'||ln==='ins'||ln==='smartTag') collectRuns(child);
+    }
+  };
+  collectRuns(pEl); if(!fullText.trim()) return 0;
+  let fixedCount=0;
+  for(const item of items){
+    let pos=fullText.indexOf(item.find);
+    while(pos>=0){
+      const end=pos+item.find.length;
+      const hitRuns=runInfos.filter(r=>r.end>pos&&r.start<end);
+      if(!hitRuns.length) break;
+      const first=hitRuns[0], last=hitRuns[hitRuns.length-1];
+      const prefix=first.text.slice(0,Math.max(0,pos-first.start));
+      const suffix=last.text.slice(Math.max(0,end-last.start));
+      if(first===last){
+        first.text=prefix+item.replace+suffix;
+        first.tNode.textContent=first.text;
+        first.tNode.setAttribute('xml:space','preserve');
+      } else {
+        first.text=prefix+item.replace;
+        first.tNode.textContent=first.text;
+        first.tNode.setAttribute('xml:space','preserve');
+        for(let i=1;i<hitRuns.length-1;i++){ hitRuns[i].text=''; hitRuns[i].tNode.textContent=''; }
+        last.text=suffix;
+        last.tNode.textContent=last.text;
+        last.tNode.setAttribute('xml:space','preserve');
+      }
+      // Cập nhật lại mốc start/end sau khi thay đổi độ dài
+      let cur=0; fullText='';
+      for(const r of runInfos){ r.start=cur; cur+=r.text.length; r.end=cur; fullText+=r.text; }
+      fixedCount++;
+      pos=fullText.indexOf(item.find, pos+item.replace.length);
+    }
+  }
+  return fixedCount;
+}
+async function buildFixedDocx(arrayBuffer, rep){
+  if(!window.JSZip)throw new Error('Chưa tải được thư viện JSZip.');
+  const zip=await JSZip.loadAsync(arrayBuffer), items=collectFixItems(rep);
+  const targetXmlFiles=Object.keys(zip.files).filter(n=>/^word\/(document|header\d+|footer\d+)\.xml$/i.test(n));
+  const parser=new DOMParser(), serializer=new XMLSerializer();
+  let fixedCount=0;
+  for(const path of targetXmlFiles){
+    const xmlDoc=parser.parseFromString(await zip.file(path).async('string'),'application/xml');
+    if(xmlDoc.getElementsByTagName('parsererror').length)continue;
+    const allNodes=xmlDoc.getElementsByTagName('*'), paragraphs=[];
+    for(let i=0;i<allNodes.length;i++)if(localName(allNodes[i])==='p')paragraphs.push(allNodes[i]);
+    for(const p of paragraphs) fixedCount+=applyFixesToParagraph(p,items);
+    zip.file(path,serializer.serializeToString(xmlDoc));
+  }
+  return{blob:await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),fixedCount,totalItems:items.length};
+}
+
+/* ==================== KEY VAULT & PROVIDERS ==================== */
+function keyFp(k){let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return'fp_'+(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const PROVIDERS = {
+  gemini:{name:'Gemini',fullName:'Google Gemini',cls:'pv-gemini',fallbackModels:['gemini-3.0-flash-lite','gemini-3.0-flash','gemini-2.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash-lite','gemini-2.0-flash','gemini-2.5-pro']},
+  openai:{name:'ChatGPT',fullName:'OpenAI (ChatGPT)',cls:'pv-openai',baseUrl:'https://api.openai.com/v1',fallbackModels:['gpt-4.1','gpt-4o','gpt-4.1-mini','gpt-4o-mini']},
+  anthropic:{name:'Claude',fullName:'Anthropic Claude',cls:'pv-anthropic',baseUrl:'https://api.anthropic.com/v1',fallbackModels:['claude-sonnet-4-20250514','claude-3-7-sonnet-latest','claude-3-5-sonnet-latest']},
+  deepseek:{name:'DeepSeek',fullName:'DeepSeek',cls:'pv-deepseek',baseUrl:'https://api.deepseek.com/v1',fallbackModels:['deepseek-chat','deepseek-reasoner']},
+  groq:{name:'Groq',fullName:'Groq Cloud',cls:'pv-groq',baseUrl:'https://api.groq.com/openai/v1',fallbackModels:['llama-3.3-70b-versatile','llama-3.1-8b-instant']},
+  openrouter:{name:'OpenRouter',fullName:'OpenRouter',cls:'pv-openrouter',baseUrl:'https://openrouter.ai/api/v1',fallbackModels:['google/gemini-2.5-flash','openai/gpt-4o','anthropic/claude-sonnet-4']},
+  xai:{name:'Grok',fullName:'xAI Grok',cls:'pv-xai',baseUrl:'https://api.x.ai/v1',fallbackModels:['grok-3','grok-3-mini']},
+  custom:{name:'Custom',fullName:'OpenAI-Compatible Tùy chỉnh',cls:'pv-custom',baseUrl:'',fallbackModels:[]}
+};
+function detectProvider(k){
+  const s=String(k||'').trim();if(!s)return'gemini';
+  if(s.startsWith('AIza'))return'gemini';if(s.startsWith('sk-ant-'))return'anthropic';
+  if(s.startsWith('sk-or-'))return'openrouter';if(s.startsWith('gsk_'))return'groq';
+  if(s.startsWith('xai-'))return'xai';if(s.startsWith('sk-'))return'openai';
+  return'custom';
+}
+const resolveDraftProvider=(v,ov)=>(ov&&ov!=='auto'&&PROVIDERS[ov])?ov:detectProvider(v);
+const pvBadgeHtml=pv=>{const p=PROVIDERS[pv]||PROVIDERS.custom;return`<span class="pv-badge ${p.cls}" title="${esc(p.fullName)}">${esc(p.name)}</span>`};
+const pvOptionsHtml=sel=>{const c=sel||'auto';return`<option value="auto"${c==='auto'?' selected':''}>Tự nhận diện</option>`+Object.entries(PROVIDERS).map(([k,v])=>`<option value="${k}"${c===k?' selected':''}>${esc(v.name)}</option>`).join('')};
+const maskApiKey=k=>!k?'':k.slice(0,k.length<=10?2:5)+'***';
+
+const KeyVault=(()=>{
+  const LS='mn_key_vault_v2',DB='mn_vault_db',ST='k',ID='master';
+  const enc=new TextEncoder(),dec=new TextDecoder();
+  const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  let main='',backups=[],provMap={},customCfg={baseUrl:'',model:''};
+  const hasCrypto=()=>!!(window.crypto&&crypto.subtle&&window.indexedDB);
+  const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  async function masterKey(){const db=await idb();const got=await new Promise((res,rej)=>{const q=db.transaction(ST).objectStore(ST).get(ID);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(got)return got;const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await new Promise((res,rej)=>{const t=db.transaction(ST,'readwrite');t.objectStore(ST).put(k,ID);t.oncomplete=res;t.onerror=()=>rej(t.error)});return k}
+  const xor=u=>u.map((x,i)=>x^(97+(i*7)%89));
+  async function seal(t){if(hasCrypto()){const iv=crypto.getRandomValues(new Uint8Array(12));return{v:2,m:'gcm',iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await masterKey(),enc.encode(t))))}}return{v:2,m:'obf',ct:b64(xor(enc.encode(t)))}}
+  async function open(rec){if(rec.m==='obf')return dec.decode(xor(unb64(rec.ct)));return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},await masterKey(),unb64(rec.ct)))}
+  async function persist(){if(!main&&!backups.length){safeLS.del(LS);return}safeLS.set(LS,JSON.stringify(await seal(JSON.stringify({m:main,b:backups,p:provMap,c:customCfg}))))}
+  async function init(){const rec=JSON.parse(safeLS.get(LS)||'null');if(rec){try{const o=JSON.parse(await open(rec));main=o.m||'';backups=Array.isArray(o.b)?o.b:[];provMap=o.p||{};customCfg=o.c||{baseUrl:'',model:''}}catch(e){main='';backups=[]}}}
+  async function save(m,b,pMap,cCfg){main=(m||'').trim();backups=(b||[]).map(k=>k.trim()).filter(k=>k&&k!==main);provMap=pMap||{};if(cCfg)customCfg={baseUrl:(cCfg.baseUrl||'').trim().replace(/\/+$/,''),model:(cCfg.model||'').trim()};await persist()}
+  return{init,save,main:()=>main,backups:()=>backups.slice(),all:()=>[...new Set([main,...backups].filter(Boolean))],getProvider:k=>!k?'gemini':((provMap[keyFp(k)]&&provMap[keyFp(k)]!=='auto'&&PROVIDERS[provMap[keyFp(k)]])?provMap[keyFp(k)]:detectProvider(k)),getOverride:k=>!k?'auto':(provMap[keyFp(k)]||'auto'),customCfg:()=>({...customCfg})};
+})();
+const getAllKeys=()=>KeyVault.all();
+
+let draft={main:'',mainProv:'auto',backups:[]},_rid=0;
+function resetKeyDraft(){const m=KeyVault.main(),c=KeyVault.customCfg();draft={main:m,mainProv:KeyVault.getOverride(m),backups:KeyVault.backups().map(v=>({id:++_rid,value:v,prov:KeyVault.getOverride(v)}))};if($('custom-base-url'))$('custom-base-url').value=c.baseUrl||'';if($('custom-model-id'))$('custom-model-id').value=c.model||'';renderKeySlots()}
+function clearKeyDraft(){draft={main:'',mainProv:'auto',backups:[]};renderKeySlots()}
+function keySlotHtml(id,value,provOverride,ph,removable){
+  const resolved=value?resolveDraftProvider(value,provOverride):'gemini';
+  const del=`<button type="button" class="icon-btn shrink-0" title="Xóa" data-act="del" data-id="${id}"><i data-lucide="trash-2"></i></button>`;
+  if(value)return`<div class="key-row items-center"><div class="secret-chip"><i data-lucide="lock" class="w-4 h-4 shrink-0"></i>${pvBadgeHtml(resolved)}<span class="font-mono truncate">${maskApiKey(value)}</span></div><select class="pv-sel" data-pv-id="${id}">${pvOptionsHtml(provOverride)}</select>${del}</div>`;
+  return`<div class="key-row items-center"><input type="password" data-id="${id}" class="key-entry field flex-1 min-w-0 px-3.5 py-2.5 rounded-xl font-mono text-xs" placeholder="${ph}" autocomplete="new-password">${removable?del:''}</div>`;
+}
+function renderKeySlots(){
+  const m=$('main-key-slot'),l=$('backup-list');if(!m||!l)return;
+  m.innerHTML=keySlotHtml('main',draft.main,draft.mainProv,'Dán AIza…, sk-…, sk-ant-…, gsk_…, sk-or-…',false);
+  l.innerHTML=draft.backups.map(b=>keySlotHtml(b.id,b.value,b.prov,'Dán API Key dự phòng...',true)).join('');
+  if($('backup-count'))$('backup-count').innerText=draft.backups.filter(b=>b.value).length;
+  const usesCustom=(draft.main&&resolveDraftProvider(draft.main,draft.mainProv)==='custom')||draft.backups.some(b=>b.value&&resolveDraftProvider(b.value,b.prov)==='custom');
+  $('custom-endpoint-box')?.classList.toggle('hidden',!usesCustom);
+  lucide.createIcons();
+}
+function commitKeyEntry(inp){const v=(inp.value||'').trim();if(!v)return false;const id=inp.dataset.id;if(id==='main'){draft.main=v;draft.mainProv='auto'}else{const b=draft.backups.find(x=>String(x.id)===id);if(b){b.value=v;b.prov='auto'}}inp.value='';showToast(`Đã nhận diện: ${PROVIDERS[detectProvider(v)].fullName}`,'success');return true}
+function addBackupRow(){draft.backups.push({id:++_rid,value:'',prov:'auto'});if($('backup-panel').classList.contains('hidden'))toggleBackupKeys();renderKeySlots()}
+function toggleBackupKeys(){const p=$('backup-panel');p.classList.toggle('hidden');$('backup-chevron').style.transform=p.classList.contains('hidden')?'':'rotate(180deg)'}
+
+document.addEventListener('change',e=>{const t=e.target;if(t.classList?.contains('key-entry')&&commitKeyEntry(t)){renderKeySlots();renderModelSelectOptions()}else if(t.dataset?.pvId){const id=t.dataset.pvId;if(id==='main')draft.mainProv=t.value;else{const b=draft.backups.find(x=>String(x.id)===id);if(b)b.prov=t.value}renderKeySlots();renderModelSelectOptions()}});
+document.addEventListener('paste',e=>{if(e.target.classList?.contains('key-entry'))setTimeout(()=>{if(commitKeyEntry(e.target)){renderKeySlots();renderModelSelectOptions()}},0)});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-act="del"]');if(!b||!$('api-modal').contains(b))return;if(b.dataset.id==='main'){draft.main='';draft.mainProv='auto'}else draft.backups=draft.backups.filter(x=>String(x.id)!==b.dataset.id);renderKeySlots();renderModelSelectOptions()});
+
+/* ==================== TOKEN ANALYTICS & MODELS ==================== */
+const TOKEN_STORAGE_KEY='mn_gemini_token_usage_v1', TOKEN_MAX_KEY='mn_gemini_token_max_limit';
+let tokenMaxLimit=parseInt(safeLS.get(TOKEN_MAX_KEY)||'250000',10)||250000;
+let activeKeyIdx=0, activeTab='review', hist=[], cur=null, running=false, uploadCollapsed=false;
+let stopRequested=false, activeControllers=new Set(), runStartedAt=0, runElapsedSec=0, runTimerId=null, liveModelLabel='';
+const files={main:null,refs:[]}, badModels=new Set(), stat=['','','',''], noteCache=new Map(), fixCache=new Map(), reportSizeCache=new Map();
+let selectedModel=safeLS.get('mn_td_model')||'auto', discoveredModels=[];
+const fmtElapsed=sec=>`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+
+function getPacificResetInfo(){
+  const now=new Date(), ptDateStr=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(now);
+  const getP=t=>parseInt(parts.find(p=>p.type===t)?.value||'0',10); let h=getP('hour');if(h===24)h=0;
+  return{ptDayKey:ptDateStr,remainSec:Math.max(1,86400-(h*3600+getP('minute')*60+getP('second')))};
+}
+function loadTokenUsageData(){const {ptDayKey}=getPacificResetInfo();try{const raw=JSON.parse(safeLS.get(TOKEN_STORAGE_KEY)||'null');if(raw&&raw.day===ptDayKey&&raw.keys)return raw}catch(e){}return{day:ptDayKey,keys:{}}}
+function saveTokenUsageData(d){safeLS.set(TOKEN_STORAGE_KEY,JSON.stringify(d))}
+function recordKeyTokenUsage(k,tokens,ex=false,rl=false){if(!k)return;const fp=keyFp(k),d=loadTokenUsageData();if(!d.keys[fp])d.keys[fp]={used:0,requests:0,exhausted:false,rateLimitUntil:0};if(tokens>0){d.keys[fp].used+=tokens;d.keys[fp].requests++}if(ex)d.keys[fp].exhausted=true;if(rl)d.keys[fp].rateLimitUntil=Date.now()+60000;saveTokenUsageData(d);renderTokenAnalytics()}
+const isKeyDailyExhausted=k=>{const r=loadTokenUsageData().keys[keyFp(k)];return!!(r&&(r.exhausted||r.used>=tokenMaxLimit))};
+const isKeyRateLimited=k=>{const r=loadTokenUsageData().keys[keyFp(k)];return!!(r&&r.rateLimitUntil>Date.now())};
+function toggleTokenLimitEdit(){const el=$('token-limit-editor');el.classList.toggle('hidden');if(!el.classList.contains('hidden'))$('token-max-input').value=tokenMaxLimit}
+function quickSetTokenLimit(v){$('token-max-input').value=v;saveTokenMaxLimit()}
+function saveTokenMaxLimit(){const v=parseInt($('token-max-input').value,10);if(!v||v<1000)return;tokenMaxLimit=v;safeLS.set(TOKEN_MAX_KEY,String(v));$('token-limit-editor').classList.add('hidden');renderTokenAnalytics();showToast('Đã lưu hạn mức token','success')}
+function renderTokenAnalytics(){
+  const listEl=$('token-keys-list');if(!listEl)return;
+  const allKeys=getAllKeys(),data=loadTokenUsageData();
+  if(!allKeys.length){listEl.innerHTML=`<div class="glass-inset p-3 rounded-xl text-center space-y-1.5"><p class="text-[12px] t-mut">Chưa có API Key nào.</p><button type="button" onclick="openApiKeyModal()" class="chip !h-7 text-[11px]">+ Thêm API Key</button></div>`;return}
+  listEl.innerHTML=allKeys.map((k,idx)=>{const r=data.keys[keyFp(k)]||{used:0,requests:0},used=r.used||0,pct=Math.min(100,Math.round(used/tokenMaxLimit*100));return`<div class="glass-inset p-2.5 rounded-xl space-y-1.5"><div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0">${pvBadgeHtml(KeyVault.getProvider(k))}<span class="text-[11.5px] font-semibold t-ink truncate">${idx?'Dự phòng #'+idx:'Key chính'}</span></div><span class="text-[10.5px] font-mono t-mut">${used.toLocaleString('vi-VN')} / ${tokenMaxLimit.toLocaleString('vi-VN')}</span></div><div class="tk-bar-bg"><div class="tk-bar-fill ${pct>=90?'crit':pct>=70?'warn':''}" style="width:${pct}%"></div></div></div>`}).join('');
+}
+function startGlobalTickers(){
+  const tick=()=>{
+    const info=getPacificResetInfo();
+    const h=String(Math.floor(info.remainSec/3600)).padStart(2,'0'),m=String(Math.floor((info.remainSec%3600)/60)).padStart(2,'0'),s=String(info.remainSec%60).padStart(2,'0');
+    if($('token-reset-countdown'))$('token-reset-countdown').textContent=`${h}:${m}:${s}`;
+    if(currentUser){
+      const cd=fmtRemain(currentUser.quotaResetAt);
+      if($('sb-reset-cd'))$('sb-reset-cd').textContent=cd;
+      if($('acc-reset-countdown'))$('acc-reset-countdown').textContent=cd;
+    }
+  };
+  tick(); setInterval(tick,1000);
+}
+
+const MODEL_CACHE_KEY='mn_td_discovered_models_v2';
+function loadModelCache(k,pv){try{const a=JSON.parse(safeLS.get(MODEL_CACHE_KEY)||'{}'),c=a[pv+':'+keyFp(k)];if(c&&Date.now()-c.ts<21600000&&c.models?.length)return c.models}catch(e){}return null}
+function saveModelCache(k,pv,models){try{const a=JSON.parse(safeLS.get(MODEL_CACHE_KEY)||'{}');a[pv+':'+keyFp(k)]={ts:Date.now(),models};safeLS.set(MODEL_CACHE_KEY,JSON.stringify(a))}catch(e){}}
+// Xếp hạng mô hình tiết kiệm token: ưu tiên dòng 3.x / 2.x (flash-lite / flash) trước, rồi mới tới pro / carbon / ultra / reasoning
+function scoreModelTokenSaver(id, pv){
+  const s = String(id||'').toLowerCase();
+  if(/(embedding|imagen|veo|tts|audio|whisper|aqa|live|dialog|dall-e|moderation|realtime|transcribe|sora|image|robotics)/.test(s)) return -1000;
+  const isHeavy = /(carbon|ultra|opus|gpt-5|o1-|o3-|o4-|pro-preview|thinking|reasoner)/.test(s);
+  if(pv==='gemini'){
+    if(!s.includes('gemini')) return -1000;
+    let sc = 0;
+    const vm = s.match(/gemini-(\d+)(?:\.(\d+))?/);
+    const maj = vm ? parseInt(vm[1],10) : 0;
+    const min = vm ? parseInt(vm[2]||'0',10) : 0;
+    // Ưu tiên thế hệ 3.x và 2.x gọn nhẹ trước
+    if(maj === 3) sc += 320 + min*10;
+    else if(maj === 2) sc += 260 + min*10;
+    else if(maj >= 4) sc += 120 + min*5; // Đẩy dòng 4+/carbon xuống sau để tránh hao token
+    else sc += 100;
+    if(s.includes('flash-lite')) sc += 65;
+    else if(s.includes('flash')) sc += 55;
+    else if(s.includes('lite')) sc += 45;
+    else if(s.includes('pro')) sc -= 60;
+    if(s.includes('carbon')) sc -= 180;
+    if(s.includes('ultra')) sc -= 200;
+    if(/thinking/.test(s)) sc -= 50;
+    if(/-(exp|experimental|001)/.test(s)) sc -= 15;
+    return sc;
+  }
+  if(pv==='openai'){
+    if(!/^(gpt-|o1|o3|o4|chatgpt-)/.test(s)) return -1000;
+    if(/mini|nano/.test(s)) return 320;
+    if(/^gpt-4\.1|^gpt-4o/.test(s)) return 260;
+    if(isHeavy) return 90;
+    return 180;
+  }
+  if(pv==='anthropic'){
+    if(!s.includes('claude')) return -1000;
+    if(/haiku/.test(s)) return 320;
+    if(/sonnet/.test(s)) return 250;
+    if(/opus/.test(s)) return 90;
+    return 160;
+  }
+  return isHeavy ? 90 : 200;
+}
+function rankModelsTokenSaver(ids, pv){
+  const clean = [...new Set(ids.map(x=>String(x||'').replace(/^models\//,'').trim()).filter(Boolean))];
+  return clean.map(id=>({id, sc:scoreModelTokenSaver(id,pv)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).map(x=>x.id);
+}
+async function discoverModels(key,force=false,pvOverride=null){
+  const pv=pvOverride||KeyVault.getProvider(key), pInfo=PROVIDERS[pv]||PROVIDERS.gemini;
+  if(!key)return pInfo.fallbackModels.slice();
+  if(!force){const c=loadModelCache(key,pv);if(c)return c}
+  try{
+    const hdrs={'X-Provider':pv,'X-User-Api-Key':key};if(LICENSE_KEY)hdrs['X-License-Key']=LICENSE_KEY;
+    const res=await fetch(API_BASE.replace(/\/+$/,'')+'/api/models',{method:'POST',headers:hdrs});
+    if(res.ok){const data=await res.json();if(Array.isArray(data.models)&&data.models.length){const ranked=rankModelsTokenSaver(data.models,pv);if(ranked.length){saveModelCache(key,pv,ranked);return ranked}}}
+  }catch(e){}
+  return pInfo.fallbackModels.slice();
+}
+function renderModelSelectOptions(){
+  const sel=$('model-select');if(!sel)return;
+  const k=draft.main||draft.backups.find(b=>b.value)?.value||KeyVault.main();
+  const pv=k?(draft.main?resolveDraftProvider(draft.main,draft.mainProv):KeyVault.getProvider(k)):'gemini';
+  const pInfo=PROVIDERS[pv]||PROVIDERS.gemini, list=(k&&loadModelCache(k,pv))||pInfo.fallbackModels.slice();
+  sel.innerHTML=`<option value="auto">Tự động (${esc(pInfo.name)}) - Tối ưu nhất</option>`+list.map((m,i)=>`<option value="${esc(m)}">Ưu tiên ${i+1} · ${esc(m)}</option>`).join('');
+  sel.value=(selectedModel==='auto'||list.includes(selectedModel))?selectedModel:'auto';
+  updateModelHint();
+}
+const updateModelHint=()=>{const h=$('model-hint'),v=$('model-select')?.value||'auto';if(h)h.textContent=v==='auto'?'Chế độ Tự động ưu tiên dòng 3.x / 2.x (flash-lite, flash) để tiết kiệm token, sau đó mới chuyển sang các dòng cao (pro, carbon...) nếu cần.':`Ưu tiên gọi ${v} trước.`};
+async function probeModelsFromModal(){
+  document.querySelectorAll('.key-entry').forEach(commitKeyEntry);
+  const k=draft.main||KeyVault.main();if(!k){showToast('Hãy nhập API Key trước','error');return}
+  const pv=resolveDraftProvider(k,draft.mainProv), box=$('model-probe-status');
+  box.classList.remove('hidden');box.textContent='Đang quét mô hình khả dụng...';
+  const list=await discoverModels(k,true,pv);renderModelSelectOptions();
+  box.innerHTML=`<span style="color:#16a34a">Đã nạp ${list.length} mô hình cho ${esc(PROVIDERS[pv].fullName)}</span>`;
+}
+
+/* ==================== UI HELPERS ==================== */
+function toggleDarkMode(){
+  const d=document.documentElement.classList.toggle('dark');
+  document.documentElement.dataset.theme=d?'dark':'light';
+  safeLS.set('mn_theme',d?'dark':'light'); safeLS.set('wiky-theme',d?'dark':'light');
+  ['dark-mode-icon','lp-theme-icon'].forEach(id=>{const el=$(id);if(el)el.setAttribute('data-lucide',d?'sun':'moon')});
+  lucide.createIcons();
+}
+function openApiKeyModal(){resetKeyDraft();renderModelSelectOptions();$('model-probe-status').classList.add('hidden');$('api-modal').classList.remove('hidden');lucide.createIcons()}
+function closeApiKeyModal(){$('api-modal').classList.add('hidden');clearKeyDraft()}
+function openGuideModal(){$('guide-modal').classList.remove('hidden')}
+function closeGuideModal(){$('guide-modal').classList.add('hidden')}
+async function saveApiKey(){
+  document.querySelectorAll('.key-entry').forEach(commitKeyEntry);
+  let main=draft.main, mainProv=draft.mainProv||'auto', bkItems=draft.backups.filter(x=>x.value&&x.value!==main);
+  if(!main&&bkItems.length){const f=bkItems.shift();main=f.value;mainProv=f.prov||'auto'}
+  const pMap={};if(main&&mainProv!=='auto')pMap[keyFp(main)]=mainProv;bkItems.forEach(x=>{if(x.prov&&x.prov!=='auto')pMap[keyFp(x.value)]=x.prov});
+  selectedModel=$('model-select').value||'auto';safeLS.set('mn_td_model',selectedModel);
+  await KeyVault.save(main,bkItems.map(x=>x.value),pMap,{baseUrl:$('custom-base-url')?.value||'',model:$('custom-model-id')?.value||''});
+  closeApiKeyModal();updateApiKeyUI();renderTokenAnalytics();showToast(main?'Đã lưu API Key!':'Đã xóa API Key','success');
+}
+function updateApiKeyUI(){
+  const has=!!KeyVault.main();
+  const st=$('acc-api-status');
+  if(st){
+    st.textContent=has?('Đã lưu ('+getAllKeys().length+')'):'Chưa cấu hình';
+    st.className='pill !text-[10.5px] '+(has?'ok':'warn');
+  }
+  const dot=$('hdr-api-dot');
+  if(dot) dot.classList.toggle('hidden',has);
+  lucide.createIcons();
+}
+function toggleSidebar(){$('sidebar').classList.toggle('-translate-x-full');$('sidebar-overlay').classList.toggle('hidden')}
+function setTab(t){activeTab=t;['review','history'].forEach(k=>$('nav-'+k).className='tab-btn'+(t===k?' active':''));render();if(t==='history')syncHistoryFromSheet()}
+function badge(){const b=$('history-badge');if(b){b.innerText=hist.length;b.classList.toggle('hidden',!hist.length)}}
+function saveHist(){try{safeLS.set('mn_td_hist',JSON.stringify(hist.slice(0,10).map(r=>({...r,highlights:(r.highlights||[]).slice(0,250)}))))}catch(e){}}
+
+/* ==================== ĐỌC TỆP & GỌI AI ==================== */
+const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+function htmlToText(h){
+  const d=new DOMParser().parseFromString(h,'text/html'),o=[],tx=n=>n.textContent.replace(/\s+/g,' ').trim();
+  (function w(n){for(const c of n.children){const t=c.tagName;if(t==='TABLE'){o.push('[BẢNG]');for(const r of c.rows)o.push([...r.cells].map(x=>[...x.querySelectorAll('p')].map(tx).filter(Boolean).join(' / ')||tx(x)).join(' | '));o.push('[HẾT BẢNG]')}else if(/^(P|H[1-6]|LI)$/.test(t)){const s=tx(c);if(s)o.push(s)}else w(c)}})(d.body);
+  return o.join('\n');
+}
+async function readDoc(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase(), o={name:f.name,size:f.size,ext};
+  if(ext==='docx'){
+    if(!window.mammoth)throw new Error('Chưa tải được thư viện đọc Word');
+    const ab=await f.arrayBuffer(); o.rawBuf=ab;
+    const r=await mammoth.convertToHtml({arrayBuffer:ab.slice(0)},{convertImage:mammoth.images.imgElement(()=>Promise.resolve({src:''}))});
+    o.text=htmlToText(r.value);
+    if(o.text.replace(/\s/g,'').length<80)throw new Error(f.name+': không đọc được chữ.');
+  }else if(ext==='pdf'||/^image\/(png|jpe?g|webp)$/.test(f.type)){o.mime=ext==='pdf'?'application/pdf':f.type;o.data=b64(await f.arrayBuffer())}
+  else if(['txt','md','csv'].includes(ext)){o.text=await f.text()}
+  else throw new Error(f.name+': định dạng chưa hỗ trợ');
+  return o;
+}
+async function addFiles(list,kind){
+  for(const f of [...list]){try{const d=await readDoc(f);if(kind==='main')files.main=d;else if(!files.refs.some(x=>x.name===d.name))files.refs.push(d)}catch(e){showToast(e.message,'error')}}
+  renderUpload();
+}
+function startRunTimer(){stopRunTimer();runStartedAt=Date.now();runElapsedSec=0;runTimerId=setInterval(()=>{runElapsedSec=Math.floor((Date.now()-runStartedAt)/1000);if($('task-elapsed'))$('task-elapsed').textContent=fmtElapsed(runElapsedSec)},1000)}
+function stopRunTimer(){if(runTimerId){clearInterval(runTimerId);runTimerId=null}}
+function stopReview(){if(!running)return;stopRequested=true;activeControllers.forEach(c=>{try{c.abort()}catch(e){}});activeControllers.clear();for(let i=0;i<stat.length;i++)if(stat[i]==='run')stat[i]='stop';stopRunTimer();renderProg();showToast('Đang dừng...','warn')}
+
+function buildStagePayload(i){
+  const plan = String(currentUser?.plan||'FREE').toUpperCase();
+  const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+  const slimDoc=d=>d?{name:d.name,text:d.text||'',mime:d.mime||'',data:d.data||''}:null;
+  const p={
+    stage:i,
+    plan,
+    outputMode: currentUser?.outputMode || cfg.outputMode,
+    userInfo:{teacher:$('in-teacher').value.trim(),className:$('in-class').value.trim(),note:$('in-note').value.trim()},
+    main:i<3?slimDoc(files.main):null,
+    refs:i===2?files.refs.map(slimDoc):[]
+  };
+  if(i===3)p.previous={meta:cur.meta,subs:cur.subs};
+  return p;
+}
+async function gemViaWorker(payload,keyOffset=0){
+  const keys=getAllKeys();
+  // Nếu người dùng không tự nhập Key riêng, để trống để Worker tự xoay vòng 5 Gemini API dự phòng hệ thống
+  const candidates = keys.length
+    ? keys.map((k,i)=>({k,i})).sort((a,b)=>((isKeyDailyExhausted(a.k)?1:0)-(isKeyDailyExhausted(b.k)?1:0)))
+    : [{k:'',i:0}];
+  let last=null;
+  for(const {k:key,i:idx} of candidates){
+    if(stopRequested)throw Object.assign(new Error('Đã dừng'),{stopped:true});
+    const pv=key?KeyVault.getProvider(key):'gemini', pInfo=PROVIDERS[pv]||PROVIDERS.gemini;
+    const liveList=await discoverModels(key,false,pv);
+    const models=(selectedModel==='auto'||!liveList.includes(selectedModel))?liveList.slice():[selectedModel,...liveList.filter(m=>m!==selectedModel)];
+    const ctrl=new AbortController();activeControllers.add(ctrl);
+    try{
+      const hdrs={'Content-Type':'application/json','X-Provider':pv};
+      if(key)hdrs['X-User-Api-Key']=key;
+      if(LICENSE_KEY)hdrs['X-License-Key']=LICENSE_KEY;
+      const res=await fetch(API_BASE.replace(/\/+$/,'')+'/api/review',{method:'POST',headers:hdrs,signal:ctrl.signal,body:JSON.stringify({...payload,provider:pv,models:models.slice(0,8)})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||!data.ok)throw new Error(data.error||('HTTP '+res.status));
+      if(key)recordKeyTokenUsage(key,data.tokens||0,false,false);
+      activeKeyIdx=idx;liveModelLabel=data.model||pInfo.name;
+      return{text:String(data.text||''),model:data.model||pInfo.name};
+    }catch(e){last=e}finally{activeControllers.delete(ctrl)}
+  }
+  throw last||new Error('Không gọi được AI.');
+}
+async function runStage(i){
+  let last;
+  for(let a=0;a<2;a++){
+    if(stopRequested)throw Object.assign(new Error('Đã dừng'),{stopped:true});
+    const r=await gemViaWorker(buildStagePayload(i),i);
+    try{const j=parseJson(r.text);if(j&&j.subs)return{j,model:r.model};throw new Error('Thiếu cấu trúc subs')}catch(e){last=e}
+  }
+  throw last;
+}
+function mergeMeta(m){Object.entries(m||{}).forEach(([k,v])=>{if(typeof v==='string'&&v.trim())cur.meta[k]=v.trim()});const u=$('in-teacher').value.trim(),c=$('in-class').value.trim();if(u)cur.meta.giao_vien=u;if(c)cur.meta.lop_tuoi=c}
+function mergeHighlights(list){if(!Array.isArray(list))return;if(!Array.isArray(cur.highlights))cur.highlights=[];const seen=new Set(cur.highlights.map(h=>h.color+'|'+h.text));list.forEach(h=>{if(!h||!h.text)return;const t=String(h.text).replace(/\r/g,''),c=h.color==='green'?'green':'yellow',k=c+'|'+t;if(!seen.has(k)){seen.add(k);cur.highlights.push({text:t,color:c,note:String(h.note||''),dupOnly:!!h.dupOnly})}})}
+function mergeFixes(list){if(!Array.isArray(list))return;if(!Array.isArray(cur.fixes))cur.fixes=[];const seen=new Set(cur.fixes.map(x=>x.find+'=>'+x.replace));list.forEach(x=>{if(!x||!x.find||!x.replace)return;const f=String(x.find).trim(),r=String(x.replace).trim(),k=f+'=>'+r;if(f&&r&&f!==r&&!seen.has(k)){seen.add(k);cur.fixes.push({find:f,replace:r,type:x.type||'spelling',note:String(x.note||'')})}})}
+
+async function prepareOutputsAfterReview(rep){
+  if(window.docx){try{reportSizeCache.set(rep.id,(await docx.Packer.toBlob(buildReportDoc(docx,rep))).size)}catch(e){}}
+  // File 2 (Note màu): Chỉ tạo cho Plus & Pro
+  if(files.main?.rawBuf && currentUser?.allowNote){
+    try{
+      const res=await buildNoteDocx(files.main.rawBuf,rep);
+      const fname=`Note_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+      noteCache.set(rep.id,{...res,fileName:fname});
+      rep.noteStats={yellow:res.yellowCount,green:res.greenCount,total:res.totalMatched,size:res.blob.size,fileName:fname};
+    }catch(e){}
+  }
+  // File 3 (Đã sửa sẵn lỗi chính tả & nội dung): Chỉ tạo cho Pro
+  if(files.main?.rawBuf && currentUser?.allowFix){
+    try{
+      const res=await buildFixedDocx(files.main.rawBuf,rep);
+      const fname=`Sua_Loi_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+      fixCache.set(rep.id,{...res,fileName:fname});
+      rep.fixStats={fixed:res.fixedCount,total:res.totalItems,size:res.blob.size,fileName:fname};
+    }catch(e){}
+  }
+}
+
+async function startReview(){
+  if(running)return;
+  // 1. Kiểm tra đăng nhập & xác thực
+  if(!currentUser){ openAuthModal('login'); showToast('Vui lòng đăng nhập & xác thực email để thẩm định.', 'warn'); return; }
+  // 2. Không bắt buộc nhập Key riêng vì Worker đã tích hợp sẵn 5 Gemini API dự phòng
+  if(!files.main){ showToast('Hãy tải lên giáo án cần thẩm định', 'error'); return; }
+
+  // 3. Trừ lượt dùng ngày (24h reset) trên backend hoặc demo
+  if(isDemoMode()){
+    const u = getDemoUser();
+    if(u.quotaRemaining <= 0){
+      openUpgradeModal('PLUS');
+      showToast(`Bạn đã dùng hết ${u.quotaLimit} lượt hôm nay. Nâng cấp hoặc chờ làm mới sau 24 giờ.`, 'warn');
+      return;
+    }
+    u.quotaUsed = (u.quotaUsed||0) + 1;
+    saveDemoUser(u);
+  } else {
+    try{
+      const q = await callAuthApi('consume_quota');
+      if(!q.ok){
+        if(q.user){ currentUser = q.user; syncAuthUI(); }
+        if(q.code==='QUOTA_EXCEEDED') openUpgradeModal('PLUS');
+        else if(q.code==='UNAUTH'||q.code==='UNVERIFIED') openAuthModal('login');
+        showToast(q.error||'Không đủ lượt duyệt.', 'warn');
+        return;
+      }
+      currentUser = q.user; syncAuthUI();
+    }catch(e){ showToast('Không kiểm tra được hạn mức tài khoản.', 'error'); return; }
+  }
+
+  running=true;stopRequested=false;liveModelLabel='';stat.fill('');startRunTimer();
+  cur={id:Date.now(),time:Date.now(),meta:{},subs:{},err:[],highlights:[],fixes:[],modelsUsed:[],hasRefs:files.refs.length>0,sourceName:files.main.name,sourceExt:files.main.ext,sourceSize:files.main.size};
+  renderUpload();renderProg();renderRes();
+  [0,1,2].forEach(i=>stat[i]='run');renderProg();
+  await Promise.all([0,1,2].map(async i=>{
+    try{const {j,model}=await runStage(i);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(currentUser?.allowNote)mergeHighlights(j.highlights);if(currentUser?.allowFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[i]='ok'}
+    catch(e){stat[i]=e.stopped||stopRequested?'stop':'err';cur.err[i]=e.message||String(e)}
+    renderProg();renderRes();
+  }));
+  if(!stopRequested){
+    stat[3]='run';renderProg();
+    try{const {j,model}=await runStage(3);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(currentUser?.allowNote)mergeHighlights(j.highlights);if(currentUser?.allowFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[3]='ok'}
+    catch(e){stat[3]=e.stopped||stopRequested?'stop':'err';cur.err[3]=e.message||String(e)}
+  }
+  stopRunTimer();activeControllers.clear();mergeMeta({});
+  if(Object.keys(cur.subs).length){await prepareOutputsAfterReview(cur);uploadCollapsed=true;hist.unshift(cur);badge();saveHist();pushReviewHistoryToSheet(cur, stopRequested?'STOPPED':(stat.includes('err')?'PARTIAL':'COMPLETED'))}
+  running=false;renderUpload();renderProg();renderRes();
+  showToast(stopRequested?'Đã dừng tiến trình.':'Hoàn tất thẩm định 4 bước!',stopRequested?'warn':'success');
+}
+
+function resetForNewReview(){if(running)return;files.main=null;files.refs=[];cur=null;stat.fill('');uploadCollapsed=false;activeTab='review';render();showToast('Sẵn sàng tải lên giáo án mới','info')}
+
+/* ==================== RENDER WORKSPACE ==================== */
+function render(){
+  const c=$('workspace-content');if(!c)return;
+  if(activeTab==='review'){c.innerHTML='<div class="space-y-4"><div id="up-area" class="space-y-4"></div><div id="prog-area"></div><div id="res-area" class="space-y-4"></div></div>';renderUpload();renderProg();renderRes()}
+  else renderHist();
+  lucide.createIcons();
+}
+const dz=(id,multi,t,s)=>`<label class="dz" id="${id}"><input type="file" id="in-${id}" class="hidden" accept=".docx,.pdf,.txt,.md,image/png,image/jpeg,image/webp"${multi?' multiple':''}><i data-lucide="upload-cloud" class="w-6 h-6 mx-auto mb-1"></i><div class="text-sm font-semibold t-ink">${t}</div><div class="text-xs mt-0.5">${s}</div></label>`;
+const chip=(f,a)=>`<div class="glass-inset rounded-xl px-3 py-2 flex items-center gap-2 text-sm"><i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span class="truncate flex-1 t-ink">${esc(f.name)}</span><span class="text-xs t-mut shrink-0">${fmtBytes(f.size)}</span>${running?'':`<button type="button" class="icon-btn !w-8 !h-8" data-rm="${a}"><i data-lucide="x"></i></button>`}</div>`;
+
+function renderUpload(){
+  const a=$('up-area');if(!a)return;
+  if(uploadCollapsed&&!running&&cur&&Object.keys(cur.subs).length){
+    a.innerHTML=`<div class="glass-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:rgba(48,209,88,.15);color:#22c55e"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span><div class="min-w-0"><div class="text-sm font-semibold t-ink truncate">Hoàn tất${cur.sourceName?' · '+esc(cur.sourceName):''}</div><div class="text-xs t-mut">Sẵn sàng xem và tải báo cáo.</div></div></div><button type="button" data-new-review class="btn !h-10 !px-4 text-sm shrink-0"><i data-lucide="file-plus-2"></i>Thẩm định giáo án khác</button></div>`;
+    lucide.createIcons();return;
+  }
+  a.innerHTML=`<div class="glass-card p-4 space-y-3"><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="file-check-2" class="w-4 h-4"></i>Giáo án cần thẩm định</div>${files.main?chip(files.main,'m'):dz('dz-main',false,'Chọn hoặc kéo thả tệp giáo án','Ưu tiên Word (.docx) · Hỗ trợ thêm PDF, ảnh, .txt')}</div>
+  <div class="glass-card p-4 space-y-3"><div><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="files" class="w-4 h-4"></i>Giáo án tham khảo <span class="text-xs font-normal">(không bắt buộc)</span></div><p class="text-xs t-mut mt-1">Có từ 1 tệp tham khảo sẽ mở mục 5.5 đối chiếu trùng lặp.</p></div>${files.refs.map((f,i)=>chip(f,i)).join('')}${running?'':dz('dz-ref',true,'Thêm tệp tham khảo','Có thể chọn nhiều tệp')}</div>
+  <div class="flex flex-wrap items-center justify-end gap-2">${running?`<button type="button" data-stop class="btn-stop"><i data-lucide="square" class="w-4 h-4 fill-current"></i>Dừng</button>`:''}<button id="btn-start" data-start class="btn" ${running?'disabled':''}><i data-lucide="${running?'loader':'sparkles'}" class="${running?'animate-spin':''}"></i><span>${running?'Đang thẩm định...':'Bắt đầu thẩm định'}</span></button></div>`;
+  [['dz-main','main'],['dz-ref','ref']].forEach(([id,k])=>{const l=$(id);if(!l)return;$('in-'+id).onchange=e=>{addFiles(e.target.files,k);e.target.value=''};['dragover','dragenter'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.add('over')}));['dragleave','drop'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.remove('over')}));l.addEventListener('drop',e=>addFiles(e.dataTransfer.files,k))});
+  lucide.createIcons();
+}
+
+function renderProg(){
+  const a=$('prog-area');if(!a)return;
+  if(!cur||(!running&&!stat.includes('err')&&!stat.includes('stop'))){a.innerHTML='';return}
+  const doneCnt=stat.filter(x=>x==='ok').length, pct=Math.min(100,Math.round((doneCnt/STAGES.length)*100));
+  const ic={run:'<i data-lucide="loader" class="w-4 h-4 animate-spin" style="color:#2563eb"></i>',ok:'<i data-lucide="check-circle-2" class="w-4 h-4" style="color:#16a34a"></i>',err:'<i data-lucide="alert-circle" class="w-4 h-4" style="color:#dc2626"></i>',stop:'<i data-lucide="minus-circle" class="w-4 h-4" style="color:#d97706"></i>','':'<i data-lucide="circle" class="w-4 h-4 t-mut"></i>'};
+  a.innerHTML=`<div class="task-card p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-sm t-ink">AI đang thẩm định · ${doneCnt}/${STAGES.length} bước ${liveModelLabel?`<span class="pill ml-1 font-mono text-[10.5px]">${esc(liveModelLabel)}</span>`:''}</div><div class="flex items-center gap-2"><span class="pill task-timer"><span id="task-elapsed">${fmtElapsed(runElapsedSec)}</span></span>${running?`<button type="button" data-stop class="btn-stop !h-8 !px-3 text-xs">Dừng</button>`:''}</div></div><div class="task-prog-track"><div class="task-prog-fill" style="width:${pct}%"></div></div><div class="space-y-1">${STAGES.map((st,i)=>`<div class="task-row ${stat[i]==='run'?'is-run':stat[i]==='err'?'is-err':''}"><div class="flex gap-2 items-start"><span class="mt-0.5">${ic[stat[i]]||ic['']}</span><div><div class="text-[13px] font-medium t-ink">Bước ${i+1}: ${st.n}</div>${cur.err?.[i]?`<div class="text-xs text-rose-500">${esc(cur.err[i])}</div>`:''}</div></div></div>`).join('')}</div></div>`;
+  lucide.createIcons();
+}
+
+function blkHtml(b){
+  if(b.t==='ul')return'<ul>'+b.x.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+  if(b.t==='table')return`<div class="overflow-x-auto my-2"><table class="rt"><thead><tr>${b.cols.map(c=>'<th>'+esc(c)+'</th>').join('')}</tr></thead><tbody>${b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+  if(b.t==='kv')return`<div class="overflow-x-auto my-2"><table class="rt"><tbody>${b.x.map(r=>`<tr><th style="width:30%">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+  return String(b.x).split('\n').filter(x=>x.trim()).map(p=>'<p>'+esc(p)+'</p>').join('');
+}
+
+function resHtml(rep){
+  const m=rep.meta||{}, stamp=fileStamp(rep.time), gvSlug=slug(m.giao_vien);
+  const reportFileName=`Nhan_Xet_${gvSlug}_${stamp}.docx`, noteFileName=`Note_${gvSlug}_${stamp}.docx`, fixFileName=`Sua_Loi_${gvSlug}_${stamp}.docx`;
+  const secCount=FRAME.filter(sec=>hasSec(sec,rep)).length;
+  const noteObj=noteCache.get(rep.id), fixObj=fixCache.get(rep.id), repSize=reportSizeCache.get(rep.id);
+  const hlItems=collectHighlightItems(rep), estYellow=hlItems.filter(x=>x.color==='yellow').length, estGreen=hlItems.filter(x=>x.color==='green').length;
+  const fixItems=collectFixItems(rep), estFixes=fixObj?fixObj.fixedCount:fixItems.length;
+  const allowNote=!!(currentUser&&currentUser.allowNote);
+  const allowFix=!!(currentUser&&currentUser.allowFix);
+
+  let h=`<div class="glass-card p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0"><div class="font-bold text-base t-ink truncate">${esc(m.giao_vien||'Báo cáo thẩm định giáo án')}</div><div class="text-xs t-mut">${new Date(rep.time).toLocaleString('vi-VN')} · Gói ${esc(String(currentUser?.plan||'FREE').toUpperCase())}</div></div>
+      <button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-all><i data-lucide="copy"></i>Sao chép tất cả</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <!-- FILE 1: MỞ KHÓA CHO TẤT CẢ GÓI (FREE / PLUS / PRO) -->
+      <div class="dl-card">
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center ibox shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 1 · Báo cáo nhận xét</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(reportFileName)}</div></div></div>
+          <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Số phần</span><span class="dl-meta-val">${secCount}/${FRAME.length} phần</span></div><div class="dl-meta-item"><span class="dl-meta-label">Dung lượng</span><span class="dl-meta-val">${repSize?fmtBytes(repSize):'Tạo khi tải'}</span></div></div>
+        </div>
+        <button type="button" class="btn w-full !h-9 text-xs" data-docx><i data-lucide="file-down"></i>Tải file Nhận xét</button>
+      </div>
+
+      <!-- FILE 2: CHỈ PLUS & PRO -->
+      <div class="dl-card">
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(48,209,88,.18);color:#22c55e"><i data-lucide="highlighter" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 2 · Đã Note màu</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(noteFileName)}</div></div></div>
+          <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot yellow"></span>Chính tả</span><span class="dl-meta-val">${allowNote?estYellow:'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot green"></span>Mâu thuẫn</span><span class="dl-meta-val">${allowNote?estGreen:'—'}</span></div></div>
+        </div>
+        ${allowNote
+          ? (noteObj
+              ? `<button type="button" class="btn-note w-full !h-9 text-xs" data-note-docx><i data-lucide="file-down"></i>Tải file đã Note</button>`
+              : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-note><i data-lucide="upload"></i>Chọn .docx gốc để Note</button>`)
+          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Khóa ở gói Free</button>`
+        }
+        ${!allowNote ? `
+          <div class="dl-lock-overlay">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(217,119,6,.16);color:#f59e0b"><i data-lucide="lock" class="w-4 h-4"></i></div>
+            <div class="text-[11.5px] font-bold t-ink">Cần nâng cấp tài khoản mới được</div>
+            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="crown" class="w-3 h-3"></i>Plus 49k / Pro 99k</button>
+          </div>` : ''}
+      </div>
+
+      <!-- FILE 3: ĐÃ SỬA SẴN LỖI (CHỈ GÓI PRO) -->
+      <div class="dl-card">
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(168,85,247,.18);color:#a855f7"><i data-lucide="wand-2" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 3 · Đã sửa lỗi (Pro)</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(fixFileName)}</div></div></div>
+          <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Mục đã sửa</span><span class="dl-meta-val">${allowFix?estFixes+' chỗ':'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label">Định dạng</span><span class="dl-meta-val">Giữ gốc .docx</span></div></div>
+        </div>
+        ${allowFix
+          ? (fixObj
+              ? `<button type="button" class="btn w-full !h-9 text-xs" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff" data-fix-docx><i data-lucide="file-down"></i>Tải file đã sửa lỗi</button>`
+              : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-fix><i data-lucide="upload"></i>Chọn .docx gốc để sửa</button>`)
+          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Chỉ dành cho Pro</button>`
+        }
+        ${!allowFix ? `
+          <div class="dl-lock-overlay">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(168,85,247,.18);color:#a855f7"><i data-lucide="crown" class="w-4 h-4"></i></div>
+            <div class="text-[11.5px] font-bold t-ink">Chỉ dành cho gói Pro (99k/tháng)</div>
+            <button type="button" onclick="openUpgradeModal('PRO')" class="btn !h-7 !px-3.5 text-[11px]">Nâng cấp Pro</button>
+          </div>` : ''}
+      </div>
+    </div>
+  </div>`;
+
+  FRAME.forEach(sec=>{
+    if(!hasSec(sec,rep))return;
+    h+=`<section class="glass-card p-4 sm:p-5 space-y-2.5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl flex items-center justify-center ibox shrink-0"><i data-lucide="${sec.i}" class="w-4 h-4"></i></div><h3 class="font-bold text-[15px] t-ink flex-1">${esc(sec.t)}</h3></div><div class="rbody space-y-2">`;
+    sec.s.forEach(e=>{if(!subVisible(e,rep))return;if(e[0]&&!rep.subs[e[0]])return;h+=`<h4 class="font-semibold text-sm pt-1.5 ${e[2]===2?'pl-3 t-soft':'t-ink'}">${esc(e[1])}</h4>`;if(e[0])h+=norm(rep.subs[e[0]]).map(blkHtml).join('')});
+    h+='</div></section>';
+  });
+  return h;
+}
+function renderRes(){const a=$('res-area');if(!a)return;a.innerHTML=cur&&Object.keys(cur.subs||{}).length?resHtml(cur):'';lucide.createIcons()}
+let sheetHistory = [];
+async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
+  if(!rep) return;
+  const hlItems = collectHighlightItems(rep);
+  const spellRows = (() => {
+    if(!rep.subs?.p51) return 0;
+    const tb = norm(rep.subs.p51).find(b=>b.t==='table');
+    return tb ? tb.rows.length : 0;
+  })();
+  const entry = {
+    reviewId: 'RV' + rep.id,
+    teacherName: (rep.meta||{}).giao_vien || '',
+    className: (rep.meta||{}).lop_tuoi || '',
+    sourceFile: rep.sourceName || '',
+    sourceSize: rep.sourceSize || 0,
+    hasRefs: !!rep.hasRefs,
+    modelsUsed: (rep.modelsUsed||[]).join(', '),
+    spellErrors: spellRows,
+    hlYellow: hlItems.filter(x=>x.color==='yellow').length,
+    hlGreen: hlItems.filter(x=>x.color==='green').length,
+    durationSec: runElapsedSec || 0,
+    status
+  };
+  if(isDemoMode()){
+    sheetHistory.unshift({...entry, time: new Date(rep.time).toISOString(), plan: currentUser?.plan||'FREE'});
+    return;
+  }
+  if(!authToken) return;
+  try{ await callAuthApi('save_review_history', entry); }catch(e){}
+}
+async function syncHistoryFromSheet(){
+  if(isDemoMode() || !authToken) return;
+  try{
+    const r = await callAuthApi('list_review_history');
+    if(r.ok && Array.isArray(r.items)){ sheetHistory = r.items; if(activeTab==='history') renderHist(); }
+  }catch(e){}
+}
+function renderHist(){
+  const c=$('workspace-content');
+  if(!hist.length && !sheetHistory.length){
+    c.innerHTML='<div class="glass-card p-10 text-center space-y-2"><i data-lucide="history" class="w-8 h-8 mx-auto t-mut"></i><h3 class="font-bold t-ink">Chưa có lịch sử thẩm định</h3><p class="text-xs t-mut">Các báo cáo đã tạo sẽ được lưu cục bộ và đồng bộ lên Google Sheet để kiểm soát.</p></div>';
+    return;
+  }
+  let html = '';
+  if(hist.length){
+    html += '<div class="text-xs font-semibold t-mut uppercase tracking-wider px-1 mb-2">Báo cáo lưu trên trình duyệt này</div>';
+    html += '<div class="space-y-3 mb-5">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-wrap items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2"><span>${new Date(r.time).toLocaleString('vi-VN')}</span><span class="pill ok !text-[10px]">${isDemoMode()?'Xem thử':'Đã đồng bộ Sheet'}</span></div></div><div class="flex gap-2"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="icon-btn !w-9 !h-9" data-hx="${i}" title="Tải file Nhận xét"><i data-lucide="file-down"></i></button><button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
+  }
+  if(sheetHistory.length){
+    html += '<div class="text-xs font-semibold t-mut uppercase tracking-wider px-1 mb-2">Nhật ký duyệt trên Google Sheet (kiểm soát spam)</div>';
+    html += '<div class="space-y-2.5">'+sheetHistory.map(r=>`<div class="glass-tile p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc(r.sourceFile||r.teacherName||'Giáo án')}</div><div class="t-mut">${new Date(r.time).toLocaleString('vi-VN')} · ${esc(r.plan||'FREE')} · ${r.durationSec||0}s · ${esc(r.status||'COMPLETED')}</div></div><span class="pill !text-[10.5px]">${r.spellErrors||0} lỗi · ${r.hlYellow||0}V / ${r.hlGreen||0}X</span></div>`).join('')+'</div>';
+  }
+  c.innerHTML = html;
+  lucide.createIcons();
+}
+
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}showToast('Đã sao chép','success')}
+function triggerDownload(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
+async function dlReportDocx(rep){if(!window.docx){showToast('Chưa tải được thư viện Word','error');return}const blob=await docx.Packer.toBlob(buildReportDoc(docx,rep));reportSizeCache.set(rep.id,blob.size);triggerDownload(blob,`Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`);showToast('Đang tải file Nhận xét','success');renderRes()}
+async function dlNoteDocx(rep){
+  if(!currentUser?.allowNote){ openUpgradeModal('PLUS'); showToast('Cần nâng cấp tài khoản mới được tải File Note!', 'warn'); return; }
+  const cached=noteCache.get(rep.id);
+  if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã Note','success'); return; }
+  $('in-reattach-docx').click();
+}
+async function dlFixDocx(rep){
+  if(!currentUser?.allowFix){ openUpgradeModal('PRO'); showToast('Cần nâng cấp gói Pro (99k/tháng) để tải File đã sửa lỗi!', 'warn'); return; }
+  const cached=fixCache.get(rep.id);
+  if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã sửa lỗi','success'); return; }
+  $('in-reattach-fix').click();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest?.('[data-all],[data-docx],[data-note-docx],[data-reattach-note],[data-fix-docx],[data-reattach-fix],[data-rm],[data-start],[data-stop],[data-new-review],[data-hv],[data-hx],[data-hd]');
+  if(!t)return;const d=t.dataset;
+  if('all' in d)copyText(FRAME.filter(s=>hasSec(s,cur)).map(s=>secText(s,cur)).join('\n\n\n'));
+  else if('docx' in d)dlReportDocx(cur);
+  else if('noteDocx' in d)dlNoteDocx(cur);
+  else if('fixDocx' in d)dlFixDocx(cur);
+  else if('reattachFix' in d){ if(!currentUser?.allowFix){openUpgradeModal('PRO');showToast('Chỉ dành cho gói Pro','warn');return} $('in-reattach-fix').click() }
+  else if('reattachNote' in d){ if(!currentUser?.allowNote){openUpgradeModal('PLUS');showToast('Cần nâng cấp tài khoản mới được','warn');return} $('in-reattach-docx').click() }
+  else if('rm' in d){if(d.rm==='m')files.main=null;else files.refs.splice(+d.rm,1);renderUpload()}
+  else if('start' in d)startReview();
+  else if('stop' in d)stopReview();
+  else if('newReview' in d)resetForNewReview();
+  else if('hv' in d){cur=hist[+d.hv];stat.fill('ok');uploadCollapsed=true;setTab('review')}
+  else if('hx' in d)dlReportDocx(hist[+d.hx]);
+  else if('hd' in d){const rm=hist.splice(+d.hd,1)[0];if(rm)noteCache.delete(rm.id);saveHist();badge();renderHist();lucide.createIcons()}
+});
+
+window.addEventListener('DOMContentLoaded', async()=>{
+  $('verify-otp-input')?.addEventListener('input', e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,4); });
+  $('verify-otp-input')?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); submitOtpVerify(); } });
+  $('in-reattach-fix').addEventListener('change', async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
+    if(!currentUser?.allowFix){ openUpgradeModal('PRO'); return; }
+    try{const res=await buildFixedDocx(await f.arrayBuffer(),cur);const fname=`Sua_Loi_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;fixCache.set(cur.id,{...res,fileName:fname});saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã sửa ${res.fixedCount} vị trí & tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file đã sửa: '+err.message,'error')}
+  });
+  $('in-reattach-docx').addEventListener('change', async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
+    if(!currentUser?.allowNote){ openUpgradeModal('PLUS'); return; }
+    try{const res=await buildNoteDocx(await f.arrayBuffer(),cur);const fname=`Note_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;noteCache.set(cur.id,{...res,fileName:fname});saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file Note: '+err.message,'error')}
+  });
+  await KeyVault.init();
+  const isDark=document.documentElement.classList.contains('dark');
+  ['dark-mode-icon','lp-theme-icon'].forEach(id=>{const el=$(id);if(el)el.setAttribute('data-lucide',isDark?'sun':'moon')});
+  $('current-year').innerText=new Date().getFullYear(); $('lp-year').innerText=new Date().getFullYear();
+  try{hist=JSON.parse(safeLS.get('mn_td_hist')||'[]')}catch(e){hist=[]}
+  $('stage-list').innerHTML=STAGES.map(s=>'<li>'+s.n+'</li>').join('');
+  renderFaq(); renderModelSelectOptions(); $('model-select').addEventListener('change',updateModelHint);
+  resetKeyDraft(); updateApiKeyUI(); renderTokenAnalytics(); startGlobalTickers(); badge(); render();
+  await restoreSession();
+
+  // Tự báo khi người dùng bấm link xác thực trong Gmail quay lại (?verified=1)
+  if(new URLSearchParams(location.search).get('verified')==='1'){
+    showToast('Xác thực tài khoản thành công! Hãy đăng nhập để nhận 1 lượt Free/ngày.', 'success');
+    openAuthModal('login');
+  }
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>
