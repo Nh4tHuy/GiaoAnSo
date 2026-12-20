@@ -729,7 +729,7 @@ const LICENSE_KEY = "1213aa54";
 const AUTH_CONFIG = {
   // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
   // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
-  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxrB5zsfipE9S8w-xmo9a6wJtuUWH4aBmlImvn3MQvzOjjHg5ewL-8m8-c33Qg2eQ6E/exec",
+  AUTH_API_URL: "",
   // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
   SENDER_EMAIL: "Gmail Google Apps Script",
   ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
@@ -1591,7 +1591,7 @@ async function buildFixedDocx(arrayBuffer, rep){
 /* ==================== KEY VAULT & PROVIDERS ==================== */
 function keyFp(k){let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return'fp_'+(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 const PROVIDERS = {
-  gemini:{name:'Gemini',fullName:'Google Gemini',cls:'pv-gemini',fallbackModels:['gemini-3.0-flash-lite','gemini-3.0-flash','gemini-2.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash-lite','gemini-2.0-flash','gemini-2.5-pro']},
+  gemini:{name:'Gemini',fullName:'Google Gemini',cls:'pv-gemini',fallbackModels:['gemini-3.8-flash','gemini-3.8-flash-lite','gemini-3.5-flash','gemini-3.1-flash','gemini-3.0-flash','gemini-3.0-flash-lite','gemini-2.5-flash','gemini-2.5-flash-lite','gemini-3.8-pro']},
   openai:{name:'ChatGPT',fullName:'OpenAI (ChatGPT)',cls:'pv-openai',baseUrl:'https://api.openai.com/v1',fallbackModels:['gpt-4.1','gpt-4o','gpt-4.1-mini','gpt-4o-mini']},
   anthropic:{name:'Claude',fullName:'Anthropic Claude',cls:'pv-anthropic',baseUrl:'https://api.anthropic.com/v1',fallbackModels:['claude-sonnet-4-20250514','claude-3-7-sonnet-latest','claude-3-5-sonnet-latest']},
   deepseek:{name:'DeepSeek',fullName:'DeepSeek',cls:'pv-deepseek',baseUrl:'https://api.deepseek.com/v1',fallbackModels:['deepseek-chat','deepseek-reasoner']},
@@ -1713,19 +1713,21 @@ function scoreModelTokenSaver(id, pv){
     const vm = s.match(/gemini-(\d+)(?:\.(\d+))?/);
     const maj = vm ? parseInt(vm[1],10) : 0;
     const min = vm ? parseInt(vm[2]||'0',10) : 0;
-    // Ưu tiên thế hệ 3.x và 2.x gọn nhẹ trước
-    if(maj === 3) sc += 320 + min*10;
-    else if(maj === 2) sc += 260 + min*10;
-    else if(maj >= 4) sc += 120 + min*5; // Đẩy dòng 4+/carbon xuống sau để tránh hao token
-    else sc += 100;
-    if(s.includes('flash-lite')) sc += 65;
-    else if(s.includes('flash')) sc += 55;
+    // Ưu tiên gemini-3.8-flash trở lên và các dòng 3.x gọn nhẹ trước; đẩy pro/carbon xuống cuối dự phòng
+    if(maj === 3 && min >= 8) sc += 420 + min*10;
+    else if(maj === 3) sc += 340 + min*10;
+    else if(maj >= 4) sc += 180 + min*5;
+    else if(maj === 2) sc += 120 + min*5;
+    else sc += 50;
+    if(s.includes('flash-lite')) sc += 55;
+    else if(s.includes('flash')) sc += 65;
     else if(s.includes('lite')) sc += 45;
-    else if(s.includes('pro')) sc -= 60;
-    if(s.includes('carbon')) sc -= 180;
-    if(s.includes('ultra')) sc -= 200;
-    if(/thinking/.test(s)) sc -= 50;
+    else if(s.includes('pro')) sc -= 120;
+    if(s.includes('carbon')) sc -= 200;
+    if(s.includes('ultra')) sc -= 220;
+    if(/thinking/.test(s)) sc -= 60;
     if(/-(exp|experimental|001)/.test(s)) sc -= 15;
+    if(s==='gemini-2.5-pro'||s==='gemini-2.0-flash'||s==='gemini-2.0-flash-lite') sc -= 250;
     return sc;
   }
   if(pv==='openai'){
@@ -1768,7 +1770,7 @@ function renderModelSelectOptions(){
   sel.value=(selectedModel==='auto'||list.includes(selectedModel))?selectedModel:'auto';
   updateModelHint();
 }
-const updateModelHint=()=>{const h=$('model-hint'),v=$('model-select')?.value||'auto';if(h)h.textContent=v==='auto'?'Chế độ Tự động ưu tiên dòng 3.x / 2.x (flash-lite, flash) để tiết kiệm token, sau đó mới chuyển sang các dòng cao (pro, carbon...) nếu cần.':`Ưu tiên gọi ${v} trước.`};
+const updateModelHint=()=>{const h=$('model-hint'),v=$('model-select')?.value||'auto';if(h)h.textContent=v==='auto'?'Chế độ Tự động ưu tiên gemini-3.8-flash và các dòng 3.x gọn nhẹ để tiết kiệm token; chỉ dùng dòng cao (pro, carbon...) để dự phòng.':`Ưu tiên gọi ${v} trước.`};
 async function probeModelsFromModal(){
   document.querySelectorAll('.key-entry').forEach(commitKeyEntry);
   const k=draft.main||KeyVault.main();if(!k){showToast('Hãy nhập API Key trước','error');return}
