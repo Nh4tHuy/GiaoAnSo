@@ -729,7 +729,7 @@ const LICENSE_KEY = "1213aa54";
 const AUTH_CONFIG = {
   // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
   // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
-  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxrB5zsfipE9S8w-xmo9a6wJtuUWH4aBmlImvn3MQvzOjjHg5ewL-8m8-c33Qg2eQ6E/exec",
+  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxLlTwhnLgCphjqMkZjizPIJn8W4uJIAjHU8OxhTlb0hm30BVgzVNCfvU-U8uKlo21N/exec",
   // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
   SENDER_EMAIL: "Gmail Google Apps Script",
   ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
@@ -789,6 +789,18 @@ function stepFaq(d){ lpFaqIdx=(lpFaqIdx+d+LP_FAQS.length)%LP_FAQS.length; render
 
 /* ==================== QUẢN LÝ AUTH & TÀI KHOẢN ==================== */
 const AUTH_TOKEN_KEY = 'wk_auth_token_v1';
+const AUTH_USER_CACHE_KEY = 'wk_auth_user_cache_v1';
+const LAST_VIEW_KEY = 'wk_last_view_v1';
+function saveAuthSession(token, user){
+  if(token){ authToken = token; safeLS.set(AUTH_TOKEN_KEY, token); }
+  if(user){ currentUser = user; safeLS.set(AUTH_USER_CACHE_KEY, JSON.stringify(user)); }
+}
+function clearAuthSession(){
+  authToken = ''; currentUser = null;
+  safeLS.del(AUTH_TOKEN_KEY);
+  safeLS.del(AUTH_USER_CACHE_KEY);
+  safeLS.del(LAST_VIEW_KEY);
+}
 const DEMO_USER_KEY  = 'wk_demo_user_v1';
 const DEMO_PENDING_KEY = 'wk_demo_pending_v1';
 
@@ -852,17 +864,33 @@ async function restoreSession(){
     $('demo-plan-switcher')?.classList.remove('hidden');
     currentUser = getDemoUser();
     syncAuthUI();
+    if(currentUser && safeLS.get(LAST_VIEW_KEY)==='workspace') showWorkspace();
     return;
   }
-  if(!authToken){ currentUser = null; syncAuthUI(); return; }
+  if(!authToken){ clearAuthSession(); syncAuthUI(); return; }
+  // Khôi phục tức thì từ cache localStorage để load lại web không bị đăng xuất
+  try{
+    const cached = JSON.parse(safeLS.get(AUTH_USER_CACHE_KEY) || 'null');
+    if(cached && cached.email){
+      currentUser = cached;
+      syncAuthUI();
+      if(safeLS.get(LAST_VIEW_KEY)==='workspace') showWorkspace();
+    }
+  }catch(e){}
+  // Xác minh nền với Google Sheets (chỉ xóa phiên khi máy chủ xác nhận token hết hạn/không hợp lệ)
   try{
     const r = await callAuthApi('me');
-    if(r.ok && r.user){ currentUser = r.user; }
-    else { authToken = ''; safeLS.del(AUTH_TOKEN_KEY); currentUser = null; }
+    if(r && r.ok && r.user){
+      saveAuthSession(authToken, r.user);
+      syncAuthUI();
+    } else if(r && r.ok === false){
+      clearAuthSession();
+      syncAuthUI();
+      showLanding();
+    }
   }catch(e){
-    currentUser = null;
+    // Lỗi mạng tạm thời: giữ nguyên phiên đã lưu trong cache
   }
-  syncAuthUI();
 }
 
 function syncAuthUI(){
@@ -929,6 +957,7 @@ function syncAuthUI(){
 }
 
 function showLanding(){
+  safeLS.set(LAST_VIEW_KEY, 'landing');
   document.body.classList.remove('in-app');
   $('app-view').classList.add('hidden');
   $('landing-view').classList.remove('hidden');
@@ -936,6 +965,7 @@ function showLanding(){
   lucide.createIcons();
 }
 function showWorkspace(){
+  safeLS.set(LAST_VIEW_KEY, 'workspace');
   document.body.classList.add('in-app');
   $('landing-view').classList.add('hidden');
   $('app-view').classList.remove('hidden');
@@ -1073,8 +1103,7 @@ async function submitOtpVerify(){
     const r = await callAuthApi('verify_otp', { email: pendingVerifyEmail, otp });
     if(!r.ok){ err.textContent = r.error || 'Mã OTP không đúng.'; return; }
     clearInterval(otpTimerId);
-    authToken = r.token; safeLS.set(AUTH_TOKEN_KEY, authToken);
-    currentUser = r.user; syncAuthUI(); closeAuthModal(); showWorkspace();
+    saveAuthSession(r.token, r.user); syncAuthUI(); closeAuthModal(); showWorkspace();
     showToast(r.message || 'Xác thực thành công!', 'success');
   }catch(e){ err.textContent = 'Không kết nối được máy chủ.'; }
   finally{ btn.disabled = false; }
@@ -1134,8 +1163,7 @@ $('auth-form').addEventListener('submit', async e=>{
       const r = await callAuthApi('login', {email, password});
       if(r.needVerify){ showVerifyPanel(email); showToast(r.error, 'warn'); return; }
       if(!r.ok){ errEl.textContent = r.error || 'Đăng nhập thất bại.'; return; }
-      authToken = r.token; safeLS.set(AUTH_TOKEN_KEY, authToken);
-      currentUser = r.user; syncAuthUI(); closeAuthModal(); showWorkspace();
+      saveAuthSession(r.token, r.user); syncAuthUI(); closeAuthModal(); showWorkspace();
       showToast('Chào mừng ' + currentUser.name + '!', 'success');
     }catch(err){ errEl.textContent = 'Không kết nối được máy chủ đăng nhập.'; }
     finally{ btn.disabled = false; }
@@ -1194,7 +1222,7 @@ function setDemoPlan(plan){
 }
 async function logoutUser(){
   if(!isDemoMode() && authToken){ try{ await callAuthApi('logout'); }catch(e){} }
-  authToken = ''; safeLS.del(AUTH_TOKEN_KEY); safeLS.del(DEMO_USER_KEY);
+  clearAuthSession(); safeLS.del(DEMO_USER_KEY);
   currentUser = null;
   closeAccountModal(); syncAuthUI(); showLanding();
   showToast('Đã đăng xuất tài khoản', 'info');
@@ -2090,9 +2118,9 @@ function resHtml(rep){
   return h;
 }
 function renderRes(){const a=$('res-area');if(!a)return;a.innerHTML=cur&&Object.keys(cur.subs||{}).length?resHtml(cur):'';lucide.createIcons()}
-let sheetHistory = [];
 async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
-  if(!rep) return;
+  // Gửi ngầm lên Google Sheets để chỉ Admin theo dõi trên Admin Dashboard (không hiện cho người dùng)
+  if(!rep || isDemoMode() || !authToken) return;
   const hlItems = collectHighlightItems(rep);
   const spellRows = (() => {
     if(!rep.subs?.p51) return 0;
@@ -2113,36 +2141,16 @@ async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
     durationSec: runElapsedSec || 0,
     status
   };
-  if(isDemoMode()){
-    sheetHistory.unshift({...entry, time: new Date(rep.time).toISOString(), plan: currentUser?.plan||'FREE'});
-    return;
-  }
-  if(!authToken) return;
   try{ await callAuthApi('save_review_history', entry); }catch(e){}
 }
-async function syncHistoryFromSheet(){
-  if(isDemoMode() || !authToken) return;
-  try{
-    const r = await callAuthApi('list_review_history');
-    if(r.ok && Array.isArray(r.items)){ sheetHistory = r.items; if(activeTab==='history') renderHist(); }
-  }catch(e){}
-}
+function syncHistoryFromSheet(){ /* Chuyển toàn bộ nhật ký hệ thống sang Admin Dashboard */ }
 function renderHist(){
   const c=$('workspace-content');
-  if(!hist.length && !sheetHistory.length){
-    c.innerHTML='<div class="glass-card p-10 text-center space-y-2"><i data-lucide="history" class="w-8 h-8 mx-auto t-mut"></i><h3 class="font-bold t-ink">Chưa có lịch sử thẩm định</h3><p class="text-xs t-mut">Các báo cáo đã tạo sẽ được lưu cục bộ và đồng bộ lên Google Sheet để kiểm soát.</p></div>';
+  if(!hist.length){
+    c.innerHTML='<div class="glass-card p-10 text-center space-y-2"><i data-lucide="history" class="w-8 h-8 mx-auto t-mut"></i><h3 class="font-bold t-ink">Chưa có lịch sử thẩm định</h3><p class="text-xs t-mut">Các báo cáo bạn đã duyệt sẽ hiển thị tại đây trên trình duyệt của bạn.</p></div>';
     return;
   }
-  let html = '';
-  if(hist.length){
-    html += '<div class="text-xs font-semibold t-mut uppercase tracking-wider px-1 mb-2">Báo cáo lưu trên trình duyệt này</div>';
-    html += '<div class="space-y-3 mb-5">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-wrap items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2"><span>${new Date(r.time).toLocaleString('vi-VN')}</span><span class="pill ok !text-[10px]">${isDemoMode()?'Xem thử':'Đã đồng bộ Sheet'}</span></div></div><div class="flex gap-2"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="icon-btn !w-9 !h-9" data-hx="${i}" title="Tải file Nhận xét"><i data-lucide="file-down"></i></button><button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
-  }
-  if(sheetHistory.length){
-    html += '<div class="text-xs font-semibold t-mut uppercase tracking-wider px-1 mb-2">Nhật ký duyệt trên Google Sheet (kiểm soát spam)</div>';
-    html += '<div class="space-y-2.5">'+sheetHistory.map(r=>`<div class="glass-tile p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc(r.sourceFile||r.teacherName||'Giáo án')}</div><div class="t-mut">${new Date(r.time).toLocaleString('vi-VN')} · ${esc(r.plan||'FREE')} · ${r.durationSec||0}s · ${esc(r.status||'COMPLETED')}</div></div><span class="pill !text-[10.5px]">${r.spellErrors||0} lỗi · ${r.hlYellow||0}V / ${r.hlGreen||0}X</span></div>`).join('')+'</div>';
-  }
-  c.innerHTML = html;
+  c.innerHTML = '<div class="space-y-3">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-wrap items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2"><span>${new Date(r.time).toLocaleString('vi-VN')}</span></div></div><div class="flex gap-2"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="icon-btn !w-9 !h-9" data-hx="${i}" title="Tải file Nhận xét"><i data-lucide="file-down"></i></button><button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
   lucide.createIcons();
 }
 
