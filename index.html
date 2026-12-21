@@ -687,7 +687,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           <p><strong class="t-ink">Bước 2:</strong> Bấm nút <strong class="t-ink">Create API key</strong> (Tạo khóa API) → chọn project bất kỳ (hoặc tạo mới).</p>
           <p><strong class="t-ink">Bước 3:</strong> Sao chép mã Key (bắt đầu bằng <code class="font-mono t-ink">AIza...</code> hoặc <code class="font-mono t-ink">AQ.Ab...</code>).</p>
           <p><strong class="t-ink">Bước 4:</strong> Dán vào ô <strong class="t-ink">API Key chính</strong> bên dưới → bấm <strong class="t-ink">Lưu Thiết Lập</strong>.</p>
-          <p class="text-[11px] t-mut pt-1">• Tài khoản <strong>Free &amp; Plus</strong> cần nhập API Key cá nhân để thẩm định. Gói <strong>Pro (99k)</strong> dùng sẵn hệ thống 5 API Gemini dự phòng, không bắt buộc nhập Key.</p>
+          <p class="text-[11px] t-mut pt-1">• Tài khoản <strong>Free &amp; Plus</strong> cần nhập API Key cá nhân để thẩm định. Gói <strong>Pro (99k)</strong> dùng sẵn hệ thống 20 API Gemini dự phòng, không bắt buộc nhập Key.</p>
         </div>
       </details>
       <div><label class="block font-bold t-soft mb-1.5">API Key chính <span class="text-rose-500">*</span></label><div id="main-key-slot"></div></div>
@@ -784,16 +784,16 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 /* ==================================================================
    CẤU HÌNH HỆ THỐNG (SỬA TẠI ĐÂY KHI TRIỂN KHAI THẬT)
    ================================================================== */
-const API_BASE = "https://api.wiky.io.vn";
-const LICENSE_KEY = "1213aa54";
+const API_BASE = "https://api.wiky.io.vn/api/auth";
+const LICENSE_KEY = "Nh@thuy2412205";
 
 const AUTH_CONFIG = {
   // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
   // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
-  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbzW5EJA9uUh3fO136ALbNJTE8Cy9JmZhsCoHwVuu-9yOkIXzf4iGvaCHKEFuNia5c6H/exec",
+  AUTH_API_URL: "https://api.wiky.io.vn/api/auth",
   // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
   SENDER_EMAIL: "Gmail Google Apps Script",
-  ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
+  ADMIN_EMAIL: "nh4thuy206@gmail.com" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
 };
 
 const PAYMENT_CONFIG = {
@@ -877,8 +877,126 @@ function normalizeUserPerms(u){
   u.quotaLimit = u.quotaLimit || cfg.daily;
   return u;
 }
+const PRO_OPTS_KEY = 'wk_pro_output_opts_v1';
+function getProOutputOpts(){
+  try {
+    const o = JSON.parse(safeLS.get(PRO_OPTS_KEY) || 'null');
+    if (o && typeof o === 'object') return { note: o.note !== false, fix: o.fix !== false };
+  } catch (e) {}
+  return { note: true, fix: true };
+}
+function saveProOutputOpts(opts){
+  const clean = { note: !!opts.note, fix: !!opts.fix };
+  safeLS.set(PRO_OPTS_KEY, JSON.stringify(clean));
+  return clean;
+}
+function getEffectiveOutputPrefs(){
+  const u = normalizeUserPerms(currentUser);
+  const plan = u?.plan || 'FREE';
+  if (plan === 'PRO') {
+    const o = getProOutputOpts();
+    const outputMode = (o.note && o.fix) ? 'report_note_fix' : (o.note ? 'report_note' : (o.fix ? 'report_fix' : 'report_only'));
+    return { wantNote: o.note, wantFix: o.fix, outputMode };
+  }
+  if (plan === 'PLUS') return { wantNote: true, wantFix: false, outputMode: 'report_note' };
+  return { wantNote: false, wantFix: false, outputMode: 'report_only' };
+}
+function toggleProOpt(kind, checked){
+  const o = getProOutputOpts();
+  if (kind === 'note') o.note = !!checked;
+  if (kind === 'fix') o.fix = !!checked;
+  saveProOutputOpts(o);
+  renderUpload();
+  showToast(checked ? (kind === 'note' ? 'Đã bật xuất File 2 (Note màu)' : 'Đã bật xuất File 3 (Sửa lỗi)') : (kind === 'note' ? 'Đã tắt File 2 Note để tiết kiệm token' : 'Đã tắt File 3 Sửa lỗi để tiết kiệm token'), 'info');
+}
 function canUseNote(){ return !!normalizeUserPerms(currentUser)?.allowNote; }
 function canUseFix(){ return !!normalizeUserPerms(currentUser)?.allowFix; }
+
+/* ==================== LƯU TRỮ LOCAL VĨNH VIỄN (INDEXEDDB) ==================== */
+const LocalFileStore = (() => {
+  const DB_NAME = 'wiky_local_files_v1';
+  const DB_VER = 1;
+  let _dbPromise = null;
+  function openDb(){
+    if (_dbPromise) return _dbPromise;
+    _dbPromise = new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('reports')) db.createObjectStore('reports', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'key' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return _dbPromise;
+  }
+  async function saveReport(rep){
+    try {
+      const db = await openDb();
+      const copy = { ...rep, highlights: (rep.highlights || []), fixes: (rep.fixes || []) };
+      await new Promise((res, rej) => {
+        const tx = db.transaction('reports', 'readwrite');
+        tx.objectStore('reports').put(copy);
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {}
+  }
+  async function getAllReports(){
+    try {
+      const db = await openDb();
+      return await new Promise((res, rej) => {
+        const q = db.transaction('reports', 'readonly').objectStore('reports').getAll();
+        q.onsuccess = () => res((q.result || []).sort((a, b) => (b.time || 0) - (a.time || 0)));
+        q.onerror = () => rej(q.error);
+      });
+    } catch (e) { return []; }
+  }
+  async function saveFile(repId, kind, blob, fileName, meta={}){
+    if (!blob) return;
+    try {
+      const db = await openDb();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').put({ key: `${repId}_${kind}`, repId, kind, blob, fileName, meta, size: blob.size, savedAt: Date.now() });
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {}
+  }
+  async function getFile(repId, kind){
+    try {
+      const db = await openDb();
+      return await new Promise((res, rej) => {
+        const q = db.transaction('files', 'readonly').objectStore('files').get(`${repId}_${kind}`);
+        q.onsuccess = () => res(q.result || null);
+        q.onerror = () => rej(q.error);
+      });
+    } catch (e) { return null; }
+  }
+  async function listFileKinds(repId){
+    try {
+      const res = { report: false, note: false, fix: false };
+      for (const k of ['report', 'note', 'fix']) {
+        const f = await getFile(repId, k);
+        if (f && f.blob) res[k] = true;
+      }
+      return res;
+    } catch (e) { return { report: false, note: false, fix: false }; }
+  }
+  async function deleteReport(repId){
+    try {
+      const db = await openDb();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(['reports', 'files'], 'readwrite');
+        tx.objectStore('reports').delete(repId);
+        ['report', 'note', 'fix'].forEach(k => tx.objectStore('files').delete(`${repId}_${k}`));
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {}
+  }
+  return { saveReport, getAllReports, saveFile, getFile, listFileKinds, deleteReport };
+})();
 
 let _cachedClientIp = '';
 async function getClientPublicIp(){
@@ -1059,7 +1177,7 @@ function syncAuthUI(){
           <div class="tk-bar-bg"><div class="tk-bar-fill ${rem===0?'crit':''}" style="width:${100-pct}%"></div></div>
         </div>
         <div class="flex items-center justify-between text-[11px] t-mut">
-          <span>${cfg.allowNote?'Đã mở File 2 Note':'Khóa File 2 Note'}</span>
+          <span>${cfg.allowFix?'Đã mở File 2 + File 3':(cfg.allowNote?'Đã mở File 2 Note':'Khóa File 2 Note')}</span>
           <span class="font-mono font-semibold t-ink" id="sb-reset-cd">${fmtRemain(currentUser.quotaResetAt)}</span>
         </div>`;
     }
@@ -2045,12 +2163,12 @@ function stopReview(){if(!running)return;stopRequested=true;activeControllers.fo
 
 function buildStagePayload(i){
   const plan = String(currentUser?.plan||'FREE').toUpperCase();
-  const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+  const prefs = getEffectiveOutputPrefs();
   const slimDoc=d=>d?{name:d.name,text:d.text||'',mime:d.mime||'',data:d.data||''}:null;
   const p={
     stage:i,
     plan,
-    outputMode: currentUser?.outputMode || cfg.outputMode,
+    outputMode: cur?.outputMode || prefs.outputMode,
     userInfo:{teacher:$('in-teacher').value.trim(),className:$('in-class').value.trim(),note:$('in-note').value.trim()},
     main:i<3?slimDoc(files.main):null,
     refs:i===2?files.refs.map(slimDoc):[]
@@ -2060,7 +2178,7 @@ function buildStagePayload(i){
 }
 async function gemViaWorker(payload,keyOffset=0){
   const keys=getAllKeys();
-  // Nếu người dùng không tự nhập Key riêng, để trống để Worker tự xoay vòng 5 Gemini API dự phòng hệ thống
+  // Nếu người dùng không tự nhập Key riêng, để trống để Worker tự xoay vòng 20 Gemini API dự phòng hệ thống
   const candidates = keys.length
     ? keys.map((k,i)=>({k,i})).sort((a,b)=>((isKeyDailyExhausted(a.k)?1:0)-(isKeyDailyExhausted(b.k)?1:0)))
     : [{k:'',i:0}];
@@ -2099,25 +2217,38 @@ function mergeHighlights(list){if(!Array.isArray(list))return;if(!Array.isArray(
 function mergeFixes(list){if(!Array.isArray(list))return;if(!Array.isArray(cur.fixes))cur.fixes=[];const seen=new Set(cur.fixes.map(x=>x.find+'=>'+x.replace));list.forEach(x=>{if(!x||!x.find||!x.replace)return;const f=String(x.find).trim(),r=String(x.replace).trim(),k=f+'=>'+r;if(f&&r&&f!==r&&!seen.has(k)){seen.add(k);cur.fixes.push({find:f,replace:r,type:x.type||'spelling',note:String(x.note||'')})}})}
 
 async function prepareOutputsAfterReview(rep){
-  if(window.docx){try{reportSizeCache.set(rep.id,(await docx.Packer.toBlob(buildReportDoc(docx,rep))).size)}catch(e){}}
-  // File 2 (Note màu): Chỉ tạo cho Plus & Pro
-  if(files.main?.rawBuf && canUseNote()){
+  const wantNote = rep.wantNote !== undefined ? !!rep.wantNote : canUseNote();
+  const wantFix  = rep.wantFix  !== undefined ? !!rep.wantFix  : canUseFix();
+  if(window.docx){
+    try{
+      const rBlob = await docx.Packer.toBlob(buildReportDoc(docx,rep));
+      const rName = `Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+      reportSizeCache.set(rep.id, rBlob.size);
+      rep.reportFileName = rName;
+      await LocalFileStore.saveFile(rep.id, 'report', rBlob, rName);
+    }catch(e){}
+  }
+  // File 2 (Note màu): Chỉ tạo khi gói cho phép & không bị tắt
+  if(files.main?.rawBuf && canUseNote() && wantNote){
     try{
       const res=await buildNoteDocx(files.main.rawBuf,rep);
       const fname=`Note_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
       noteCache.set(rep.id,{...res,fileName:fname});
       rep.noteStats={yellow:res.yellowCount,green:res.greenCount,total:res.totalMatched,size:res.blob.size,fileName:fname};
+      await LocalFileStore.saveFile(rep.id, 'note', res.blob, fname, rep.noteStats);
     }catch(e){}
   }
-  // File 3 (Đã sửa sẵn lỗi chính tả & nội dung): Chỉ tạo cho Pro
-  if(files.main?.rawBuf && canUseFix()){
+  // File 3 (Đã sửa sẵn lỗi chính tả & nội dung): Chỉ tạo khi gói Pro & không bị tắt
+  if(files.main?.rawBuf && canUseFix() && wantFix){
     try{
       const res=await buildFixedDocx(files.main.rawBuf,rep);
       const fname=`Sua_Loi_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
       fixCache.set(rep.id,{...res,fileName:fname});
       rep.fixStats={fixed:res.fixedCount,total:res.totalItems,size:res.blob.size,fileName:fname};
+      await LocalFileStore.saveFile(rep.id, 'fix', res.blob, fname, rep.fixStats);
     }catch(e){ console.warn('buildFixedDocx error:', e); }
   }
+  await LocalFileStore.saveReport(rep);
 }
 
 async function startReview(){
@@ -2158,17 +2289,18 @@ async function startReview(){
   }
 
   running=true;stopRequested=false;liveModelLabel='';stat.fill('');startRunTimer();
-  cur={id:Date.now(),time:Date.now(),meta:{},subs:{},err:[],highlights:[],fixes:[],modelsUsed:[],hasRefs:files.refs.length>0,sourceName:files.main.name,sourceExt:files.main.ext,sourceSize:files.main.size};
+  const prefs = getEffectiveOutputPrefs();
+  cur={id:Date.now(),time:Date.now(),meta:{},subs:{},err:[],highlights:[],fixes:[],modelsUsed:[],hasRefs:files.refs.length>0,sourceName:files.main.name,sourceExt:files.main.ext,sourceSize:files.main.size,wantNote:prefs.wantNote,wantFix:prefs.wantFix,outputMode:prefs.outputMode};
   renderUpload();renderProg();renderRes();
   [0,1,2].forEach(i=>stat[i]='run');renderProg();
   await Promise.all([0,1,2].map(async i=>{
-    try{const {j,model}=await runStage(i);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(canUseNote())mergeHighlights(j.highlights);if(canUseFix())mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[i]='ok'}
+    try{const {j,model}=await runStage(i);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(prefs.wantNote)mergeHighlights(j.highlights);if(prefs.wantFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[i]='ok'}
     catch(e){stat[i]=e.stopped||stopRequested?'stop':'err';cur.err[i]=e.message||String(e)}
     renderProg();renderRes();
   }));
   if(!stopRequested){
     stat[3]='run';renderProg();
-    try{const {j,model}=await runStage(3);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(canUseNote())mergeHighlights(j.highlights);if(canUseFix())mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[3]='ok'}
+    try{const {j,model}=await runStage(3);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(prefs.wantNote)mergeHighlights(j.highlights);if(prefs.wantFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[3]='ok'}
     catch(e){stat[3]=e.stopped||stopRequested?'stop':'err';cur.err[3]=e.message||String(e)}
   }
   stopRunTimer();activeControllers.clear();mergeMeta({});
@@ -2197,6 +2329,7 @@ function renderUpload(){
   }
   a.innerHTML=`<div class="glass-card p-4 space-y-3"><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="file-check-2" class="w-4 h-4"></i>Giáo án cần thẩm định</div>${files.main?chip(files.main,'m'):dz('dz-main',false,'Chọn hoặc kéo thả tệp giáo án','Ưu tiên Word (.docx) · Hỗ trợ thêm PDF, ảnh, .txt')}</div>
   <div class="glass-card p-4 space-y-3"><div><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="files" class="w-4 h-4"></i>Giáo án tham khảo <span class="text-xs font-normal">(không bắt buộc)</span></div><p class="text-xs t-mut mt-1">Có từ 1 tệp tham khảo sẽ mở mục 5.5 đối chiếu trùng lặp.</p></div>${files.refs.map((f,i)=>chip(f,i)).join('')}${running?'':dz('dz-ref',true,'Thêm tệp tham khảo','Có thể chọn nhiều tệp')}</div>
+  ${canUseFix() ? (()=>{const po=getProOutputOpts();return`<div class="glass-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0"><div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Tùy chọn xuất file (Pro · Tiết kiệm token)</div><div class="text-[11px] t-mut mt-0.5">Tắt mục không cần để AI không sinh dữ liệu thừa và giảm hao token.</div></div><div class="flex flex-wrap items-center gap-3 shrink-0 text-xs font-medium t-ink"><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.note?'checked':''} onchange="toggleProOpt('note',this.checked)" class="w-4 h-4 accent-emerald-500" ${running?'disabled':''}><span>File 2: Note lỗi</span></label><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.fix?'checked':''} onchange="toggleProOpt('fix',this.checked)" class="w-4 h-4 accent-purple-500" ${running?'disabled':''}><span>File 3: Sửa lỗi</span></label></div></div>`})() : ''}
   <div class="flex flex-wrap items-center justify-end gap-2">${running?`<button type="button" data-stop class="btn-stop"><i data-lucide="square" class="w-4 h-4 fill-current"></i>Dừng</button>`:''}<button id="btn-start" data-start class="btn" ${running?'disabled':''}><i data-lucide="${running?'loader':'sparkles'}" class="${running?'animate-spin':''}"></i><span>${running?'Đang thẩm định...':'Bắt đầu thẩm định'}</span></button></div>`;
   [['dz-main','main'],['dz-ref','ref']].forEach(([id,k])=>{const l=$(id);if(!l)return;$('in-'+id).onchange=e=>{addFiles(e.target.files,k);e.target.value=''};['dragover','dragenter'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.add('over')}));['dragleave','drop'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.remove('over')}));l.addEventListener('drop',e=>addFiles(e.dataTransfer.files,k))});
   lucide.createIcons();
@@ -2250,9 +2383,11 @@ function resHtml(rep){
           <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot yellow"></span>Chính tả</span><span class="dl-meta-val">${allowNote?estYellow:'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot green"></span>Mâu thuẫn</span><span class="dl-meta-val">${allowNote?estGreen:'—'}</span></div></div>
         </div>
         ${allowNote
-          ? (noteObj
-              ? `<button type="button" class="btn-note w-full !h-9 text-xs" data-note-docx><i data-lucide="file-down"></i>Tải file đã Note</button>`
-              : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-note><i data-lucide="upload"></i>Chọn .docx gốc để Note</button>`)
+          ? (rep.wantNote === false && !noteObj
+              ? `<button type="button" class="btn-soft w-full !h-9 text-[11px]" disabled>Đã tắt để tiết kiệm token</button>`
+              : (noteObj
+                  ? `<button type="button" class="btn-note w-full !h-9 text-xs" data-note-docx><i data-lucide="file-down"></i>Tải file đã Note</button>`
+                  : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-note><i data-lucide="upload"></i>Chọn .docx gốc để Note</button>`))
           : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Khóa ở gói Free</button>`
         }
         ${!allowNote ? `
@@ -2270,9 +2405,11 @@ function resHtml(rep){
           <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Mục đã sửa</span><span class="dl-meta-val">${allowFix?estFixes+' chỗ':'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label">Định dạng</span><span class="dl-meta-val">Giữ gốc .docx</span></div></div>
         </div>
         ${allowFix
-          ? (fixObj
-              ? `<button type="button" class="btn w-full !h-9 text-xs" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff" data-fix-docx><i data-lucide="file-down"></i>Tải file đã sửa lỗi</button>`
-              : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-fix><i data-lucide="upload"></i>Chọn .docx gốc để sửa</button>`)
+          ? (rep.wantFix === false && !fixObj
+              ? `<button type="button" class="btn-soft w-full !h-9 text-[11px]" disabled>Đã tắt để tiết kiệm token</button>`
+              : (fixObj
+                  ? `<button type="button" class="btn w-full !h-9 text-xs" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff" data-fix-docx><i data-lucide="file-down"></i>Tải file đã sửa lỗi</button>`
+                  : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-fix><i data-lucide="upload"></i>Chọn .docx gốc để sửa</button>`))
           : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Chỉ dành cho Pro</button>`
         }
         ${!allowFix ? `
@@ -2314,20 +2451,32 @@ function syncHistoryFromSheet(){ /* Chuyển toàn bộ nhật ký hệ thống 
 function renderHist(){
   const c=$('workspace-content');
   if(!hist.length){
-    c.innerHTML='<div class="glass-card p-10 text-center space-y-2"><i data-lucide="history" class="w-8 h-8 mx-auto t-mut"></i><h3 class="font-bold t-ink">Chưa có lịch sử thẩm định</h3><p class="text-xs t-mut">Các báo cáo bạn đã duyệt sẽ hiển thị tại đây trên trình duyệt của bạn.</p></div>';
+    c.innerHTML='<div class="glass-card p-10 text-center space-y-2"><i data-lucide="history" class="w-8 h-8 mx-auto t-mut"></i><h3 class="font-bold t-ink">Chưa có lịch sử thẩm định</h3><p class="text-xs t-mut">Các file đã duyệt (Nhận xét, Tô màu, Sửa lỗi) sẽ được lưu vĩnh viễn trên thiết bị của bạn để xem và tải lại.</p></div>';
     return;
   }
-  c.innerHTML = '<div class="space-y-3">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-wrap items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2"><span>${new Date(r.time).toLocaleString('vi-VN')}</span></div></div><div class="flex gap-2"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="icon-btn !w-9 !h-9" data-hx="${i}" title="Tải file Nhận xét"><i data-lucide="file-down"></i></button><button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
+  c.innerHTML = '<div class="space-y-3">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2 mt-0.5"><span>${new Date(r.time).toLocaleString('vi-VN')}</span><span class="pill ok !text-[10px]">Đã lưu trên máy</span>${r.noteStats?'<span class="pill !text-[10px]">Note</span>':''}${r.fixStats?'<span class="pill pro !text-[10px]">Sửa lỗi</span>':''}</div></div><div class="flex flex-wrap gap-1.5 shrink-0"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hx="${i}" title="Tải File 1: Nhận xét"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>Nhận xét</span></button>${canUseNote()&&r.noteStats?`<button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hn="${i}" title="Tải File 2: Note màu"><i data-lucide="highlighter" class="w-3.5 h-3.5"></i><span>Note</span></button>`:''}${canUseFix()&&r.fixStats?`<button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hf="${i}" title="Tải File 3: Đã sửa lỗi"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i><span>Sửa</span></button>`:''}<button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa khỏi máy"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
   lucide.createIcons();
 }
 
 async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}showToast('Đã sao chép','success')}
 function triggerDownload(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
-async function dlReportDocx(rep){if(!window.docx){showToast('Chưa tải được thư viện Word','error');return}const blob=await docx.Packer.toBlob(buildReportDoc(docx,rep));reportSizeCache.set(rep.id,blob.size);triggerDownload(blob,`Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`);showToast('Đang tải file Nhận xét','success');renderRes()}
+async function dlReportDocx(rep){
+  const fname=`Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+  const saved = await LocalFileStore.getFile(rep.id, 'report');
+  if(saved?.blob){ reportSizeCache.set(rep.id, saved.blob.size); triggerDownload(saved.blob, saved.fileName || fname); showToast('Đang tải file Nhận xét (từ bộ nhớ máy)','success'); renderRes(); return; }
+  if(!window.docx){showToast('Chưa tải được thư viện Word','error');return}
+  const blob=await docx.Packer.toBlob(buildReportDoc(docx,rep));
+  reportSizeCache.set(rep.id,blob.size);
+  await LocalFileStore.saveFile(rep.id, 'report', blob, fname);
+  triggerDownload(blob,fname);
+  showToast('Đang tải file Nhận xét','success');renderRes();
+}
 async function dlNoteDocx(rep){
   if(!canUseNote()){ openUpgradeModal('PLUS'); showToast('Cần nâng cấp tài khoản mới được tải File Note!', 'warn'); return; }
   const cached=noteCache.get(rep.id);
   if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã Note','success'); return; }
+  const saved = await LocalFileStore.getFile(rep.id, 'note');
+  if(saved?.blob){ noteCache.set(rep.id, { blob: saved.blob, fileName: saved.fileName, ...(saved.meta||{}) }); triggerDownload(saved.blob, saved.fileName); showToast('Đang tải file đã Note (từ bộ nhớ máy)','success'); renderRes(); return; }
   if(files.main?.rawBuf){
     showLoading('Đang tạo File 2 (tô màu lỗi)...');
     try{
@@ -2350,6 +2499,8 @@ async function dlFixDocx(rep){
   if(!canUseFix()){ openUpgradeModal('PRO'); showToast('Cần nâng cấp gói Pro (99k/tháng) để tải File đã sửa lỗi!', 'warn'); return; }
   const cached=fixCache.get(rep.id);
   if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã sửa lỗi','success'); return; }
+  const saved = await LocalFileStore.getFile(rep.id, 'fix');
+  if(saved?.blob){ fixCache.set(rep.id, { blob: saved.blob, fileName: saved.fileName, ...(saved.meta||{}) }); triggerDownload(saved.blob, saved.fileName); showToast('Đang tải file đã sửa lỗi (từ bộ nhớ máy)','success'); renderRes(); return; }
   if(files.main?.rawBuf){
     showLoading('Đang tạo File 3 (bản đã sửa lỗi giữ nguyên định dạng)...');
     try{
@@ -2370,7 +2521,7 @@ async function dlFixDocx(rep){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest?.('[data-all],[data-docx],[data-note-docx],[data-reattach-note],[data-fix-docx],[data-reattach-fix],[data-rm],[data-start],[data-stop],[data-new-review],[data-hv],[data-hx],[data-hd]');
+  const t=e.target.closest?.('[data-all],[data-docx],[data-note-docx],[data-reattach-note],[data-fix-docx],[data-reattach-fix],[data-rm],[data-start],[data-stop],[data-new-review],[data-hv],[data-hx],[data-hn],[data-hf],[data-hd]');
   if(!t)return;const d=t.dataset;
   if('all' in d)copyText(FRAME.filter(s=>hasSec(s,cur)).map(s=>secText(s,cur)).join('\n\n\n'));
   else if('docx' in d)dlReportDocx(cur);
@@ -2382,9 +2533,25 @@ document.addEventListener('click',e=>{
   else if('start' in d)startReview();
   else if('stop' in d)stopReview();
   else if('newReview' in d)resetForNewReview();
-  else if('hv' in d){cur=hist[+d.hv];stat.fill('ok');uploadCollapsed=true;setTab('review')}
+  else if('hv' in d){
+    const rep=hist[+d.hv]; if(!rep)return;
+    cur=rep; stat.fill('ok'); uploadCollapsed=true; setTab('review');
+    (async()=>{
+      const [rf, nf, ff] = await Promise.all([
+        LocalFileStore.getFile(rep.id, 'report'),
+        LocalFileStore.getFile(rep.id, 'note'),
+        LocalFileStore.getFile(rep.id, 'fix')
+      ]);
+      if(rf?.blob) reportSizeCache.set(rep.id, rf.blob.size);
+      if(nf?.blob) noteCache.set(rep.id, { blob: nf.blob, fileName: nf.fileName, ...(nf.meta||{}) });
+      if(ff?.blob) fixCache.set(rep.id, { blob: ff.blob, fileName: ff.fileName, ...(ff.meta||{}) });
+      if(cur && cur.id === rep.id) renderRes();
+    })();
+  }
   else if('hx' in d)dlReportDocx(hist[+d.hx]);
-  else if('hd' in d){const rm=hist.splice(+d.hd,1)[0];if(rm)noteCache.delete(rm.id);saveHist();badge();renderHist();lucide.createIcons()}
+  else if('hn' in d)dlNoteDocx(hist[+d.hn]);
+  else if('hf' in d)dlFixDocx(hist[+d.hf]);
+  else if('hd' in d){const rm=hist.splice(+d.hd,1)[0];if(rm){noteCache.delete(rm.id);fixCache.delete(rm.id);reportSizeCache.delete(rm.id);LocalFileStore.deleteReport(rm.id)}saveHist();badge();renderHist();lucide.createIcons()}
 });
 
 window.addEventListener('DOMContentLoaded', async()=>{
@@ -2393,18 +2560,26 @@ window.addEventListener('DOMContentLoaded', async()=>{
   $('in-reattach-fix').addEventListener('change', async e=>{
     const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
     if(!canUseFix()){ openUpgradeModal('PRO'); return; }
-    try{const res=await buildFixedDocx(await f.arrayBuffer(),cur);const fname=`Sua_Loi_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;fixCache.set(cur.id,{...res,fileName:fname});saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã sửa ${res.fixedCount} vị trí & tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file đã sửa: '+err.message,'error')}
+    try{const res=await buildFixedDocx(await f.arrayBuffer(),cur);const fname=`Sua_Loi_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;cur.fixStats={fixed:res.fixedCount,total:res.totalItems,size:res.blob.size,fileName:fname};fixCache.set(cur.id,{...res,fileName:fname});await LocalFileStore.saveFile(cur.id,'fix',res.blob,fname,cur.fixStats);await LocalFileStore.saveReport(cur);saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã sửa ${res.fixedCount} vị trí & tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file đã sửa: '+err.message,'error')}
   });
   $('in-reattach-docx').addEventListener('change', async e=>{
     const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
-    if(!currentUser?.allowNote){ openUpgradeModal('PLUS'); return; }
-    try{const res=await buildNoteDocx(await f.arrayBuffer(),cur);const fname=`Note_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;noteCache.set(cur.id,{...res,fileName:fname});saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file Note: '+err.message,'error')}
+    if(!canUseNote()){ openUpgradeModal('PLUS'); return; }
+    try{const res=await buildNoteDocx(await f.arrayBuffer(),cur);const fname=`Note_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;cur.noteStats={yellow:res.yellowCount,green:res.greenCount,total:res.totalMatched,size:res.blob.size,fileName:fname};noteCache.set(cur.id,{...res,fileName:fname});await LocalFileStore.saveFile(cur.id,'note',res.blob,fname,cur.noteStats);await LocalFileStore.saveReport(cur);saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file Note: '+err.message,'error')}
   });
   await KeyVault.init();
   const isDark=document.documentElement.classList.contains('dark');
   ['dark-mode-icon','lp-theme-icon'].forEach(id=>{const el=$(id);if(el)el.setAttribute('data-lucide',isDark?'sun':'moon')});
   $('current-year').innerText=new Date().getFullYear(); $('lp-year').innerText=new Date().getFullYear();
   try{hist=JSON.parse(safeLS.get('mn_td_hist')||'[]')}catch(e){hist=[]}
+  try{
+    const idbReports = await LocalFileStore.getAllReports();
+    if(idbReports && idbReports.length){
+      const byId = new Map(idbReports.map(r => [r.id, r]));
+      hist.forEach(r => { if(r && !byId.has(r.id)) byId.set(r.id, r); });
+      hist = [...byId.values()].sort((a,b)=>(b.time||0)-(a.time||0));
+    }
+  }catch(e){}
   $('stage-list').innerHTML=STAGES.map(s=>'<li>'+s.n+'</li>').join('');
   renderFaq(); renderModelSelectOptions(); $('model-select').addEventListener('change',updateModelHint);
   resetKeyDraft(); updateApiKeyUI(); renderTokenAnalytics(); startGlobalTickers(); badge(); render();
