@@ -549,7 +549,6 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           </div>
           <div id="forgot-status" class="hidden glass-inset p-2.5 rounded-xl text-xs"></div>
           <button type="button" id="btn-forgot-send" onclick="submitForgotPassword()" class="btn w-full"><i data-lucide="send"></i>Gửi yêu cầu cho Admin</button>
-          <a id="forgot-mailto-link" href="#" onclick="prepareForgotMailto(event)" class="btn-soft w-full text-xs"><i data-lucide="mail"></i>Hoặc mở Gmail gửi trực tiếp</a>
           <button type="button" onclick="switchAuthTab('login')" class="btn-ghost w-full !h-8 text-xs">← Quay lại đăng nhập</button>
         </div>
       </div>
@@ -810,6 +809,11 @@ const PLAN_LIMITS = {
 
 /* ==================== TIỆN ÍCH CƠ BẢN ==================== */
 const $=id=>document.getElementById(id);
+let _iconRaf=0;
+function refreshIcons(){
+  if(_iconRaf) return;
+  _iconRaf=requestAnimationFrame(()=>{ _iconRaf=0; try{ lucide.createIcons(); }catch(e){} });
+}
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const safeLS = {
   get(k){try{return localStorage.getItem(k)}catch(e){return null}},
@@ -843,7 +847,7 @@ function renderFaq(){
   list.innerHTML = LP_FAQS.map((f,i)=>`<button type="button" onclick="pickFaq(${i})" class="faq-q ${i===lpFaqIdx?'on':''}"><span>${esc(f[0])}</span><i data-lucide="plus" class="w-4 h-4 shrink-0 ${i===lpFaqIdx?'rotate-45':''} transition-transform"></i></button>`).join('');
   ans.textContent = LP_FAQS[lpFaqIdx][1];
   idx.textContent = `${lpFaqIdx+1} / ${LP_FAQS.length}`;
-  lucide.createIcons();
+  refreshIcons();
 }
 function pickFaq(i){ lpFaqIdx=i; renderFaq(); }
 function stepFaq(d){ lpFaqIdx=(lpFaqIdx+d+LP_FAQS.length)%LP_FAQS.length; renderFaq(); }
@@ -1063,14 +1067,17 @@ const AUTH_ACTION_LABELS = {
   submit_support: 'Đang gửi yêu cầu hỗ trợ tới Admin...',
   logout: 'Đang đăng xuất...'
 };
-async function callAuthApi(action, payload={}){
+async function callAuthApi(action, payload={}, opts={}){
   if(isDemoMode()) return { ok:false, demo:true };
-  const label = (action in AUTH_ACTION_LABELS) ? AUTH_ACTION_LABELS[action] : 'Đang chờ phản hồi máy chủ...';
+  const label = opts.silent ? '' : ((action in AUTH_ACTION_LABELS) ? AUTH_ACTION_LABELS[action] : 'Đang chờ phản hồi máy chủ...');
   if(label) showLoading(label);
   try{
-    const clientIp = (action === 'register' || action === 'login' || action === 'save_review_history' || action === 'consume_quota')
-      ? await getClientPublicIp()
-      : (_cachedClientIp || '');
+    const viaWorkerProxy = /\/api\/auth\b/i.test(AUTH_CONFIG.AUTH_API_URL || '');
+    const clientIp = viaWorkerProxy
+      ? ''
+      : ((action === 'register' || action === 'login' || action === 'save_review_history' || action === 'consume_quota')
+          ? await getClientPublicIp()
+          : (_cachedClientIp || ''));
     const body = { action, token: authToken, deviceFp: getDeviceFp(), clientIp, ...payload };
     const res = await fetch(AUTH_CONFIG.AUTH_API_URL, {
       method: 'POST',
@@ -1131,7 +1138,7 @@ async function restoreSession(){
   }catch(e){}
   // Xác minh nền với Google Sheets (chỉ xóa phiên khi máy chủ xác nhận token hết hạn/không hợp lệ)
   try{
-    const r = await callAuthApi('me');
+    const r = await callAuthApi('me', {}, { silent: !!currentUser });
     if(r && r.ok && r.user){
       saveAuthSession(authToken, r.user);
       syncAuthUI();
@@ -1205,7 +1212,7 @@ function syncAuthUI(){
     }
   }
   if(cur && Object.keys(cur.subs||{}).length) renderRes();
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function showLanding(){
@@ -1214,7 +1221,7 @@ function showLanding(){
   $('app-view').classList.add('hidden');
   $('landing-view').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
-  lucide.createIcons();
+  refreshIcons();
 }
 function showWorkspace(){
   safeLS.set(LAST_VIEW_KEY, 'workspace');
@@ -1223,7 +1230,7 @@ function showWorkspace(){
   $('app-view').classList.remove('hidden');
   syncAuthUI();
   render();
-  lucide.createIcons();
+  refreshIcons();
 }
 function onLandingAuthClick(){
   if(currentUser) showWorkspace();
@@ -1243,7 +1250,7 @@ function openAuthModal(tab='login'){
   void m.offsetWidth;
   m.classList.add('vis');
   requestAnimationFrame(cvStart);
-  lucide.createIcons();
+  refreshIcons();
 }
 function closeAuthModal(){ clearInterval(otpTimerId);
   const m = $('auth-modal');
@@ -1288,19 +1295,7 @@ function openForgotPanel(){
   $('auth-forgot-panel').classList.remove('hidden');
   $('forgot-email').value = $('auth-email').value.trim();
   $('forgot-status').classList.add('hidden');
-  lucide.createIcons();
-}
-function buildForgotMailtoUrl(email, note){
-  const to = AUTH_CONFIG.ADMIN_EMAIL || 'hotro@wiky.io.vn';
-  const subject = `[AI Duyệt Giáo Án] Yêu cầu cấp lại mật khẩu - ${email || 'Tài khoản'}`;
-  const body = `Xin chào Admin,\n\nTôi bị quên mật khẩu tài khoản AI Duyệt Giáo Án.\n- Email đăng ký: ${email || '(chưa nhập)'}\n- Lời nhắn: ${note || 'Nhờ Admin kiểm tra trên Google Sheet và cấp lại mật khẩu giúp tôi.'}\n\nXin cảm ơn!`;
-  return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-function prepareForgotMailto(e){
-  const email = $('forgot-email').value.trim();
-  const note = $('forgot-note').value.trim();
-  if(!email){ e.preventDefault(); showToast('Vui lòng nhập email đăng ký trước', 'warn'); return; }
-  $('forgot-mailto-link').href = buildForgotMailtoUrl(email, note);
+  refreshIcons();
 }
 async function submitForgotPassword(){
   const email = $('forgot-email').value.trim().toLowerCase();
@@ -1310,7 +1305,7 @@ async function submitForgotPassword(){
   if(isDemoMode()){
     st.classList.remove('hidden');
     st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã tạo yêu cầu gửi tới <b>${esc(AUTH_CONFIG.ADMIN_EMAIL)}</b> kèm lời nhắn tự động.</span>`;
-    showToast('Bạn có thể bấm "Hoặc mở Gmail gửi trực tiếp" để test mailto!', 'info');
+    showToast('Đã tạo yêu cầu gửi tới Admin (chế độ xem thử)!', 'info');
     return;
   }
   btn.disabled = true;
@@ -1323,7 +1318,7 @@ async function submitForgotPassword(){
     if(r.ok) showToast('Đã gửi yêu cầu tới Admin!', 'success');
   }catch(e){
     st.classList.remove('hidden');
-    st.innerHTML = '<span style="color:var(--red)">Lỗi kết nối. Bạn có thể bấm nút mở Gmail bên dưới.</span>';
+    st.innerHTML = '<span style="color:var(--red)">Lỗi kết nối máy chủ. Vui lòng thử lại sau.</span>';
   }finally{ btn.disabled = false; }
 }
 function showVerifyPanel(email, expiresInSec=300){
@@ -1337,7 +1332,7 @@ function showVerifyPanel(email, expiresInSec=300){
   $('btn-demo-verify').classList.toggle('hidden', !isDemoMode());
   startOtpTimer(expiresInSec);
   setTimeout(()=>$('verify-otp-input')?.focus(), 100);
-  lucide.createIcons();
+  refreshIcons();
 }
 async function submitOtpVerify(){
   const inp = $('verify-otp-input'), err = $('verify-otp-err'), btn = $('btn-verify-otp');
@@ -1357,6 +1352,7 @@ async function submitOtpVerify(){
     clearInterval(otpTimerId);
     saveAuthSession(r.token, r.user); syncAuthUI(); closeAuthModal(); showWorkspace();
     showToast(r.message || 'Xác thực thành công!', 'success');
+    setTimeout(()=>openGuideModal(), 250);
   }catch(e){ err.textContent = 'Không kết nối được máy chủ.'; }
   finally{ btn.disabled = false; }
 }
@@ -1400,6 +1396,7 @@ $('auth-form').addEventListener('submit', async e=>{
       if(u && u.email === email){
         currentUser = u; syncAuthUI(); closeAuthModal(); showWorkspace();
         showToast('Đăng nhập thành công (chế độ xem thử)!', 'success');
+        setTimeout(()=>openGuideModal(), 250);
         return;
       }
       saveDemoUser({
@@ -1408,6 +1405,7 @@ $('auth-form').addEventListener('submit', async e=>{
       });
       closeAuthModal(); showWorkspace();
       showToast('Đã vào chế độ xem thử với gói Free (1 lượt/ngày)!', 'success');
+      setTimeout(()=>openGuideModal(), 250);
       return;
     }
     btn.disabled = true;
@@ -1417,6 +1415,7 @@ $('auth-form').addEventListener('submit', async e=>{
       if(!r.ok){ errEl.textContent = r.error || 'Đăng nhập thất bại.'; return; }
       saveAuthSession(r.token, r.user); syncAuthUI(); closeAuthModal(); showWorkspace();
       showToast('Chào mừng ' + currentUser.name + '!', 'success');
+      setTimeout(()=>openGuideModal(), 250);
     }catch(err){ errEl.textContent = 'Không kết nối được máy chủ đăng nhập.'; }
     finally{ btn.disabled = false; }
   }
@@ -1461,7 +1460,7 @@ function openSupportModal(){
   _supportCat = 'Báo lỗi';
   document.querySelectorAll('[data-sup-cat]').forEach(b=>{const on=b.dataset.supCat==='Báo lỗi';b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
   $('support-modal').classList.remove('hidden');
-  lucide.createIcons();
+  refreshIcons();
 }
 function closeSupportModal(){ $('support-modal')?.classList.add('hidden'); }
 function selectSupportCat(btn){
@@ -1493,7 +1492,7 @@ function openAccountModal(){
   if(!currentUser){ openAuthModal('login'); return; }
   syncAuthUI(); updateApiKeyUI();
   $('account-modal').classList.remove('hidden');
-  lucide.createIcons();
+  refreshIcons();
 }
 function closeAccountModal(){ $('account-modal').classList.add('hidden'); }
 function openDemoSwitchModal(){
@@ -1522,7 +1521,7 @@ function openUpgradeModal(plan='PLUS'){
   selectUpgradePlan(selectedUpgradePlan);
   $('upg-status').classList.add('hidden');
   $('upgrade-modal').classList.remove('hidden');
-  lucide.createIcons();
+  refreshIcons();
 }
 function closeUpgradeModal(){ $('upgrade-modal').classList.add('hidden'); }
 function selectUpgradePlan(plan){
@@ -1962,7 +1961,7 @@ function renderKeySlots(){
   if($('backup-count'))$('backup-count').innerText=draft.backups.filter(b=>b.value).length;
   const usesCustom=(draft.main&&resolveDraftProvider(draft.main,draft.mainProv)==='custom')||draft.backups.some(b=>b.value&&resolveDraftProvider(b.value,b.prov)==='custom');
   $('custom-endpoint-box')?.classList.toggle('hidden',!usesCustom);
-  lucide.createIcons();
+  refreshIcons();
 }
 function commitKeyEntry(inp){const v=(inp.value||'').trim();if(!v)return false;const id=inp.dataset.id;if(id==='main'){draft.main=v;draft.mainProv='auto'}else{const b=draft.backups.find(x=>String(x.id)===id);if(b){b.value=v;b.prov='auto'}}inp.value='';showToast(`Đã nhận diện: ${PROVIDERS[detectProvider(v)].fullName}`,'success');return true}
 function addBackupRow(){draft.backups.push({id:++_rid,value:'',prov:'auto'});if($('backup-panel').classList.contains('hidden'))toggleBackupKeys();renderKeySlots()}
@@ -2102,7 +2101,7 @@ function toggleDarkMode(){
   document.documentElement.dataset.theme=d?'dark':'light';
   safeLS.set('mn_theme',d?'dark':'light'); safeLS.set('wiky-theme',d?'dark':'light');
   ['dark-mode-icon','lp-theme-icon'].forEach(id=>{const el=$(id);if(el)el.setAttribute('data-lucide',d?'sun':'moon')});
-  lucide.createIcons();
+  refreshIcons();
 }
 function openApiKeyModal(){resetKeyDraft();renderModelSelectOptions();$('model-probe-status').classList.add('hidden');$('api-modal').classList.remove('hidden');lucide.createIcons()}
 function closeApiKeyModal(){$('api-modal').classList.add('hidden');clearKeyDraft()}
@@ -2126,7 +2125,7 @@ function updateApiKeyUI(){
   }
   const dot=$('hdr-api-dot');
   if(dot) dot.classList.toggle('hidden',has);
-  lucide.createIcons();
+  refreshIcons();
 }
 function toggleSidebar(){$('sidebar').classList.toggle('-translate-x-full');$('sidebar-overlay').classList.toggle('hidden')}
 function setTab(t){activeTab=t;['review','history'].forEach(k=>$('nav-'+k).className='tab-btn'+(t===k?' active':''));render();if(t==='history')syncHistoryFromSheet()}
@@ -2316,7 +2315,7 @@ function render(){
   const c=$('workspace-content');if(!c)return;
   if(activeTab==='review'){c.innerHTML='<div class="space-y-4"><div id="up-area" class="space-y-4"></div><div id="prog-area"></div><div id="res-area" class="space-y-4"></div></div>';renderUpload();renderProg();renderRes()}
   else renderHist();
-  lucide.createIcons();
+  refreshIcons();
 }
 const dz=(id,multi,t,s)=>`<label class="dz" id="${id}"><input type="file" id="in-${id}" class="hidden" accept=".docx,.pdf,.txt,.md,image/png,image/jpeg,image/webp"${multi?' multiple':''}><i data-lucide="upload-cloud" class="w-6 h-6 mx-auto mb-1"></i><div class="text-sm font-semibold t-ink">${t}</div><div class="text-xs mt-0.5">${s}</div></label>`;
 const chip=(f,a)=>`<div class="glass-inset rounded-xl px-3 py-2 flex items-center gap-2 text-sm"><i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span class="truncate flex-1 t-ink">${esc(f.name)}</span><span class="text-xs t-mut shrink-0">${fmtBytes(f.size)}</span>${running?'':`<button type="button" class="icon-btn !w-8 !h-8" data-rm="${a}"><i data-lucide="x"></i></button>`}</div>`;
@@ -2325,14 +2324,14 @@ function renderUpload(){
   const a=$('up-area');if(!a)return;
   if(uploadCollapsed&&!running&&cur&&Object.keys(cur.subs).length){
     a.innerHTML=`<div class="glass-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:rgba(48,209,88,.15);color:#22c55e"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span><div class="min-w-0"><div class="text-sm font-semibold t-ink truncate">Hoàn tất${cur.sourceName?' · '+esc(cur.sourceName):''}</div><div class="text-xs t-mut">Sẵn sàng xem và tải báo cáo.</div></div></div><button type="button" data-new-review class="btn !h-10 !px-4 text-sm shrink-0"><i data-lucide="file-plus-2"></i>Thẩm định giáo án khác</button></div>`;
-    lucide.createIcons();return;
+    refreshIcons();return;
   }
   a.innerHTML=`<div class="glass-card p-4 space-y-3"><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="file-check-2" class="w-4 h-4"></i>Giáo án cần thẩm định</div>${files.main?chip(files.main,'m'):dz('dz-main',false,'Chọn hoặc kéo thả tệp giáo án','Ưu tiên Word (.docx) · Hỗ trợ thêm PDF, ảnh, .txt')}</div>
   <div class="glass-card p-4 space-y-3"><div><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="files" class="w-4 h-4"></i>Giáo án tham khảo <span class="text-xs font-normal">(không bắt buộc)</span></div><p class="text-xs t-mut mt-1">Có từ 1 tệp tham khảo sẽ mở mục 5.5 đối chiếu trùng lặp.</p></div>${files.refs.map((f,i)=>chip(f,i)).join('')}${running?'':dz('dz-ref',true,'Thêm tệp tham khảo','Có thể chọn nhiều tệp')}</div>
   ${canUseFix() ? (()=>{const po=getProOutputOpts();return`<div class="glass-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0"><div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Tùy chọn xuất file (Pro · Tiết kiệm token)</div><div class="text-[11px] t-mut mt-0.5">Tắt mục không cần để AI không sinh dữ liệu thừa và giảm hao token.</div></div><div class="flex flex-wrap items-center gap-3 shrink-0 text-xs font-medium t-ink"><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.note?'checked':''} onchange="toggleProOpt('note',this.checked)" class="w-4 h-4 accent-emerald-500" ${running?'disabled':''}><span>File 2: Note lỗi</span></label><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.fix?'checked':''} onchange="toggleProOpt('fix',this.checked)" class="w-4 h-4 accent-purple-500" ${running?'disabled':''}><span>File 3: Sửa lỗi</span></label></div></div>`})() : ''}
   <div class="flex flex-wrap items-center justify-end gap-2">${running?`<button type="button" data-stop class="btn-stop"><i data-lucide="square" class="w-4 h-4 fill-current"></i>Dừng</button>`:''}<button id="btn-start" data-start class="btn" ${running?'disabled':''}><i data-lucide="${running?'loader':'sparkles'}" class="${running?'animate-spin':''}"></i><span>${running?'Đang thẩm định...':'Bắt đầu thẩm định'}</span></button></div>`;
   [['dz-main','main'],['dz-ref','ref']].forEach(([id,k])=>{const l=$(id);if(!l)return;$('in-'+id).onchange=e=>{addFiles(e.target.files,k);e.target.value=''};['dragover','dragenter'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.add('over')}));['dragleave','drop'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.remove('over')}));l.addEventListener('drop',e=>addFiles(e.dataTransfer.files,k))});
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function renderProg(){
@@ -2341,7 +2340,7 @@ function renderProg(){
   const doneCnt=stat.filter(x=>x==='ok').length, pct=Math.min(100,Math.round((doneCnt/STAGES.length)*100));
   const ic={run:'<i data-lucide="loader" class="w-4 h-4 animate-spin" style="color:#2563eb"></i>',ok:'<i data-lucide="check-circle-2" class="w-4 h-4" style="color:#16a34a"></i>',err:'<i data-lucide="alert-circle" class="w-4 h-4" style="color:#dc2626"></i>',stop:'<i data-lucide="minus-circle" class="w-4 h-4" style="color:#d97706"></i>','':'<i data-lucide="circle" class="w-4 h-4 t-mut"></i>'};
   a.innerHTML=`<div class="task-card p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-sm t-ink">AI đang thẩm định · ${doneCnt}/${STAGES.length} bước ${liveModelLabel?`<span class="pill ml-1 font-mono text-[10.5px]">${esc(liveModelLabel)}</span>`:''}</div><div class="flex items-center gap-2"><span class="pill task-timer"><span id="task-elapsed">${fmtElapsed(runElapsedSec)}</span></span>${running?`<button type="button" data-stop class="btn-stop !h-8 !px-3 text-xs">Dừng</button>`:''}</div></div><div class="task-prog-track"><div class="task-prog-fill" style="width:${pct}%"></div></div><div class="space-y-1">${STAGES.map((st,i)=>`<div class="task-row ${stat[i]==='run'?'is-run':stat[i]==='err'?'is-err':''}"><div class="flex gap-2 items-start"><span class="mt-0.5">${ic[stat[i]]||ic['']}</span><div><div class="text-[13px] font-medium t-ink">Bước ${i+1}: ${st.n}</div>${cur.err?.[i]?`<div class="text-xs text-rose-500">${esc(cur.err[i])}</div>`:''}</div></div></div>`).join('')}</div></div>`;
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function blkHtml(b){
@@ -2455,7 +2454,7 @@ function renderHist(){
     return;
   }
   c.innerHTML = '<div class="space-y-3">'+hist.map((r,i)=>`<div class="glass-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between"><div class="min-w-0"><div class="font-semibold t-ink truncate">${esc((r.meta||{}).giao_vien||'Giáo án')} ${r.sourceName?'· '+esc(r.sourceName):''}</div><div class="text-xs t-mut flex flex-wrap items-center gap-2 mt-0.5"><span>${new Date(r.time).toLocaleString('vi-VN')}</span><span class="pill ok !text-[10px]">Đã lưu trên máy</span>${r.noteStats?'<span class="pill !text-[10px]">Note</span>':''}${r.fixStats?'<span class="pill pro !text-[10px]">Sửa lỗi</span>':''}</div></div><div class="flex flex-wrap gap-1.5 shrink-0"><button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-hv="${i}">Xem</button><button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hx="${i}" title="Tải File 1: Nhận xét"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>Nhận xét</span></button>${canUseNote()&&r.noteStats?`<button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hn="${i}" title="Tải File 2: Note màu"><i data-lucide="highlighter" class="w-3.5 h-3.5"></i><span>Note</span></button>`:''}${canUseFix()&&r.fixStats?`<button type="button" class="btn-soft !h-9 !px-2.5 text-[11px]" data-hf="${i}" title="Tải File 3: Đã sửa lỗi"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i><span>Sửa</span></button>`:''}<button type="button" class="icon-btn !w-9 !h-9" data-hd="${i}" title="Xóa khỏi máy"><i data-lucide="trash-2"></i></button></div></div>`).join('')+'</div>';
-  lucide.createIcons();
+  refreshIcons();
 }
 
 async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}showToast('Đã sao chép','success')}
@@ -2590,7 +2589,7 @@ window.addEventListener('DOMContentLoaded', async()=>{
     showToast('Xác thực tài khoản thành công! Hãy đăng nhập để nhận 1 lượt Free/ngày.', 'success');
     openAuthModal('login');
   }
-  lucide.createIcons();
+  refreshIcons();
 });
 </script>
 </body>
