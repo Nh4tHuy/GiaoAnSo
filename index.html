@@ -56,6 +56,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .tab-btn.active{color:var(--on);background:var(--pri);box-shadow:0 6px 24px rgba(var(--w),.14)}
 .chip{height:2rem;padding:0 .8rem;border-radius:9999px;font-size:.8rem;font-weight:500;color:var(--ink);background:var(--tint);border:1px solid var(--line);transition:background .25s}
 .chip:hover{background:rgba(var(--w),.12)}
+.chip.active,.chip[aria-pressed="true"]{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:700;box-shadow:0 6px 18px rgba(var(--w),.18)}
 .note{border-left:2px solid rgba(var(--w),.45);background:var(--tint);border-radius:.7rem;padding:.6rem .8rem}
 .ibox{background:var(--pri)!important;color:var(--on)!important;box-shadow:0 4px 18px rgba(var(--w),.22)}
 .badge-pri{background:var(--pri);color:var(--on)}
@@ -753,9 +754,9 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <div>
         <label class="block text-xs font-semibold t-soft mb-1.5">Loại yêu cầu</label>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-sup-cat="Báo lỗi" onclick="selectSupportCat(this)" class="chip active !h-9 text-xs font-semibold">Báo lỗi</button>
-          <button type="button" data-sup-cat="Hỗ trợ" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold">Hỗ trợ</button>
-          <button type="button" data-sup-cat="Góp ý" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold">Góp ý</button>
+          <button type="button" data-sup-cat="Báo lỗi" onclick="selectSupportCat(this)" class="chip active !h-9 text-xs font-semibold" aria-pressed="true">Báo lỗi</button>
+          <button type="button" data-sup-cat="Hỗ trợ" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold" aria-pressed="false">Hỗ trợ</button>
+          <button type="button" data-sup-cat="Góp ý" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold" aria-pressed="false">Góp ý</button>
         </div>
       </div>
       <div>
@@ -789,7 +790,7 @@ const LICENSE_KEY = "1213aa54";
 const AUTH_CONFIG = {
   // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
   // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
-  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbyMJRRJicGKNhX-I1Xj0bq_eXKLspETmplsxG8MDARci54mUIKHii363c5YLsq_O1vp/exec",
+  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbzW5EJA9uUh3fO136ALbNJTE8Cy9JmZhsCoHwVuu-9yOkIXzf4iGvaCHKEFuNia5c6H/exec",
   // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
   SENDER_EMAIL: "Gmail Google Apps Script",
   ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
@@ -1340,14 +1341,14 @@ function openSupportModal(){
   $('support-status').innerHTML = '';
   $('support-message').value = '';
   _supportCat = 'Báo lỗi';
-  document.querySelectorAll('[data-sup-cat]').forEach(b=>b.classList.toggle('active', b.dataset.supCat==='Báo lỗi'));
+  document.querySelectorAll('[data-sup-cat]').forEach(b=>{const on=b.dataset.supCat==='Báo lỗi';b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
   $('support-modal').classList.remove('hidden');
   lucide.createIcons();
 }
 function closeSupportModal(){ $('support-modal')?.classList.add('hidden'); }
 function selectSupportCat(btn){
   _supportCat = btn.dataset.supCat || 'Hỗ trợ';
-  document.querySelectorAll('[data-sup-cat]').forEach(b=>b.classList.toggle('active', b===btn));
+  document.querySelectorAll('[data-sup-cat]').forEach(b=>{const on=(b===btn);b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
 }
 async function submitSupportTicket(){
   const msg = ($('support-message').value||'').trim();
