@@ -597,6 +597,14 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <span id="acc-api-status" class="pill warn !text-[10.5px]">Chưa cấu hình</span>
     </button>
 
+    <button type="button" onclick="closeAccountModal();openSupportModal()" class="w-full glass-inset px-4 py-3 rounded-2xl flex items-center justify-between gap-2 hover:bg-[var(--tint)] transition text-left">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <i data-lucide="life-buoy" class="w-4 h-4 shrink-0 t-ink"></i>
+        <span class="text-xs font-semibold t-ink truncate">Hỗ trợ, báo lỗi &amp; góp ý</span>
+      </span>
+      <i data-lucide="chevron-right" class="w-4 h-4 t-mut shrink-0"></i>
+    </button>
+
     <div class="grid grid-cols-2 gap-2">
       <button onclick="closeAccountModal();openUpgradeModal('PLUS')" class="btn text-xs"><i data-lucide="crown"></i>Nâng cấp gói</button>
       <button onclick="logoutUser()" class="btn-soft text-xs"><i data-lucide="log-out"></i>Đăng xuất</button>
@@ -666,8 +674,21 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <div class="space-y-4 text-sm">
       <div class="flex flex-wrap gap-1.5">
-        <span class="pv-badge pv-gemini">AIza… Gemini</span><span class="pv-badge pv-openai">sk-… ChatGPT</span><span class="pv-badge pv-anthropic">sk-ant-… Claude</span><span class="pv-badge pv-deepseek">DeepSeek</span><span class="pv-badge pv-groq">gsk_… Groq</span><span class="pv-badge pv-openrouter">sk-or-… OpenRouter</span>
+        <span class="pv-badge pv-gemini">AIza… / AQ.… Gemini</span><span class="pv-badge pv-openai">sk-… ChatGPT</span><span class="pv-badge pv-anthropic">sk-ant-… Claude</span><span class="pv-badge pv-deepseek">DeepSeek</span><span class="pv-badge pv-groq">gsk_… Groq</span><span class="pv-badge pv-openrouter">sk-or-… OpenRouter</span>
       </div>
+      <details class="glass-inset rounded-xl overflow-hidden group">
+        <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between text-xs font-bold t-ink select-none list-none">
+          <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-3.5 h-3.5"></i>Hướng dẫn chi tiết cách lấy Gemini API Key miễn phí</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 t-mut transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-4 pb-3.5 pt-1 text-xs t-soft space-y-1.5 leading-relaxed" style="border-top:1px solid var(--line)">
+          <p><strong class="t-ink">Bước 1:</strong> Truy cập <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-semibold t-ink">Google AI Studio (aistudio.google.com/apikey)</a> và đăng nhập bằng Gmail cá nhân.</p>
+          <p><strong class="t-ink">Bước 2:</strong> Bấm nút <strong class="t-ink">Create API key</strong> (Tạo khóa API) → chọn project bất kỳ (hoặc tạo mới).</p>
+          <p><strong class="t-ink">Bước 3:</strong> Sao chép mã Key (bắt đầu bằng <code class="font-mono t-ink">AIza...</code> hoặc <code class="font-mono t-ink">AQ.Ab...</code>).</p>
+          <p><strong class="t-ink">Bước 4:</strong> Dán vào ô <strong class="t-ink">API Key chính</strong> bên dưới → bấm <strong class="t-ink">Lưu Thiết Lập</strong>.</p>
+          <p class="text-[11px] t-mut pt-1">• Tài khoản <strong>Free &amp; Plus</strong> cần nhập API Key cá nhân để thẩm định. Gói <strong>Pro (99k)</strong> dùng sẵn hệ thống 5 API Gemini dự phòng, không bắt buộc nhập Key.</p>
+        </div>
+      </details>
       <div><label class="block font-bold t-soft mb-1.5">API Key chính <span class="text-rose-500">*</span></label><div id="main-key-slot"></div></div>
       <div id="custom-endpoint-box" class="hidden glass-inset p-3 rounded-xl space-y-2">
         <div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5"></i>Endpoint OpenAI-compatible tùy chỉnh</div>
@@ -715,21 +736,60 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 </div>
 
+<!-- POPUP HỖ TRỢ / BÁO LỖI / GÓP Ý -->
+<div id="support-modal" class="fixed inset-0 bg-black/55 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card glass-modal max-w-md w-full p-6 space-y-4">
+    <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--line)">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center ibox"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+        <div>
+          <h3 class="font-bold text-base t-ink">Trung tâm Hỗ trợ</h3>
+          <p class="text-xs t-mut">Gửi báo lỗi, cần hỗ trợ hoặc góp ý trực tiếp cho Admin</p>
+        </div>
+      </div>
+      <button onclick="closeSupportModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
+    </div>
+    <div class="space-y-3 text-sm">
+      <div>
+        <label class="block text-xs font-semibold t-soft mb-1.5">Loại yêu cầu</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-sup-cat="Báo lỗi" onclick="selectSupportCat(this)" class="chip active !h-9 text-xs font-semibold">Báo lỗi</button>
+          <button type="button" data-sup-cat="Hỗ trợ" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold">Hỗ trợ</button>
+          <button type="button" data-sup-cat="Góp ý" onclick="selectSupportCat(this)" class="chip !h-9 text-xs font-semibold">Góp ý</button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold t-soft mb-1.5">Mô tả chi tiết vấn đề</label>
+        <textarea id="support-message" rows="4" class="field w-full px-3.5 py-2.5 rounded-xl text-xs resize-none" placeholder="Mô tả rõ lỗi gặp phải, bước thao tác hoặc góp ý của bạn..."></textarea>
+      </div>
+      <div id="support-status" class="text-xs min-h-[16px]"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeSupportModal()" class="btn-ghost text-xs">Đóng</button>
+        <button type="button" onclick="submitSupportTicket()" class="btn text-xs"><i data-lucide="send" class="w-3.5 h-3.5"></i>Gửi cho Admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="in-reattach-docx" class="hidden" accept=".docx">
 <input type="file" id="in-reattach-fix" class="hidden" accept=".docx">
+<div id="wk-loader" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[9999] pointer-events-none flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl border" style="background:var(--glass2);color:var(--ink);border-color:var(--line);backdrop-filter:blur(18px)">
+  <span class="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0"></span>
+  <span id="wk-loader-text">Đang xử lý...</span>
+</div>
 <div id="toast-container" class="fixed bottom-4 right-4 z-[80] flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100%-2rem)]"></div>
 
 <script>
 /* ==================================================================
    CẤU HÌNH HỆ THỐNG (SỬA TẠI ĐÂY KHI TRIỂN KHAI THẬT)
    ================================================================== */
-const API_BASE = "https://duyet-giao-an-proxy.huy102iq.workers.dev";
+const API_BASE = "https://api.wiky.io.vn";
 const LICENSE_KEY = "1213aa54";
 
 const AUTH_CONFIG = {
   // Dán URL Apps Script (/exec) hoặc Cloudflare Worker (/api/auth) vào đây
   // Khi để trống "", web app tự chạy chế độ Xem thử cục bộ để bạn test đầy đủ giao diện!
-  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxLlTwhnLgCphjqMkZjizPIJn8W4uJIAjHU8OxhTlb0hm30BVgzVNCfvU-U8uKlo21N/exec",
+  AUTH_API_URL: "https://script.google.com/macros/s/AKfycbyMJRRJicGKNhX-I1Xj0bq_eXKLspETmplsxG8MDARci54mUIKHii363c5YLsq_O1vp/exec",
   // Email tên miền riêng gửi thư xác thực (đã cấu hình trong Code.gs & Gmail Send mail as)
   SENDER_EMAIL: "Gmail Google Apps Script",
   ADMIN_EMAIL: "hotro@wiky.io.vn" // Thay bằng Gmail nhận yêu cầu quên mật khẩu của bạn
@@ -791,9 +851,61 @@ function stepFaq(d){ lpFaqIdx=(lpFaqIdx+d+LP_FAQS.length)%LP_FAQS.length; render
 const AUTH_TOKEN_KEY = 'wk_auth_token_v1';
 const AUTH_USER_CACHE_KEY = 'wk_auth_user_cache_v1';
 const LAST_VIEW_KEY = 'wk_last_view_v1';
+let _wkLoadCount = 0;
+function showLoading(msg='Đang kết nối máy chủ...'){
+  _wkLoadCount++;
+  const el = $('wk-loader'), tx = $('wk-loader-text');
+  if(tx) tx.textContent = msg;
+  if(el) el.classList.remove('hidden');
+}
+function hideLoading(){
+  _wkLoadCount = Math.max(0, _wkLoadCount - 1);
+  if(_wkLoadCount === 0){ const el = $('wk-loader'); if(el) el.classList.add('hidden'); }
+}
+function normalizeUserPerms(u){
+  if(!u) return null;
+  const plan = String(u.plan || 'FREE').toUpperCase();
+  const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+  u.plan = plan;
+  u.allowNote = (u.allowNote !== undefined) ? !!u.allowNote : cfg.allowNote;
+  u.allowFix  = (u.allowFix  !== undefined) ? !!u.allowFix  : cfg.allowFix;
+  // Luôn đảm bảo gói PRO có allowFix và PLUS/PRO có allowNote
+  if(plan === 'PRO'){ u.allowNote = true; u.allowFix = true; }
+  else if(plan === 'PLUS'){ u.allowNote = true; u.allowFix = false; }
+  u.outputMode = cfg.outputMode;
+  u.quotaLimit = u.quotaLimit || cfg.daily;
+  return u;
+}
+function canUseNote(){ return !!normalizeUserPerms(currentUser)?.allowNote; }
+function canUseFix(){ return !!normalizeUserPerms(currentUser)?.allowFix; }
+
+let _cachedClientIp = '';
+async function getClientPublicIp(){
+  if(_cachedClientIp) return _cachedClientIp;
+  try{ const ss = sessionStorage.getItem('wk_pub_ip'); if(ss){ _cachedClientIp = ss; return ss; } }catch(e){}
+  const endpoints = ['https://api.ipify.org?format=json', 'https://api64.ipify.org?format=json'];
+  for(const url of endpoints){
+    try{
+      const ctrl = new AbortController();
+      const tid = setTimeout(()=>ctrl.abort(), 2200);
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if(r.ok){
+        const j = await r.json();
+        if(j && j.ip){
+          _cachedClientIp = String(j.ip).trim();
+          try{ sessionStorage.setItem('wk_pub_ip', _cachedClientIp); }catch(e){}
+          return _cachedClientIp;
+        }
+      }
+    }catch(e){}
+  }
+  return '';
+}
+
 function saveAuthSession(token, user){
   if(token){ authToken = token; safeLS.set(AUTH_TOKEN_KEY, token); }
-  if(user){ currentUser = user; safeLS.set(AUTH_USER_CACHE_KEY, JSON.stringify(user)); }
+  if(user){ currentUser = normalizeUserPerms(user); safeLS.set(AUTH_USER_CACHE_KEY, JSON.stringify(currentUser)); }
 }
 function clearAuthSession(){
   authToken = ''; currentUser = null;
@@ -819,18 +931,39 @@ function getDeviceFp(){
   return fp;
 }
 
+const AUTH_ACTION_LABELS = {
+  register: 'Đang đăng ký tài khoản & gửi OTP...',
+  login: 'Đang đăng nhập...',
+  verify_otp: 'Đang xác thực mã OTP...',
+  resend_verify: 'Đang gửi lại mã OTP & link xác thực...',
+  forgot_password: 'Đang gửi yêu cầu quên mật khẩu...',
+  consume_quota: 'Đang kiểm tra hạn mức lượt duyệt...',
+  request_upgrade: 'Đang gửi yêu cầu nâng cấp gói...',
+  me: 'Đang đồng bộ thông tin tài khoản...',
+  save_review_history: '',
+  submit_support: 'Đang gửi yêu cầu hỗ trợ tới Admin...',
+  logout: 'Đang đăng xuất...'
+};
 async function callAuthApi(action, payload={}){
   if(isDemoMode()) return { ok:false, demo:true };
-  const body = { action, token: authToken, deviceFp: getDeviceFp(), ...payload };
-  const res = await fetch(AUTH_CONFIG.AUTH_API_URL, {
-    method: 'POST',
-    // Dùng text/plain để tránh lỗi CORS preflight OPTIONS khi gọi trực tiếp URL Google Apps Script (/exec)
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(body)
-  });
-  const raw = await res.text();
-  try { return JSON.parse(raw); }
-  catch(e) { throw new Error('Máy chủ xác thực trả về phản hồi không hợp lệ (hãy kiểm tra quyền Deploy "Bất kỳ ai").'); }
+  const label = (action in AUTH_ACTION_LABELS) ? AUTH_ACTION_LABELS[action] : 'Đang chờ phản hồi máy chủ...';
+  if(label) showLoading(label);
+  try{
+    const clientIp = (action === 'register' || action === 'login' || action === 'save_review_history' || action === 'consume_quota')
+      ? await getClientPublicIp()
+      : (_cachedClientIp || '');
+    const body = { action, token: authToken, deviceFp: getDeviceFp(), clientIp, ...payload };
+    const res = await fetch(AUTH_CONFIG.AUTH_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    const raw = await res.text();
+    try { return JSON.parse(raw); }
+    catch(e) { throw new Error('Máy chủ xác thực trả về phản hồi không hợp lệ (hãy kiểm tra quyền Deploy "Bất kỳ ai").'); }
+  } finally {
+    if(label) hideLoading();
+  }
 }
 
 function getDemoUser(){
@@ -872,7 +1005,7 @@ async function restoreSession(){
   try{
     const cached = JSON.parse(safeLS.get(AUTH_USER_CACHE_KEY) || 'null');
     if(cached && cached.email){
-      currentUser = cached;
+      currentUser = normalizeUserPerms(cached);
       syncAuthUI();
       if(safeLS.get(LAST_VIEW_KEY)==='workspace') showWorkspace();
     }
@@ -1199,6 +1332,42 @@ function simulateDemoVerify(){
   safeLS.del(DEMO_PENDING_KEY);
   closeAuthModal(); showWorkspace();
   showToast('Xác thực thành công! Đã mở 1 lượt Free/ngày (File Note đang khóa).', 'success');
+}
+
+let _supportCat = 'Báo lỗi';
+function openSupportModal(){
+  if(!currentUser){ openAuthModal('login'); return; }
+  $('support-status').innerHTML = '';
+  $('support-message').value = '';
+  _supportCat = 'Báo lỗi';
+  document.querySelectorAll('[data-sup-cat]').forEach(b=>b.classList.toggle('active', b.dataset.supCat==='Báo lỗi'));
+  $('support-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+function closeSupportModal(){ $('support-modal')?.classList.add('hidden'); }
+function selectSupportCat(btn){
+  _supportCat = btn.dataset.supCat || 'Hỗ trợ';
+  document.querySelectorAll('[data-sup-cat]').forEach(b=>b.classList.toggle('active', b===btn));
+}
+async function submitSupportTicket(){
+  const msg = ($('support-message').value||'').trim();
+  const st = $('support-status');
+  if(msg.length < 5){ st.innerHTML = '<span style="color:#dc2626">Vui lòng mô tả chi tiết tối thiểu 5 ký tự.</span>'; return; }
+  if(isDemoMode()){
+    st.innerHTML = '<span style="color:#16a34a">✓ [Xem thử] Đã ghi nhận yêu cầu <b>'+esc(_supportCat)+'</b> gửi tới Admin.</span>';
+    showToast('Đã gửi '+_supportCat+' (chế độ xem thử)!', 'success');
+    setTimeout(closeSupportModal, 900);
+    return;
+  }
+  try{
+    const r = await callAuthApi('submit_support', { category: _supportCat, message: msg });
+    if(!r.ok){ st.innerHTML = '<span style="color:#dc2626">'+esc(r.error||'Không gửi được yêu cầu.')+'</span>'; return; }
+    st.innerHTML = '<span style="color:#16a34a">✓ '+esc(r.message||'Đã gửi yêu cầu tới Admin!')+'</span>';
+    showToast('Đã gửi '+_supportCat+' cho Admin!', 'success');
+    setTimeout(closeSupportModal, 1000);
+  }catch(e){
+    st.innerHTML = '<span style="color:#dc2626">Không kết nối được máy chủ.</span>';
+  }
 }
 
 function openAccountModal(){
@@ -1630,7 +1799,7 @@ const PROVIDERS = {
 };
 function detectProvider(k){
   const s=String(k||'').trim();if(!s)return'gemini';
-  if(s.startsWith('AIza'))return'gemini';if(s.startsWith('sk-ant-'))return'anthropic';
+  if(s.startsWith('AIza')||s.startsWith('AQ.'))return'gemini';if(s.startsWith('sk-ant-'))return'anthropic';
   if(s.startsWith('sk-or-'))return'openrouter';if(s.startsWith('gsk_'))return'groq';
   if(s.startsWith('xai-'))return'xai';if(s.startsWith('sk-'))return'openai';
   return'custom';
@@ -1931,7 +2100,7 @@ function mergeFixes(list){if(!Array.isArray(list))return;if(!Array.isArray(cur.f
 async function prepareOutputsAfterReview(rep){
   if(window.docx){try{reportSizeCache.set(rep.id,(await docx.Packer.toBlob(buildReportDoc(docx,rep))).size)}catch(e){}}
   // File 2 (Note màu): Chỉ tạo cho Plus & Pro
-  if(files.main?.rawBuf && currentUser?.allowNote){
+  if(files.main?.rawBuf && canUseNote()){
     try{
       const res=await buildNoteDocx(files.main.rawBuf,rep);
       const fname=`Note_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
@@ -1940,13 +2109,13 @@ async function prepareOutputsAfterReview(rep){
     }catch(e){}
   }
   // File 3 (Đã sửa sẵn lỗi chính tả & nội dung): Chỉ tạo cho Pro
-  if(files.main?.rawBuf && currentUser?.allowFix){
+  if(files.main?.rawBuf && canUseFix()){
     try{
       const res=await buildFixedDocx(files.main.rawBuf,rep);
       const fname=`Sua_Loi_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
       fixCache.set(rep.id,{...res,fileName:fname});
       rep.fixStats={fixed:res.fixedCount,total:res.totalItems,size:res.blob.size,fileName:fname};
-    }catch(e){}
+    }catch(e){ console.warn('buildFixedDocx error:', e); }
   }
 }
 
@@ -1954,7 +2123,13 @@ async function startReview(){
   if(running)return;
   // 1. Kiểm tra đăng nhập & xác thực
   if(!currentUser){ openAuthModal('login'); showToast('Vui lòng đăng nhập & xác thực email để thẩm định.', 'warn'); return; }
-  // 2. Không bắt buộc nhập Key riêng vì Worker đã tích hợp sẵn 5 Gemini API dự phòng
+  // 2. Tài khoản FREE & PLUS bắt buộc nhập API Key riêng để thẩm định (PRO dùng sẵn pool 5 API hệ thống)
+  const _planNow = String(currentUser?.plan || 'FREE').toUpperCase();
+  if((_planNow === 'FREE' || _planNow === 'PLUS') && !KeyVault.main()){
+    openApiKeyModal();
+    showToast(`Gói ${_planNow === 'PLUS' ? 'Plus' : 'Free'} cần nhập API Key riêng để thẩm định (gói Pro dùng sẵn API hệ thống).`, 'warn');
+    return;
+  }
   if(!files.main){ showToast('Hãy tải lên giáo án cần thẩm định', 'error'); return; }
 
   // 3. Trừ lượt dùng ngày (24h reset) trên backend hoặc demo
@@ -1971,13 +2146,13 @@ async function startReview(){
     try{
       const q = await callAuthApi('consume_quota');
       if(!q.ok){
-        if(q.user){ currentUser = q.user; syncAuthUI(); }
+        if(q.user){ saveAuthSession(authToken, q.user); syncAuthUI(); }
         if(q.code==='QUOTA_EXCEEDED') openUpgradeModal('PLUS');
         else if(q.code==='UNAUTH'||q.code==='UNVERIFIED') openAuthModal('login');
         showToast(q.error||'Không đủ lượt duyệt.', 'warn');
         return;
       }
-      currentUser = q.user; syncAuthUI();
+      saveAuthSession(authToken, q.user); syncAuthUI();
     }catch(e){ showToast('Không kiểm tra được hạn mức tài khoản.', 'error'); return; }
   }
 
@@ -1986,13 +2161,13 @@ async function startReview(){
   renderUpload();renderProg();renderRes();
   [0,1,2].forEach(i=>stat[i]='run');renderProg();
   await Promise.all([0,1,2].map(async i=>{
-    try{const {j,model}=await runStage(i);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(currentUser?.allowNote)mergeHighlights(j.highlights);if(currentUser?.allowFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[i]='ok'}
+    try{const {j,model}=await runStage(i);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(canUseNote())mergeHighlights(j.highlights);if(canUseFix())mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[i]='ok'}
     catch(e){stat[i]=e.stopped||stopRequested?'stop':'err';cur.err[i]=e.message||String(e)}
     renderProg();renderRes();
   }));
   if(!stopRequested){
     stat[3]='run';renderProg();
-    try{const {j,model}=await runStage(3);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(currentUser?.allowNote)mergeHighlights(j.highlights);if(currentUser?.allowFix)mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[3]='ok'}
+    try{const {j,model}=await runStage(3);Object.assign(cur.subs,j.subs);mergeMeta(j.meta);if(canUseNote())mergeHighlights(j.highlights);if(canUseFix())mergeFixes(j.fixes);if(model&&!cur.modelsUsed.includes(model))cur.modelsUsed.push(model);stat[3]='ok'}
     catch(e){stat[3]=e.stopped||stopRequested?'stop':'err';cur.err[3]=e.message||String(e)}
   }
   stopRunTimer();activeControllers.clear();mergeMeta({});
@@ -2049,8 +2224,8 @@ function resHtml(rep){
   const noteObj=noteCache.get(rep.id), fixObj=fixCache.get(rep.id), repSize=reportSizeCache.get(rep.id);
   const hlItems=collectHighlightItems(rep), estYellow=hlItems.filter(x=>x.color==='yellow').length, estGreen=hlItems.filter(x=>x.color==='green').length;
   const fixItems=collectFixItems(rep), estFixes=fixObj?fixObj.fixedCount:fixItems.length;
-  const allowNote=!!(currentUser&&currentUser.allowNote);
-  const allowFix=!!(currentUser&&currentUser.allowFix);
+  const allowNote=canUseNote();
+  const allowFix=canUseFix();
 
   let h=`<div class="glass-card p-4 sm:p-5 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2121,12 +2296,6 @@ function renderRes(){const a=$('res-area');if(!a)return;a.innerHTML=cur&&Object.
 async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
   // Gửi ngầm lên Google Sheets để chỉ Admin theo dõi trên Admin Dashboard (không hiện cho người dùng)
   if(!rep || isDemoMode() || !authToken) return;
-  const hlItems = collectHighlightItems(rep);
-  const spellRows = (() => {
-    if(!rep.subs?.p51) return 0;
-    const tb = norm(rep.subs.p51).find(b=>b.t==='table');
-    return tb ? tb.rows.length : 0;
-  })();
   const entry = {
     reviewId: 'RV' + rep.id,
     teacherName: (rep.meta||{}).giao_vien || '',
@@ -2135,9 +2304,6 @@ async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
     sourceSize: rep.sourceSize || 0,
     hasRefs: !!rep.hasRefs,
     modelsUsed: (rep.modelsUsed||[]).join(', '),
-    spellErrors: spellRows,
-    hlYellow: hlItems.filter(x=>x.color==='yellow').length,
-    hlGreen: hlItems.filter(x=>x.color==='green').length,
     durationSec: runElapsedSec || 0,
     status
   };
@@ -2158,15 +2324,47 @@ async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){c
 function triggerDownload(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
 async function dlReportDocx(rep){if(!window.docx){showToast('Chưa tải được thư viện Word','error');return}const blob=await docx.Packer.toBlob(buildReportDoc(docx,rep));reportSizeCache.set(rep.id,blob.size);triggerDownload(blob,`Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`);showToast('Đang tải file Nhận xét','success');renderRes()}
 async function dlNoteDocx(rep){
-  if(!currentUser?.allowNote){ openUpgradeModal('PLUS'); showToast('Cần nâng cấp tài khoản mới được tải File Note!', 'warn'); return; }
+  if(!canUseNote()){ openUpgradeModal('PLUS'); showToast('Cần nâng cấp tài khoản mới được tải File Note!', 'warn'); return; }
   const cached=noteCache.get(rep.id);
   if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã Note','success'); return; }
+  if(files.main?.rawBuf){
+    showLoading('Đang tạo File 2 (tô màu lỗi)...');
+    try{
+      const res=await buildNoteDocx(files.main.rawBuf,rep);
+      const fname=`Note_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+      noteCache.set(rep.id,{...res,fileName:fname});
+      rep.noteStats={yellow:res.yellowCount,green:res.greenCount,total:res.totalMatched,size:res.blob.size,fileName:fname};
+      triggerDownload(res.blob,fname);
+      showToast('Đã tạo & tải file đã Note!','success');
+      renderRes();
+      return;
+    }catch(e){
+      showToast('Không thể tạo File Note từ bộ nhớ tạm: '+(e.message||e),'error');
+    }finally{ hideLoading(); }
+  }
+  showToast('Vui lòng chọn lại file giáo án gốc (.docx) để xuất File Note','info');
   $('in-reattach-docx').click();
 }
 async function dlFixDocx(rep){
-  if(!currentUser?.allowFix){ openUpgradeModal('PRO'); showToast('Cần nâng cấp gói Pro (99k/tháng) để tải File đã sửa lỗi!', 'warn'); return; }
+  if(!canUseFix()){ openUpgradeModal('PRO'); showToast('Cần nâng cấp gói Pro (99k/tháng) để tải File đã sửa lỗi!', 'warn'); return; }
   const cached=fixCache.get(rep.id);
   if(cached){ triggerDownload(cached.blob,cached.fileName); showToast('Đang tải file đã sửa lỗi','success'); return; }
+  if(files.main?.rawBuf){
+    showLoading('Đang tạo File 3 (bản đã sửa lỗi giữ nguyên định dạng)...');
+    try{
+      const res=await buildFixedDocx(files.main.rawBuf,rep);
+      const fname=`Sua_Loi_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
+      fixCache.set(rep.id,{...res,fileName:fname});
+      rep.fixStats={fixed:res.fixedCount,total:res.totalItems,size:res.blob.size,fileName:fname};
+      triggerDownload(res.blob,fname);
+      showToast(`Đã tạo & tải File đã sửa (${res.fixedCount} vị trí)!`,'success');
+      renderRes();
+      return;
+    }catch(e){
+      showToast('Lỗi tạo File đã sửa: '+(e.message||e),'error');
+    }finally{ hideLoading(); }
+  }
+  showToast('Vui lòng chọn lại file giáo án gốc (.docx) để xuất bản đã sửa lỗi','info');
   $('in-reattach-fix').click();
 }
 
@@ -2177,8 +2375,8 @@ document.addEventListener('click',e=>{
   else if('docx' in d)dlReportDocx(cur);
   else if('noteDocx' in d)dlNoteDocx(cur);
   else if('fixDocx' in d)dlFixDocx(cur);
-  else if('reattachFix' in d){ if(!currentUser?.allowFix){openUpgradeModal('PRO');showToast('Chỉ dành cho gói Pro','warn');return} $('in-reattach-fix').click() }
-  else if('reattachNote' in d){ if(!currentUser?.allowNote){openUpgradeModal('PLUS');showToast('Cần nâng cấp tài khoản mới được','warn');return} $('in-reattach-docx').click() }
+  else if('reattachFix' in d){ if(!canUseFix()){openUpgradeModal('PRO');showToast('Chỉ dành cho gói Pro','warn');return} $('in-reattach-fix').click() }
+  else if('reattachNote' in d){ if(!canUseNote()){openUpgradeModal('PLUS');showToast('Cần nâng cấp tài khoản mới được','warn');return} $('in-reattach-docx').click() }
   else if('rm' in d){if(d.rm==='m')files.main=null;else files.refs.splice(+d.rm,1);renderUpload()}
   else if('start' in d)startReview();
   else if('stop' in d)stopReview();
@@ -2193,7 +2391,7 @@ window.addEventListener('DOMContentLoaded', async()=>{
   $('verify-otp-input')?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); submitOtpVerify(); } });
   $('in-reattach-fix').addEventListener('change', async e=>{
     const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
-    if(!currentUser?.allowFix){ openUpgradeModal('PRO'); return; }
+    if(!canUseFix()){ openUpgradeModal('PRO'); return; }
     try{const res=await buildFixedDocx(await f.arrayBuffer(),cur);const fname=`Sua_Loi_${slug((cur.meta||{}).giao_vien)}_${fileStamp(cur.time)}.docx`;fixCache.set(cur.id,{...res,fileName:fname});saveHist();renderRes();triggerDownload(res.blob,fname);showToast(`Đã sửa ${res.fixedCount} vị trí & tải ${fname}`,'success')}catch(err){showToast('Lỗi tạo file đã sửa: '+err.message,'error')}
   });
   $('in-reattach-docx').addEventListener('change', async e=>{
