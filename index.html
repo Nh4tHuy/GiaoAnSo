@@ -783,7 +783,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 /* ==================================================================
    CẤU HÌNH HỆ THỐNG (SỬA TẠI ĐÂY KHI TRIỂN KHAI THẬT)
    ================================================================== */
-const API_BASE = "https://api.wiky.io.vn/api/auth";
+const API_BASE = "https://api.wiky.io.vn";
 const LICENSE_KEY = "Nh@thuy2412205";
 
 const AUTH_CONFIG = {
@@ -1480,9 +1480,19 @@ async function submitSupportTicket(){
   try{
     const r = await callAuthApi('submit_support', { category: _supportCat, message: msg });
     if(!r.ok){ st.innerHTML = '<span style="color:#dc2626">'+esc(r.error||'Không gửi được yêu cầu.')+'</span>'; return; }
+    if(!r.ticketId){
+      st.innerHTML = '<span style="color:#d97706">⚠ Máy chủ phản hồi bản cũ (chưa trả về mã phiếu ticketId). Vui lòng deploy lại phiên bản mới của Code.gs.</span>';
+      showToast('Chưa nhận được mã phiếu từ Apps Script mới!', 'warn');
+      return;
+    }
+    if(r.telegramSent === false){
+      st.innerHTML = '<span style="color:#d97706">✓ Đã lưu <b>#'+esc(r.ticketId)+'</b> lên Google Sheet nhưng chưa gửi được Telegram: '+esc(r.telegramError||'Chưa cấu hình TELEGRAM_BOT_TOKEN / CHAT_ID')+'</span>';
+      showToast('Đã lưu phiếu #'+r.ticketId+' nhưng lỗi Telegram!', 'warn');
+      return;
+    }
     st.innerHTML = '<span style="color:#16a34a">✓ '+esc(r.message||'Đã gửi yêu cầu tới Admin!')+'</span>';
-    showToast('Đã gửi '+_supportCat+' cho Admin!', 'success');
-    setTimeout(closeSupportModal, 1000);
+    showToast('Đã gửi '+_supportCat+' cho Admin (#'+r.ticketId+')!', 'success');
+    setTimeout(closeSupportModal, 1100);
   }catch(e){
     st.innerHTML = '<span style="color:#dc2626">Không kết nối được máy chủ.</span>';
   }
