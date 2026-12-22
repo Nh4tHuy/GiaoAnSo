@@ -85,6 +85,10 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .plan-card.pop{border-color:rgba(var(--w),.4);background:linear-gradient(160deg,rgba(var(--w),.13),rgba(var(--w),.025)),var(--glass);box-shadow:0 0 60px rgba(var(--w),.07),var(--shadow),inset 0 1px 0 rgba(var(--w),.22)}
 .plan-price{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:8px 0 4px}
 .plan-price small{font-size:14px;color:var(--mut);font-weight:400;letter-spacing:0}
+.plan-list-price{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:20px;font-size:12.5px}
+.plan-list-price s{color:var(--mut);font-weight:500}
+.disc-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(239,68,68,.14);color:#ef4444;border:1px solid rgba(239,68,68,.28)}
+.dark .disc-pill{color:#ff6961;background:rgba(255,105,97,.15);border-color:rgba(255,105,97,.32)}
 .faq-q{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-radius:16px;background:var(--tint);border:1px solid transparent;color:var(--mut);cursor:pointer;transition:.25s;text-align:left;width:100%;font-size:14.5px;font-weight:500}
 .faq-q:hover{color:var(--ink);background:rgba(var(--w),.08)}
 .faq-q.on{color:var(--ink);border-color:rgba(var(--w),.32);background:rgba(var(--w),.08)}
@@ -328,16 +332,17 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   <section id="lp-pricing" class="lp-sec">
     <div class="text-center"><span class="pill">Gói thành viên</span></div>
     <h2 class="lp-h2">Chọn gói phù hợp với bạn</h2>
-    <p class="lp-sub">Lượt duyệt tự động làm mới sau mỗi 24 giờ. Xác thực tài khoản để dùng ngay gói Free.</p>
+    <p class="lp-sub"><strong>Free</strong> reset lúc 00:00 hằng ngày · <strong>Plus / Pro</strong> reset mỗi 7 ngày (không cộng dồn). <strong>Lượt mua thêm</strong> (5.000đ/lượt) không mất khi reset.</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto">
       <!-- FREE -->
       <div class="glass-card plan-card">
-        <div class="flex items-center justify-between"><b class="text-base t-ink">Free</b><span class="pill">Trải nghiệm</span></div>
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Free</b><span class="pill">Miễn phí</span></div>
+        <div class="plan-list-price"><span class="t-mut">Giá niêm yết: 0đ</span></div>
         <div class="plan-price t-ink">0đ<small> /tháng</small></div>
         <p class="text-xs t-mut mb-5">Cần xác thực tài khoản qua Gmail để kích hoạt</p>
         <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">1 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong class="t-ink">4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">1 lượt / ngày</strong> · Reset 00:00 (giờ VN)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong class="t-ink">10/ngày</strong></span></li>
           <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong class="t-ink">File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
           <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-500"></i><span>File 2: Note màu & File 3: Đã sửa lỗi (Khóa)</span></li>
         </ul>
@@ -347,30 +352,32 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <!-- PLUS -->
       <div class="glass-card plan-card pop">
         <div class="flex items-center justify-between"><b class="text-base t-ink">Plus</b><span class="pill badge-pri">Đề xuất</span></div>
-        <div class="plan-price t-ink">49.000đ<small> /tháng</small></div>
+        <div class="plan-list-price"><s>99.000đ</s><span class="disc-pill">-40%</span></div>
+        <div class="plan-price t-ink">59.000đ<small> /tháng</small></div>
         <p class="text-xs t-soft mb-5">Dành cho giáo viên sử dụng thường xuyên</p>
         <ul class="space-y-2.5 text-sm t-ink flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong>10 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong>4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong>20 lượt / 7 ngày</strong> · Reset mỗi 7 ngày</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong>10/ngày</strong></span></li>
           <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong>File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
           <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong>File 2: Giáo án đã Note màu</strong></span></li>
           <li class="flex items-center gap-2 opacity-65"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-purple-400"></i><span>File 3: Bản đã sửa sẵn lỗi (Chỉ gói Pro)</span></li>
         </ul>
-        <button onclick="openUpgradeModal('PLUS')" class="btn w-full">Nâng cấp Plus · 49k</button>
+        <button onclick="openUpgradeModal('PLUS')" class="btn w-full">Nâng cấp Plus · 59k</button>
       </div>
 
       <!-- PRO -->
       <div class="glass-card plan-card">
         <div class="flex items-center justify-between"><b class="text-base t-ink">Pro</b><span class="pill pro">Tổ trưởng</span></div>
-        <div class="plan-price t-ink">99.000đ<small> /tháng</small></div>
+        <div class="plan-list-price"><s>199.000đ</s><span class="disc-pill">-40%</span></div>
+        <div class="plan-price t-ink">119.000đ<small> /tháng</small></div>
         <p class="text-xs t-mut mb-5">Cho Tổ chuyên môn & trường Mầm non</p>
         <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">30 lượt duyệt / ngày</strong> (làm mới 24h)</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Toàn diện cả <strong class="t-ink">4 bước thẩm định</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">60 lượt / 7 ngày</strong> · Reset mỗi 7 ngày</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong class="t-ink">10/ngày</strong></span></li>
           <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 1 + File 2 Note màu</strong></span></li>
           <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 3: Bản .docx đã sửa sẵn lỗi</strong></span></li>
         </ul>
-        <button onclick="openUpgradeModal('PRO')" class="btn-soft w-full">Nâng cấp Pro · 99k</button>
+        <button onclick="openUpgradeModal('PRO')" class="btn-soft w-full">Nâng cấp Pro · 119k</button>
       </div>
     </div>
   </section>
@@ -433,7 +440,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           <span id="hdr-plan-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="hdr-quota-text">1/1 lượt</span>
         </button>
-        <button onclick="openBuyQuotaModal()" id="hdr-add-quota-btn" class="hdr-quota-add" title="Mua thêm lượt duyệt (tối đa 20 lượt/ngày)" aria-label="Mua thêm lượt duyệt">
+        <button onclick="openBuyQuotaModal()" id="hdr-add-quota-btn" class="hdr-quota-add" title="Mua thêm lượt duyệt (bảo lưu, không reset 00:00)" aria-label="Mua thêm lượt duyệt">
           <i data-lucide="plus"></i>
         </button>
       </div>
@@ -625,9 +632,10 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 
     <div class="glass-inset p-4 rounded-2xl space-y-2.5 text-sm">
       <div class="flex items-center justify-between"><span class="t-mut">Gói hiện tại</span><span id="acc-plan-badge" class="pill">FREE</span></div>
-      <div class="flex items-center justify-between"><span class="t-mut">Lượt duyệt còn lại</span><span id="acc-quota-val" class="font-bold t-ink">1 / 1</span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">Lượt theo gói</span><span id="acc-quota-val" class="font-bold t-ink">1 / 1 lượt</span></div>
+      <div id="acc-extra-row" class="hidden flex items-center justify-between"><span class="t-mut">Lượt mua thêm (bảo lưu)</span><span id="acc-extra-val" class="font-bold" style="color:#16a34a">0 / 0 lượt</span></div>
       <div class="flex items-center justify-between"><span class="t-mut">File 2 (Note màu)</span><span id="acc-note-status" class="text-xs font-semibold"></span></div>
-      <div class="flex items-center justify-between"><span class="t-mut">Làm mới sau</span><span id="acc-reset-countdown" class="font-mono text-xs font-semibold t-ink">--:--:--</span></div>
+      <div class="flex items-center justify-between"><span class="t-mut" id="acc-reset-label">Reset lượt gói</span><span id="acc-reset-countdown" class="font-mono text-xs font-semibold t-ink">--:--:--</span></div>
     </div>
 
     <!-- Đổi gói nhanh khi ở chế độ demo -->
@@ -635,8 +643,8 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <div class="text-[11px] font-semibold t-mut uppercase tracking-wider">Chế độ xem thử · Chuyển gói để test UI</div>
       <div class="grid grid-cols-3 gap-1.5">
         <button onclick="setDemoPlan('FREE')" class="chip !h-8 text-xs">Free (1)</button>
-        <button onclick="setDemoPlan('PLUS')" class="chip !h-8 text-xs">Plus (10)</button>
-        <button onclick="setDemoPlan('PRO')" class="chip !h-8 text-xs">Pro (30)</button>
+        <button onclick="setDemoPlan('PLUS')" class="chip !h-8 text-xs">Plus (20/7n)</button>
+        <button onclick="setDemoPlan('PRO')" class="chip !h-8 text-xs">Pro (60/7n)</button>
       </div>
     </div>
 
@@ -681,21 +689,27 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3 text-left transition">
-          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Plus</b><span class="pill plus !text-[10px]">49k</span></div>
-          <div class="text-[11.5px] t-soft">10 lượt/ngày · File Note</div>
+          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Plus</b><span class="disc-pill">-40%</span></div>
+          <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">59.000đ</b><s class="text-[11px] t-mut">99.000đ</s></div>
+          <div class="text-[11px] t-soft">20 lượt/7 ngày · File 1 + 2</div>
         </button>
         <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3 text-left transition">
-          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Pro</b><span class="pill pro !text-[10px]">99k</span></div>
-          <div class="text-[11.5px] t-soft">30 lượt/ngày · File Note + Sửa</div>
+          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Pro</b><span class="disc-pill">-40%</span></div>
+          <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">119.000đ</b><s class="text-[11px] t-mut">199.000đ</s></div>
+          <div class="text-[11px] t-soft">60 lượt/7 ngày · Đủ 3 file</div>
         </button>
       </div>
 
       <div class="wk-total">
         <div>
-          <small id="upg-plan-label">Plus · 30 ngày</small>
-          <b id="upg-amount-label">49.000đ</b>
+          <small id="upg-plan-label">Plus · 20 lượt/7 ngày · 30 ngày</small>
+          <div class="flex items-baseline gap-2">
+            <b id="upg-amount-label">59.000đ</b>
+            <s id="upg-list-price-label" style="font-size:13px;opacity:.55">99.000đ</s>
+            <span id="upg-discount-label" class="disc-pill">-40%</span>
+          </div>
         </div>
-        <button type="button" class="wk-total-cp" id="upg-copy-amount" data-raw="49000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        <button type="button" class="wk-total-cp" id="upg-copy-amount" data-raw="59000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
       </div>
 
       <div class="wk-cp-list">
@@ -744,7 +758,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
         <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
         <div>
           <h3 class="font-bold text-lg t-ink leading-tight">Mua thêm lượt duyệt</h3>
-          <p class="text-xs t-mut">Cộng trực tiếp vào gói hiện tại · Hạn <strong>24 giờ</strong> · Tối đa <strong id="bq-max-day-label">20</strong> lượt/ngày</p>
+          <p class="text-xs t-mut"><strong>Không mất khi reset</strong> · Ưu tiên trừ lượt gói trước · Tối đa <strong id="bq-max-day-label">10</strong> lượt/ngày</p>
         </div>
       </div>
 
@@ -752,28 +766,32 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-xs font-semibold t-ink">Số lượt muốn mua thêm</div>
-            <div class="text-[11px] t-mut">Đơn giá: <b id="bq-unit-price">5.000đ</b> / lượt · Hôm nay: <b id="bq-bought-today">0/20</b></div>
+            <div class="text-[11px] t-mut flex items-center flex-wrap gap-1">Đơn giá: <s id="bq-unit-list-price" class="t-mut">7.000đ</s> <b id="bq-unit-price" class="t-ink">5.000đ</b>/lượt <span class="disc-pill">-29%</span> · Hôm nay: <b id="bq-bought-today">0/10</b></div>
           </div>
           <div class="bq-stepper">
             <button type="button" id="bq-dec" onclick="stepBuyQuota(-1)" class="bq-step-btn" aria-label="Giảm 1 lượt">−</button>
-            <input type="number" id="bq-count-input" min="1" max="20" value="5" class="bq-num-input" oninput="setBuyQuotaCount(this.value)">
+            <input type="number" id="bq-count-input" min="1" max="10" value="3" class="bq-num-input" oninput="setBuyQuotaCount(this.value)">
             <button type="button" id="bq-inc" onclick="stepBuyQuota(1)" class="bq-step-btn" aria-label="Tăng 1 lượt">+</button>
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5" id="bq-quick-chips">
+          <button type="button" onclick="setBuyQuotaCount(1)" class="chip !h-7 !px-3 text-xs" data-bq-chip="1">+1 lượt</button>
           <button type="button" onclick="setBuyQuotaCount(2)" class="chip !h-7 !px-3 text-xs" data-bq-chip="2">+2 lượt</button>
           <button type="button" onclick="setBuyQuotaCount(5)" class="chip !h-7 !px-3 text-xs" data-bq-chip="5">+5 lượt</button>
           <button type="button" onclick="setBuyQuotaCount(10)" class="chip !h-7 !px-3 text-xs" data-bq-chip="10">+10 lượt</button>
-          <button type="button" onclick="setBuyQuotaCount(20)" class="chip !h-7 !px-3 text-xs" data-bq-chip="20">+20 lượt</button>
         </div>
       </div>
 
       <div class="wk-total">
         <div>
-          <small id="bq-summary-label">Mua thêm +5 lượt duyệt (hạn 24h)</small>
-          <b id="bq-amount-label">25.000đ</b>
+          <small id="bq-summary-label">Mua thêm +3 lượt duyệt (bảo lưu)</small>
+          <div class="flex items-baseline gap-2">
+            <b id="bq-amount-label">15.000đ</b>
+            <s id="bq-list-total-label" style="font-size:13px;opacity:.55">21.000đ</s>
+            <span class="disc-pill">-29%</span>
+          </div>
         </div>
-        <button type="button" class="wk-total-cp" id="bq-copy-amount" data-raw="25000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        <button type="button" class="wk-total-cp" id="bq-copy-amount" data-raw="15000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
       </div>
 
       <div class="wk-cp-list">
@@ -835,7 +853,8 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           <p><strong class="t-ink">Bước 2:</strong> Bấm nút <strong class="t-ink">Create API key</strong> (Tạo khóa API) → chọn project bất kỳ (hoặc tạo mới).</p>
           <p><strong class="t-ink">Bước 3:</strong> Sao chép mã Key (bắt đầu bằng <code class="font-mono t-ink">AIza...</code> hoặc <code class="font-mono t-ink">AQ.Ab...</code>).</p>
           <p><strong class="t-ink">Bước 4:</strong> Dán vào ô <strong class="t-ink">API Key chính</strong> bên dưới → bấm <strong class="t-ink">Lưu Thiết Lập</strong>.</p>
-          <p class="text-[11px] t-mut pt-1">• Tài khoản <strong>Free &amp; Plus</strong> cần nhập API Key cá nhân để thẩm định. Gói <strong>Pro (99k)</strong> dùng sẵn hệ thống 20 API Gemini dự phòng, không bắt buộc nhập Key.</p>
+          <p class="text-[11px] t-mut pt-1">• Hệ thống <strong>ưu tiên dùng API Key cá nhân trước</strong> để hạn chế hao token máy chủ (gói <strong>Pro 119k</strong> có thêm hệ thống 20 API dự phòng khi Key cá nhân hết hạn mức).</p>
+          <p class="text-[11px] pt-0.5" style="color:var(--green)">• <strong>Mẹo ổn định:</strong> Nên tạo khoảng <strong>3–4 API Key</strong> ở các project Google AI Studio khác nhau để thiết lập dự phòng, tránh bị gián đoạn khi duyệt giáo án dài.</p>
         </div>
       </details>
       <div><label class="block font-bold t-soft mb-1.5">API Key chính <span class="text-rose-500">*</span></label><div id="main-key-slot"></div></div>
@@ -852,6 +871,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
         <div id="backup-panel" class="hidden mt-2 space-y-2">
           <div id="backup-list" class="space-y-2"></div>
           <button type="button" onclick="addBackupRow()" class="w-full py-2.5 rounded-xl border border-dashed border-[var(--line)] t-mut font-bold flex items-center justify-center gap-2 hover:bg-[var(--tint)]"><i data-lucide="plus" class="w-4 h-4"></i>Thêm Key dự phòng</button>
+          <p class="text-[11px] t-mut px-1">Khuyến nghị thêm <strong>3–4 Key dự phòng</strong>. Hệ thống sẽ lần lượt thử toàn bộ Key của bạn trước khi chuyển sang máy chủ.</p>
         </div>
       </div>
       <div>
@@ -879,7 +899,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <li>Đăng ký bằng Email & mật khẩu và <strong class="t-ink">xác thực OTP 4 số / link trong Gmail</strong> để nhận Free 1 lượt/ngày (làm mới sau 24 giờ).</li>
       <li>Bấm biểu tượng chìa khóa để nhập API Key (hỗ trợ Gemini, ChatGPT, Claude, DeepSeek, Groq, OpenRouter).</li>
       <li>Tải giáo án chính (ưu tiên <strong class="t-ink">.docx</strong>) và bấm <strong class="t-ink">Bắt đầu thẩm định</strong>.</li>
-      <li>Tài khoản <strong class="t-ink">Free</strong> tải được File 1 (Báo cáo Nhận xét). Gói <strong class="t-ink">Plus (49k / 10 lượt/ngày)</strong> và <strong class="t-ink">Pro (99k / 30 lượt/ngày)</strong> mở khóa thêm File 2 (Giáo án đã Note màu).</li>
+      <li>Tài khoản <strong class="t-ink">Free (1 lượt/ngày, reset 00:00)</strong> tải được File 1. Gói <strong class="t-ink">Plus (59k · 20 lượt/7 ngày)</strong> xuất File 1 + 2. Gói <strong class="t-ink">Pro (119k · 60 lượt/7 ngày)</strong> xuất đủ 3 file. Lượt mua thêm (5k/lượt) không mất khi reset và trừ sau lượt gói.</li>
     </ol>
     <button onclick="closeGuideModal()" class="btn w-full">Đã hiểu</button>
   </div>
@@ -949,15 +969,16 @@ const PAYMENT_CONFIG = {
   bankName: "Agribank",
   accountNumber: "7105205478044",
   accountName: "WIKY SPACES",
-  extraQuotaPrice: 5000,      // Giá 1 lượt duyệt mua thêm (VNĐ)
-  maxExtraQuotaPerDay: 20,    // Giới hạn mua thêm tối đa 20 lượt/ngày
+  extraQuotaPrice: 5000,      // Giá khuyến mãi 1 lượt duyệt mua thêm (VNĐ)
+  extraQuotaListPrice: 7000,  // Giá niêm yết 1 lượt duyệt mua thêm (VNĐ)
+  maxExtraQuotaPerDay: 10,    // Giới hạn mua thêm 10 lượt/ngày/tài khoản
   zaloUrl: "https://zalo.me/0123456789" // Thay bằng số Zalo/link Zalo hỗ trợ thật của bạn
 };
 
 const PLAN_LIMITS = {
-  FREE: { name: "Free", daily: 1, price: 0, allowNote: false, allowFix: false, outputMode: 'report_only' },
-  PLUS: { name: "Plus", daily: 10, price: 49000, allowNote: true, allowFix: false, outputMode: 'report_note' },
-  PRO:  { name: "Pro", daily: 30, price: 99000, allowNote: true, allowFix: true, outputMode: 'report_note_fix' }
+  FREE: { name: "Free", daily: 1, resetDays: 1, cycleLabel: 'ngày', maxBuyPerDay: 10, price: 0, listPrice: 0, discount: 0, allowNote: false, allowFix: false, outputMode: 'report_only' },
+  PLUS: { name: "Plus", daily: 20, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 59000, listPrice: 99000, discount: 40, allowNote: true, allowFix: false, outputMode: 'report_note' },
+  PRO:  { name: "Pro", daily: 60, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 119000, listPrice: 199000, discount: 40, allowNote: true, allowFix: true, outputMode: 'report_note_fix' }
 };
 
 /* ==================== TIỆN ÍCH CƠ BẢN ==================== */
@@ -982,16 +1003,19 @@ function showToast(m,type='info'){
 function fmtRemain(iso){
   if(!iso) return '--:--:--';
   const diff = Math.max(0, Math.floor((new Date(iso).getTime() - Date.now())/1000));
-  const h=String(Math.floor(diff/3600)).padStart(2,'0'), m=String(Math.floor((diff%3600)/60)).padStart(2,'0'), s=String(diff%60).padStart(2,'0');
-  return `${h}:${m}:${s}`;
+  const d = Math.floor(diff / 86400);
+  const h = String(Math.floor((diff % 86400) / 3600)).padStart(2,'0');
+  const m = String(Math.floor((diff % 3600) / 60)).padStart(2,'0');
+  const s = String(diff % 60).padStart(2,'0');
+  return d > 0 ? `${d}n ${h}:${m}:${s}` : `${h}:${m}:${s}`;
 }
 
 /* ==================== FAQ LANDING PAGE ==================== */
 const LP_FAQS = [
   ["Tại sao tôi phải xác thực email mới nhận lượt Free?","Để đảm bảo công bằng và chống tạo tài khoản ảo hàng loạt, hệ thống gửi một đường dẫn xác thực từ email tên miền của Wiky về Gmail của bạn. Sau khi bấm vào link, tài khoản được kích hoạt ngay 1 lượt duyệt miễn phí/ngày."],
-  ["Gói Free có khác gì gói Plus (49k) và Pro (99k)?","Gói Free vẫn thẩm định đầy đủ cả 4 bước và xuất File 1 (Báo cáo Nhận xét Word). Gói Plus (10 lượt/ngày) và Pro (30 lượt/ngày) mở khóa thêm File 2 (Giáo án gốc đã tô màu vàng lỗi chính tả và xanh lá lỗi mâu thuẫn/lặp)."],
+  ["Gói Free có khác gì gói Plus (59k) và Pro (119k)?","Gói Free có 1 lượt/ngày (reset 00:00, không cộng dồn) và xuất File 1. Gói Plus có 20 lượt/7 ngày (không cộng dồn) và xuất File 1 + File 2 Note màu. Gói Pro có 60 lượt/7 ngày (không cộng dồn) và xuất đủ 3 file. Mọi gói đều mua thêm tối đa 10 lượt/ngày (5.000đ/lượt, không mất khi reset)."],
   ["Lượt duyệt trong ngày được làm mới khi nào?","Hệ thống tự động làm mới hạn mức sau đúng 24 giờ kể từ chu kỳ bắt đầu của tài khoản. Bạn luôn thấy đồng hồ đếm ngược trực tiếp trong thanh công cụ và mục Tài khoản."],
-  ["Mạng trường học dùng chung Wi-Fi có bị chặn IP không?","Hệ thống giới hạn số tài khoản miễn phí trên cùng một địa chỉ IP để chống spam. Nếu nhiều giáo viên trong cùng một trường muốn dùng riêng, bạn có thể liên hệ hỗ trợ hoặc dùng chung 1 gói Pro (30 lượt/ngày)."]
+  ["Mạng trường học dùng chung Wi-Fi có bị chặn IP không?","Hệ thống giới hạn số tài khoản miễn phí trên cùng một địa chỉ IP để chống spam. Nếu nhiều giáo viên trong cùng một trường muốn dùng riêng, bạn có thể liên hệ hỗ trợ hoặc dùng chung 1 gói Pro (60 lượt/7 ngày, có thể mua thêm 10 lượt/ngày)."]
 ];
 let lpFaqIdx = 0;
 function renderFaq(){
@@ -1309,23 +1333,32 @@ function syncAuthUI(){
   const lpBtnLabel = $('lp-auth-label');
   if(currentUser){
     if(lpBtnLabel) lpBtnLabel.textContent = currentUser.name.split(' ').pop() || 'Vào App';
-    const plan = String(currentUser.plan||'FREE').toUpperCase();
+    const rawPlan = String(currentUser.plan||'FREE').toUpperCase();
+    const plan = /^DUYET\s*[:\-_\s]\s*\d+$/.test(rawPlan) ? 'FREE' : (PLAN_LIMITS[rawPlan] ? rawPlan : 'FREE');
     const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
-    const rem = currentUser.quotaRemaining ?? Math.max(0, cfg.daily - (currentUser.quotaUsed||0));
-    const lim = currentUser.quotaLimit ?? cfg.daily;
 
+    const baseLim = Math.max(1, Number(currentUser.baseQuotaLimit) || cfg.daily);
+    const baseRem = (currentUser.baseQuotaRemaining !== undefined && currentUser.baseQuotaRemaining !== null)
+      ? Math.max(0, Number(currentUser.baseQuotaRemaining) || 0)
+      : Math.max(0, baseLim - (Number(currentUser.quotaUsed) || 0));
     const extraQ = Math.max(0, Number(currentUser.extraQuota) || 0);
-    if($('hdr-quota-text')) $('hdr-quota-text').textContent = `${rem}/${lim} lượt`;
+    const extraTotal = extraQ > 0 ? Math.max(extraQ, Number(currentUser.extraQuotaTotal) || extraQ) : 0;
+
+    const totalRem = baseRem + extraQ;
+    const totalLim = baseLim + extraTotal;
+
+    if($('hdr-quota-text')) $('hdr-quota-text').textContent = `${totalRem}/${totalLim} lượt`;
     const hqBtn = $('hdr-quota-btn');
-    if(hqBtn) hqBtn.title = `Còn ${rem}/${lim} lượt${extraQ > 0 ? ` (gồm +${extraQ} lượt mua thêm)` : ''} · Bấm + để mua thêm`;
+    if(hqBtn) hqBtn.title = `Tổng còn ${totalRem}/${totalLim} lượt (Gói ${plan}: ${baseRem}/${baseLim}${extraQ > 0 ? ` · Mua thêm: ${extraQ}/${extraTotal}` : ''}) · Bấm + để mua thêm`;
     const dot = $('hdr-plan-dot');
-    if(dot) dot.style.background = rem>0 ? '#22c55e' : '#ef4444';
+    if(dot) dot.style.background = totalRem>0 ? '#22c55e' : '#ef4444';
 
     // Sidebar Plan Card
     const sc = $('sidebar-plan-card');
     if(sc){
       const badgeCls = plan==='PRO'?'pro':plan==='PLUS'?'plus':'';
-      const pct = Math.min(100, Math.round(((currentUser.quotaUsed||0)/Math.max(1,lim))*100));
+      const basePct = Math.round((baseRem / Math.max(1, baseLim)) * 100);
+      const extraPct = extraQ > 0 ? Math.round((extraQ / Math.max(1, extraTotal)) * 100) : 0;
       sc.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -1334,11 +1367,15 @@ function syncAuthUI(){
           </div>
           <button onclick="openUpgradeModal('${plan==='FREE'?'PLUS':'PRO'}')" class="text-[11px] font-semibold t-ink underline shrink-0">${plan==='PRO'?'Quản lý':'Nâng cấp'}</button>
         </div>
-        <div class="space-y-1">
-          <div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt duyệt còn lại</span><b class="t-ink">${rem}/${lim} lượt</b></div>
-          <div class="tk-bar-bg"><div class="tk-bar-fill ${rem===0?'crit':''}" style="width:${100-pct}%"></div></div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11.5px]"><span class="t-mut">Gói ${esc(plan)}</span><b class="t-ink">${baseRem}/${baseLim} lượt</b></div>
+          <div class="tk-bar-bg"><div class="tk-bar-fill ${baseRem===0?'crit':''}" style="width:${basePct}%"></div></div>
+          ${extraQ > 0 ? `
+          <div class="flex justify-between text-[11.5px] pt-0.5"><span class="t-mut">Lượt mua thêm</span><b style="color:#16a34a">${extraQ}/${extraTotal} lượt</b></div>
+          <div class="tk-bar-bg"><div class="tk-bar-fill" style="width:${extraPct}%;background:#22c55e"></div></div>
+          ` : ''}
           <div class="flex items-center justify-between text-[11px] pt-0.5">
-            <span class="t-mut">${extraQ > 0 ? `${Math.max(0, (currentUser.baseQuotaLimit || cfg.daily))} gốc + ${extraQ} thêm (24h)` : 'Hết lượt? Mua lẻ nhanh'}</span>
+            <span class="t-mut">${cfg.resetDays > 1 ? 'Reset mỗi 7 ngày' : 'Reset 00:00'} · Lẻ không mất</span>
             <button type="button" onclick="openBuyQuotaModal()" class="font-semibold t-ink underline">+ Mua thêm lượt</button>
           </div>
         </div>
@@ -1355,7 +1392,10 @@ function syncAuthUI(){
       $('acc-plan-badge').textContent = plan;
       $('acc-plan-badge').className = 'pill ' + (plan==='PRO'?'pro':plan==='PLUS'?'plus':'');
     }
-    if($('acc-quota-val')) $('acc-quota-val').textContent = `${rem} / ${lim} lượt`;
+    if($('acc-quota-val')) $('acc-quota-val').textContent = `${baseRem} / ${baseLim} lượt (${cfg.cycleLabel || 'ngày'})`;
+    if($('acc-reset-label')) $('acc-reset-label').textContent = cfg.resetDays > 1 ? 'Reset gói (7 ngày)' : 'Reset gói (00:00)';
+    if($('acc-extra-row')) $('acc-extra-row').classList.toggle('hidden', extraQ <= 0);
+    if($('acc-extra-val') && extraQ > 0) $('acc-extra-val').textContent = `${extraQ} / ${extraTotal} lượt`;
     if($('acc-note-status')) {
       $('acc-note-status').innerHTML = cfg.allowFix
         ? '<span style="color:#7e22ce">Note + Sửa lỗi (Pro)</span>'
@@ -1713,7 +1753,7 @@ function buildTransferMemo(tag){
   const rawName = currentUser ? (currentUser.name || currentUser.email?.split('@')[0] || '') : '';
   const clean = removeVietnameseTones(rawName);
   const parts = clean.split(/\s+/).filter(Boolean);
-  const shortName = parts.length ? parts[parts.length - 1] : 'KHACH';
+  const shortName = (parts.length ? parts[parts.length - 1] : 'KHACH').toUpperCase();
   return `${shortName} ${String(tag||'').toUpperCase()} ${getTodayDDMM()}`;
 }
 function buildVietQrUrl(amount, memo){
@@ -1756,8 +1796,10 @@ function selectUpgradePlan(plan){
   const memo = buildTransferMemo(plan);
   $('upg-sel-PLUS').style.borderColor = plan==='PLUS' ? 'var(--ink)' : 'var(--line)';
   $('upg-sel-PRO').style.borderColor  = plan==='PRO'  ? 'var(--ink)' : 'var(--line)';
-  $('upg-plan-label').textContent = `${p.name} · ${p.daily} lượt/ngày · 30 ngày`;
+  $('upg-plan-label').textContent = `${p.name} · ${p.daily} lượt/${p.cycleLabel || '7 ngày'} · 30 ngày`;
   $('upg-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
+  if($('upg-list-price-label')) $('upg-list-price-label').textContent = p.listPrice ? `${p.listPrice.toLocaleString('vi-VN')}đ` : '';
+  if($('upg-discount-label')) $('upg-discount-label').textContent = p.discount ? `-${p.discount}%` : '';
   $('upg-copy-amount').setAttribute('data-raw', String(p.price));
   $('upg-bank-label').textContent = PAYMENT_CONFIG.bankName;
   $('upg-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
@@ -1794,7 +1836,10 @@ async function submitUpgradeRequest(){
 /* ==================== MUA THÊM LƯỢT DUYỆT MODAL (MAX 20 LƯỢT/NGÀY) ==================== */
 let selectedBuyQuotaCount = 5;
 function getBuyQuotaLimits(){
-  const maxDay = (currentUser && Number(currentUser.extraQuotaMaxPerDay)) || PAYMENT_CONFIG.maxExtraQuotaPerDay || 20;
+  const rawPlan = currentUser ? String(currentUser.plan || 'FREE').toUpperCase() : 'FREE';
+  const plan = /^DUYET\s*[:\-_\s]\s*\d+$/.test(rawPlan) ? 'FREE' : (PLAN_LIMITS[rawPlan] ? rawPlan : 'FREE');
+  const planMax = (PLAN_LIMITS[plan] && PLAN_LIMITS[plan].maxBuyPerDay) || PAYMENT_CONFIG.maxExtraQuotaPerDay || 10;
+  const maxDay = (currentUser && Number(currentUser.extraQuotaMaxPerDay)) || planMax;
   const boughtToday = currentUser ? Math.max(0, Number(currentUser.extraQuotaBoughtToday) || 0) : 0;
   const remainToday = Math.max(0, maxDay - boughtToday);
   return { maxDay, boughtToday, remainToday };
@@ -1821,13 +1866,16 @@ function stepBuyQuota(delta){
 function syncBuyQuotaUI(){
   const { maxDay, boughtToday, remainToday } = getBuyQuotaLimits();
   const unitPrice = PAYMENT_CONFIG.extraQuotaPrice || 5000;
+  const unitListPrice = PAYMENT_CONFIG.extraQuotaListPrice || 7000;
   const count = remainToday > 0 ? Math.max(1, Math.min(remainToday, selectedBuyQuotaCount || 1)) : 0;
   selectedBuyQuotaCount = count;
   const amount = count * unitPrice;
+  const listAmount = count * unitListPrice;
   const memo = buildTransferMemo('DUYET');
 
   if($('bq-max-day-label')) $('bq-max-day-label').textContent = maxDay;
   if($('bq-unit-price')) $('bq-unit-price').textContent = `${unitPrice.toLocaleString('vi-VN')}đ`;
+  if($('bq-unit-list-price')) $('bq-unit-list-price').textContent = `${unitListPrice.toLocaleString('vi-VN')}đ`;
   if($('bq-bought-today')) $('bq-bought-today').textContent = `${boughtToday}/${maxDay} lượt`;
   const inp = $('bq-count-input');
   if(inp){ inp.value = count; inp.max = Math.max(1, remainToday); inp.disabled = remainToday <= 0; }
@@ -1840,8 +1888,9 @@ function syncBuyQuotaUI(){
     ch.style.borderColor = (cv === count && remainToday > 0) ? 'var(--ink)' : 'var(--line)';
   });
 
-  $('bq-summary-label').textContent = remainToday > 0 ? `Mua thêm +${count} lượt duyệt (hạn 24h)` : `Đã đạt giới hạn ${maxDay} lượt/ngày`;
+  $('bq-summary-label').textContent = remainToday > 0 ? `Mua thêm +${count} lượt duyệt (bảo lưu)` : `Đã đạt giới hạn ${maxDay} lượt/ngày`;
   $('bq-amount-label').textContent = `${amount.toLocaleString('vi-VN')}đ`;
+  if($('bq-list-total-label')) $('bq-list-total-label').textContent = remainToday > 0 ? `${listAmount.toLocaleString('vi-VN')}đ` : '';
   $('bq-copy-amount').setAttribute('data-raw', String(amount));
   $('bq-bank-label').textContent = PAYMENT_CONFIG.bankName;
   $('bq-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
@@ -1874,15 +1923,20 @@ async function submitBuyQuotaRequest(){
   const st = $('bq-status'); st.classList.remove('hidden');
 
   if(isDemoMode()){
-    currentUser.extraQuota = (Number(currentUser.extraQuota)||0) + count;
-    currentUser.extraQuotaExpiresAt = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+    const oldExtra = Math.max(0, Number(currentUser.extraQuota)||0);
+    const oldTotal = oldExtra > 0 ? Math.max(oldExtra, Number(currentUser.extraQuotaTotal)||oldExtra) : 0;
+    currentUser.extraQuota = oldExtra + count;
+    currentUser.extraQuotaTotal = oldTotal + count;
     currentUser.extraQuotaBoughtToday = (Number(currentUser.extraQuotaBoughtToday)||0) + count;
     const baseLim = (PLAN_LIMITS[String(currentUser.plan||'FREE').toUpperCase()]||PLAN_LIMITS.FREE).daily;
-    currentUser.quotaLimit = baseLim + currentUser.extraQuota;
-    currentUser.quotaRemaining = Math.max(0, baseLim - (Number(currentUser.quotaUsed)||0)) + currentUser.extraQuota;
+    const baseRem = Math.max(0, baseLim - (Number(currentUser.quotaUsed)||0));
+    currentUser.baseQuotaLimit = baseLim;
+    currentUser.baseQuotaRemaining = baseRem;
+    currentUser.quotaLimit = baseLim + currentUser.extraQuotaTotal;
+    currentUser.quotaRemaining = baseRem + currentUser.extraQuota;
     safeLS.set(DEMO_USER_KEY, JSON.stringify(currentUser));
     syncAuthUI(); syncBuyQuotaUI();
-    st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã cộng thêm <strong>+${count} lượt duyệt</strong> vào tài khoản test!</span>`;
+    st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã cộng thêm <strong>+${count} lượt duyệt</strong> (bảo lưu) vào tài khoản test!</span>`;
     showToast(`Đã cộng +${count} lượt (demo)!`, 'success');
     return;
   }
@@ -2522,12 +2576,14 @@ function buildStagePayload(i){
 }
 async function gemViaWorker(payload,keyOffset=0){
   const keys=getAllKeys();
-  // Nếu người dùng không tự nhập Key riêng, để trống để Worker tự xoay vòng 20 Gemini API dự phòng hệ thống
-  const candidates = keys.length
-    ? keys.map((k,i)=>({k,i})).sort((a,b)=>((isKeyDailyExhausted(a.k)?1:0)-(isKeyDailyExhausted(b.k)?1:0)))
-    : [{k:'',i:0}];
+  // Ưu tiên thử toàn bộ API Key cá nhân của người dùng trước (X-Prefer-User-Key: 1) để hạn chế hao token máy chủ;
+  // chỉ khi tất cả Key cá nhân đều lỗi/hết hạn mức mới chuyển sang pool API dự phòng của máy chủ.
+  const userCandidates = keys.length
+    ? keys.map((k,i)=>({k,i,preferUser:true})).sort((a,b)=>((isKeyDailyExhausted(a.k)?1:0)-(isKeyDailyExhausted(b.k)?1:0)))
+    : [];
+  const candidates = [...userCandidates, {k:'',i:0,preferUser:false}];
   let last=null;
-  for(const {k:key,i:idx} of candidates){
+  for(const {k:key,i:idx,preferUser} of candidates){
     if(stopRequested)throw Object.assign(new Error('Đã dừng'),{stopped:true});
     const pv=key?KeyVault.getProvider(key):'gemini', pInfo=PROVIDERS[pv]||PROVIDERS.gemini;
     const liveList=await discoverModels(key,false,pv);
@@ -2535,7 +2591,10 @@ async function gemViaWorker(payload,keyOffset=0){
     const ctrl=new AbortController();activeControllers.add(ctrl);
     try{
       const hdrs={'Content-Type':'application/json','X-Provider':pv};
-      if(key)hdrs['X-User-Api-Key']=key;
+      if(key){
+        hdrs['X-User-Api-Key']=key;
+        if(preferUser) hdrs['X-Prefer-User-Key']='1';
+      }
       if(LICENSE_KEY)hdrs['X-License-Key']=LICENSE_KEY;
       const res=await fetch(API_BASE.replace(/\/+$/,'')+'/api/review',{method:'POST',headers:hdrs,signal:ctrl.signal,body:JSON.stringify({...payload,provider:pv,models:models.slice(0,8)})});
       const data=await res.json().catch(()=>({}));
@@ -2738,7 +2797,7 @@ function resHtml(rep){
           <div class="dl-lock-overlay">
             <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(217,119,6,.16);color:#f59e0b"><i data-lucide="lock" class="w-4 h-4"></i></div>
             <div class="text-[11.5px] font-bold t-ink">Cần nâng cấp tài khoản mới được</div>
-            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="crown" class="w-3 h-3"></i>Plus 49k / Pro 99k</button>
+            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="crown" class="w-3 h-3"></i>Plus 59k / Pro 119k</button>
           </div>` : ''}
       </div>
 
