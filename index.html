@@ -177,9 +177,11 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .wk-x{position:absolute;right:14px;top:14px;z-index:6;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--w),.08);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease),background .25s}
 .wk-x:hover{background:rgba(var(--w),.16);transform:scale(1.05)}
 .wk-ph{font-size:12px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px;letter-spacing:.01em}
-.wk-total{padding:15px 18px;border-radius:18px;background:var(--pri);color:var(--on);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.wk-total{padding:14px 16px;border-radius:18px;background:var(--pri);color:var(--on);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .wk-total small{font-size:11px;opacity:.7;display:block;margin-bottom:2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.wk-total b{font-size:clamp(22px,2.8vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--on)}
+.wk-total b{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--on)}
+.wk-total-cp{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.16);color:var(--on);cursor:pointer;transition:opacity .2s}
+.wk-total-cp:hover{opacity:.82}
 .wk-cp-list{display:flex;flex-direction:column;gap:8px}
 .wk-cp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(var(--w),.045);border:1px solid var(--line)}
 .wk-cp small{display:block;font-size:11px;color:var(--mut);margin-bottom:1px}
@@ -187,8 +189,8 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .wk-cp code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:13.5px;color:var(--ink)}
 .wk-cp button{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(var(--w),.06);color:var(--ink);cursor:pointer;transition:background .2s}
 .wk-cp button:hover{background:rgba(var(--w),.15)}
-.wk-qr{position:relative;flex:1;min-height:290px;max-height:380px;border-radius:22px;background:#fff;display:grid;place-items:center;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
-.wk-qr img{width:100%;max-width:320px;height:auto;display:block;opacity:0;transition:opacity .35s ease;border-radius:10px}
+.wk-qr{position:relative;flex:0 0 auto;min-height:280px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.wk-qr img{width:auto;height:auto;max-width:100%;max-height:340px;object-fit:contain;display:block;opacity:0;transition:opacity .35s ease;border-radius:10px}
 .wk-qr.ok img{opacity:1}
 .wk-qr::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid #ddd;border-top-color:#111;animation:wkspin .8s linear infinite}
 .wk-qr.ok::after{display:none}
@@ -475,19 +477,6 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
         <div id="token-analytics-card" class="glass-tile p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="font-bold text-sm t-ink flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Token tiêu thụ</span></div>
-            <button type="button" onclick="toggleTokenLimitEdit()" class="text-[11.5px] font-semibold t-mut hover:text-[var(--ink)] flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[var(--tint)]"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Hạn mức</button>
-          </div>
-          <div id="token-limit-editor" class="hidden glass-inset p-2.5 rounded-xl space-y-2">
-            <div class="text-[11.5px] t-mut">Hạn mức tối đa / ngày</div>
-            <div class="flex items-center gap-1.5">
-              <input type="number" id="token-max-input" min="1000" step="1000" class="field !min-h-[2rem] !h-8 w-full px-2.5 rounded-lg text-xs font-mono" placeholder="250000">
-              <button type="button" onclick="saveTokenMaxLimit()" class="btn !h-8 !px-3 text-xs">Lưu</button>
-            </div>
-            <div class="flex flex-wrap gap-1">
-              <button type="button" onclick="quickSetTokenLimit(32000)" class="chip !h-6 !px-2 text-[11px]">32K</button>
-              <button type="button" onclick="quickSetTokenLimit(250000)" class="chip !h-6 !px-2 text-[11px]">250K</button>
-              <button type="button" onclick="quickSetTokenLimit(1000000)" class="chip !h-6 !px-2 text-[11px]">1M</button>
-            </div>
           </div>
           <div id="token-keys-list" class="space-y-2.5"></div>
           <div class="glass-inset px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-[11.5px]">
@@ -706,19 +695,12 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           <small id="upg-plan-label">Plus · 30 ngày</small>
           <b id="upg-amount-label">49.000đ</b>
         </div>
-        <span class="text-[11px] font-semibold opacity-75">Cần thanh toán</span>
+        <button type="button" class="wk-total-cp" id="upg-copy-amount" data-raw="49000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
       </div>
 
       <div class="wk-cp-list">
         <div class="wk-cp">
-          <div><small>Số tiền chuyển</small><p id="upg-copy-amount" data-raw="49000">49.000đ</p></div>
-          <button type="button" onclick="copyText($('upg-copy-amount').getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-        <div class="wk-cp">
-          <div><small>Ngân hàng</small><p id="upg-bank-label">Agribank</p></div>
-        </div>
-        <div class="wk-cp">
-          <div><small>Số tài khoản</small><p id="upg-stk-label" class="font-mono">7105205478044</p></div>
+          <div><small><span id="upg-bank-label">Agribank</span> · Số tài khoản</small><p id="upg-stk-label" class="font-mono">7105205478044</p></div>
           <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
         </div>
         <div class="wk-cp">
@@ -762,7 +744,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
         <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
         <div>
           <h3 class="font-bold text-lg t-ink leading-tight">Mua thêm lượt duyệt</h3>
-          <p class="text-xs t-mut">Giới hạn mua thêm tối đa <strong id="bq-max-day-label">20</strong> lượt/ngày · Không mất lượt chưa dùng</p>
+          <p class="text-xs t-mut">Cộng trực tiếp vào gói hiện tại · Hạn <strong>24 giờ</strong> · Tối đa <strong id="bq-max-day-label">20</strong> lượt/ngày</p>
         </div>
       </div>
 
@@ -788,22 +770,15 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 
       <div class="wk-total">
         <div>
-          <small id="bq-summary-label">Mua thêm +5 lượt duyệt</small>
+          <small id="bq-summary-label">Mua thêm +5 lượt duyệt (hạn 24h)</small>
           <b id="bq-amount-label">25.000đ</b>
         </div>
-        <span class="text-[11px] font-semibold opacity-75">Cần thanh toán</span>
+        <button type="button" class="wk-total-cp" id="bq-copy-amount" data-raw="25000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
       </div>
 
       <div class="wk-cp-list">
         <div class="wk-cp">
-          <div><small>Số tiền chuyển</small><p id="bq-copy-amount" data-raw="25000">25.000đ</p></div>
-          <button type="button" onclick="copyText($('bq-copy-amount').getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-        <div class="wk-cp">
-          <div><small>Ngân hàng</small><p id="bq-bank-label">Agribank</p></div>
-        </div>
-        <div class="wk-cp">
-          <div><small>Số tài khoản</small><p id="bq-stk-label" class="font-mono">7105205478044</p></div>
+          <div><small><span id="bq-bank-label">Agribank</span> · Số tài khoản</small><p id="bq-stk-label" class="font-mono">7105205478044</p></div>
           <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
         </div>
         <div class="wk-cp">
@@ -1363,7 +1338,7 @@ function syncAuthUI(){
           <div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt duyệt còn lại</span><b class="t-ink">${rem}/${lim} lượt</b></div>
           <div class="tk-bar-bg"><div class="tk-bar-fill ${rem===0?'crit':''}" style="width:${100-pct}%"></div></div>
           <div class="flex items-center justify-between text-[11px] pt-0.5">
-            <span class="t-mut">${extraQ > 0 ? `Đã gồm +${extraQ} lượt thêm` : 'Hết lượt? Mua lẻ nhanh'}</span>
+            <span class="t-mut">${extraQ > 0 ? `${Math.max(0, (currentUser.baseQuotaLimit || cfg.daily))} gốc + ${extraQ} thêm (24h)` : 'Hết lượt? Mua lẻ nhanh'}</span>
             <button type="button" onclick="openBuyQuotaModal()" class="font-semibold t-ink underline">+ Mua thêm lượt</button>
           </div>
         </div>
@@ -1783,7 +1758,6 @@ function selectUpgradePlan(plan){
   $('upg-sel-PRO').style.borderColor  = plan==='PRO'  ? 'var(--ink)' : 'var(--line)';
   $('upg-plan-label').textContent = `${p.name} · ${p.daily} lượt/ngày · 30 ngày`;
   $('upg-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
-  $('upg-copy-amount').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
   $('upg-copy-amount').setAttribute('data-raw', String(p.price));
   $('upg-bank-label').textContent = PAYMENT_CONFIG.bankName;
   $('upg-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
@@ -1866,9 +1840,8 @@ function syncBuyQuotaUI(){
     ch.style.borderColor = (cv === count && remainToday > 0) ? 'var(--ink)' : 'var(--line)';
   });
 
-  $('bq-summary-label').textContent = remainToday > 0 ? `Mua thêm +${count} lượt duyệt` : `Đã đạt giới hạn ${maxDay} lượt/ngày`;
+  $('bq-summary-label').textContent = remainToday > 0 ? `Mua thêm +${count} lượt duyệt (hạn 24h)` : `Đã đạt giới hạn ${maxDay} lượt/ngày`;
   $('bq-amount-label').textContent = `${amount.toLocaleString('vi-VN')}đ`;
-  $('bq-copy-amount').textContent = `${amount.toLocaleString('vi-VN')}đ`;
   $('bq-copy-amount').setAttribute('data-raw', String(amount));
   $('bq-bank-label').textContent = PAYMENT_CONFIG.bankName;
   $('bq-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
@@ -1902,6 +1875,7 @@ async function submitBuyQuotaRequest(){
 
   if(isDemoMode()){
     currentUser.extraQuota = (Number(currentUser.extraQuota)||0) + count;
+    currentUser.extraQuotaExpiresAt = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
     currentUser.extraQuotaBoughtToday = (Number(currentUser.extraQuotaBoughtToday)||0) + count;
     const baseLim = (PLAN_LIMITS[String(currentUser.plan||'FREE').toUpperCase()]||PLAN_LIMITS.FREE).daily;
     currentUser.quotaLimit = baseLim + currentUser.extraQuota;
