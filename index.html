@@ -160,6 +160,65 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .toast.success::before{background:#30d158}.toast.error::before{background:#ff453a}.toast.warn::before{background:#ff9f0a}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(var(--w),.24);border-radius:9999px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== HEADER QUOTA + ADD BUTTON ===== */
+.hdr-quota-wrap{display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 11px;border-radius:99px;background:rgba(var(--w),.075);border:1px solid var(--line);color:var(--ink)}
+.hdr-quota-main{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 6px 3px 0;border:0;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.hdr-quota-main:hover{opacity:.82}
+.hdr-quota-add{width:24px;height:24px;border-radius:99px;border:0;background:var(--pri);color:var(--on);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s var(--ease),opacity .18s;flex:none}
+.hdr-quota-add:hover{transform:scale(1.08);opacity:.9}
+.hdr-quota-add:active{transform:scale(.94)}
+.hdr-quota-add svg{width:14px;height:14px;stroke-width:2.5}
+
+/* ===== KTX-STYLE 2-COLUMN QR PAYMENT MODAL ===== */
+.wk-m{position:relative;width:min(920px,100%);max-height:min(92vh,880px);max-height:min(92dvh,880px);display:grid;grid-template-columns:1.05fr .95fr;border-radius:28px;overflow:hidden;background:var(--card,var(--glass2));border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.48),inset 0 1px 0 rgba(var(--w),.1);color:var(--ink)}
+.wk-l,.wk-r{padding:26px;overflow-y:auto;max-height:min(92vh,880px);max-height:min(92dvh,880px);display:flex;flex-direction:column;gap:12px}
+.wk-r{border-left:1px solid var(--line);background:rgba(var(--w),.03);justify-content:center}
+.wk-x{position:absolute;right:14px;top:14px;z-index:6;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--w),.08);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.wk-x:hover{background:rgba(var(--w),.16);transform:scale(1.05)}
+.wk-ph{font-size:12px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.wk-total{padding:15px 18px;border-radius:18px;background:var(--pri);color:var(--on);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.wk-total small{font-size:11px;opacity:.7;display:block;margin-bottom:2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.wk-total b{font-size:clamp(22px,2.8vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--on)}
+.wk-cp-list{display:flex;flex-direction:column;gap:8px}
+.wk-cp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(var(--w),.045);border:1px solid var(--line)}
+.wk-cp small{display:block;font-size:11px;color:var(--mut);margin-bottom:1px}
+.wk-cp p{font-weight:600;font-size:13.5px;color:var(--ink);word-break:break-word;margin:0}
+.wk-cp code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:13.5px;color:var(--ink)}
+.wk-cp button{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(var(--w),.06);color:var(--ink);cursor:pointer;transition:background .2s}
+.wk-cp button:hover{background:rgba(var(--w),.15)}
+.wk-qr{position:relative;flex:1;min-height:290px;max-height:380px;border-radius:22px;background:#fff;display:grid;place-items:center;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.wk-qr img{width:100%;max-width:320px;height:auto;display:block;opacity:0;transition:opacity .35s ease;border-radius:10px}
+.wk-qr.ok img{opacity:1}
+.wk-qr::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid #ddd;border-top-color:#111;animation:wkspin .8s linear infinite}
+.wk-qr.ok::after{display:none}
+@keyframes wkspin{to{transform:rotate(360deg)}}
+.wk-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:0;border-radius:99px;background:var(--pri);color:var(--on);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 6px 24px rgba(var(--w),.12);transition:box-shadow .25s,transform .12s,opacity .2s}
+.wk-btn:hover{opacity:.92;box-shadow:0 8px 30px rgba(var(--w),.2)}
+.wk-btn:disabled{opacity:.5;cursor:not-allowed}
+.wk-hint{font-size:11.5px;color:var(--mut);text-align:center;margin:0}
+.bq-stepper{display:inline-flex;align-items:center;gap:6px;background:rgba(var(--w),.05);border:1px solid var(--line);border-radius:14px;padding:4px}
+.bq-step-btn{width:34px;height:34px;border-radius:10px;border:0;background:rgba(var(--w),.08);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:background .18s}
+.bq-step-btn:hover{background:rgba(var(--w),.18)}
+.bq-step-btn:disabled{opacity:.4;cursor:not-allowed}
+.bq-num-input{width:64px;height:34px;border:0;background:transparent;color:var(--ink);font-size:18px;font-weight:800;text-align:center;outline:none;font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+  #upgrade-modal,#buy-quota-modal{padding:0!important;align-items:flex-end!important}
+  #upgrade-modal .wk-m,#buy-quota-modal .wk-m{width:100%!important;max-height:94dvh;border-radius:28px 28px 0 0;grid-template-columns:1fr!important;overflow-y:auto;overscroll-behavior:contain}
+  .wk-l,.wk-r{max-height:none!important;overflow:visible!important;padding:20px 18px}
+  .wk-r{border-left:0;border-top:1px solid var(--line)}
+  .wk-qr{min-height:240px;max-height:none}
+  .wk-qr img{max-width:260px}
+}
+
+
+/* ===== MANUAL PAYMENT NOTICE + ZALO BUTTON ===== */
+.wk-zalo-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:14px;background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.35);font-size:12px;line-height:1.45;color:var(--ink)}
+.wk-zalo-box span{flex:1;min-width:0}
+.wk-zalo-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:#0068ff;color:#fff!important;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),opacity .16s}
+.wk-zalo-btn:hover{opacity:.9;transform:translateY(-1px)}
+@media(max-width:480px){.wk-zalo-box{flex-direction:column;align-items:flex-start}.wk-zalo-btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body class="antialiased">
@@ -366,13 +425,16 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       </div>
     </div>
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <!-- Quota Badge -->
-      <button onclick="openAccountModal()" id="hdr-quota-btn" class="pill cursor-pointer hover:opacity-90 transition" title="Xem hạn mức & gói thành viên">
-        <span id="hdr-plan-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span id="hdr-plan-name">FREE</span>
-        <span class="opacity-60">·</span>
-        <span id="hdr-quota-text">1/1</span>
-      </button>
+      <!-- Quota Badge (Số lượt + nút mua thêm lượt) -->
+      <div id="hdr-quota-btn" class="hdr-quota-wrap">
+        <button onclick="openAccountModal()" class="hdr-quota-main" title="Xem hạn mức & tài khoản">
+          <span id="hdr-plan-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="hdr-quota-text">1/1 lượt</span>
+        </button>
+        <button onclick="openBuyQuotaModal()" id="hdr-add-quota-btn" class="hdr-quota-add" title="Mua thêm lượt duyệt (tối đa 20 lượt/ngày)" aria-label="Mua thêm lượt duyệt">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
       <button onclick="toggleDarkMode()" class="icon-btn !w-9 !h-9" title="Giao diện sáng/tối"><i data-lucide="moon" id="dark-mode-icon"></i></button>
       <button onclick="openGuideModal()" class="icon-btn !w-9 !h-9 hidden sm:inline-flex" title="Hướng dẫn"><i data-lucide="help-circle"></i></button>
       <button onclick="openAccountModal()" id="hdr-user-btn" class="icon-btn !w-9 !h-9 relative" title="Tài khoản & Cấu hình API"><i data-lucide="user-round"></i><span id="hdr-api-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span></button>
@@ -605,59 +667,171 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <i data-lucide="chevron-right" class="w-4 h-4 t-mut shrink-0"></i>
     </button>
 
-    <div class="grid grid-cols-2 gap-2">
-      <button onclick="closeAccountModal();openUpgradeModal('PLUS')" class="btn text-xs"><i data-lucide="crown"></i>Nâng cấp gói</button>
-      <button onclick="logoutUser()" class="btn-soft text-xs"><i data-lucide="log-out"></i>Đăng xuất</button>
+    <div class="grid grid-cols-3 gap-2">
+      <button onclick="closeAccountModal();openBuyQuotaModal()" class="btn-soft text-xs !px-2"><i data-lucide="plus-circle"></i>Mua lượt</button>
+      <button onclick="closeAccountModal();openUpgradeModal('PLUS')" class="btn text-xs !px-2"><i data-lucide="crown"></i>Nâng cấp</button>
+      <button onclick="logoutUser()" class="btn-soft text-xs !px-2"><i data-lucide="log-out"></i>Thoát</button>
     </div>
   </div>
 </div>
 
 <!-- ==================================================================
-     MODAL NÂNG CẤP PLUS (49K) / PRO (99K)
+     MODAL NÂNG CẤP PLUS (49K) / PRO (99K) - 2 CỘT QR KIỂU KTX
      ================================================================== -->
-<div id="upgrade-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
-  <div class="glass-card glass-modal max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
-    <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--line)">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox"><i data-lucide="crown" class="w-5 h-5"></i></div>
+<div id="upgrade-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-3 md:p-6">
+  <div class="wk-m">
+    <button type="button" class="wk-x" onclick="closeUpgradeModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div class="wk-l">
+      <div class="flex items-center gap-3 pr-8">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="crown" class="w-5 h-5"></i></div>
         <div>
-          <h3 class="font-bold text-base t-ink">Nâng cấp tài khoản</h3>
-          <p class="text-xs t-mut">Mở khóa File 2 Note màu & tăng lượt duyệt/ngày</p>
+          <h3 class="font-bold text-lg t-ink leading-tight">Nâng cấp tài khoản</h3>
+          <p class="text-xs t-mut">Mở khóa File 2 Note màu &amp; tăng lượt duyệt/ngày</p>
         </div>
       </div>
-      <button onclick="closeUpgradeModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
-    </div>
 
-    <div class="grid grid-cols-2 gap-2.5">
-      <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3.5 text-left transition">
-        <div class="flex items-center justify-between mb-1"><b class="t-ink">Plus</b><span class="pill plus !text-[10px]">49k</span></div>
-        <div class="text-xs t-soft">10 lượt/ngày · Mở File Note</div>
-      </button>
-      <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3.5 text-left transition">
-        <div class="flex items-center justify-between mb-1"><b class="t-ink">Pro</b><span class="pill pro !text-[10px]">99k</span></div>
-        <div class="text-xs t-soft">30 lượt/ngày · Mở File Note</div>
-      </button>
-    </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3 text-left transition">
+          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Plus</b><span class="pill plus !text-[10px]">49k</span></div>
+          <div class="text-[11.5px] t-soft">10 lượt/ngày · File Note</div>
+        </button>
+        <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3 text-left transition">
+          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Pro</b><span class="pill pro !text-[10px]">99k</span></div>
+          <div class="text-[11.5px] t-soft">30 lượt/ngày · File Note + Sửa</div>
+        </button>
+      </div>
 
-    <div class="glass-inset p-4 rounded-2xl space-y-2 text-xs sm:text-sm">
-      <div class="flex justify-between gap-2"><span class="t-mut">Gói chọn:</span><b id="upg-plan-label" class="t-ink">Plus (10 lượt/ngày)</b></div>
-      <div class="flex justify-between gap-2"><span class="t-mut">Số tiền:</span><b id="upg-amount-label" class="t-ink">49.000đ / 30 ngày</b></div>
-      <div class="flex justify-between gap-2"><span class="t-mut">Ngân hàng:</span><b id="upg-bank-label" class="t-ink">MB Bank (cấu hình trong PAYMENT_CONFIG)</b></div>
-      <div class="flex justify-between gap-2"><span class="t-mut">Số tài khoản:</span><b id="upg-stk-label" class="font-mono t-ink">0123456789</b></div>
-      <div class="flex justify-between items-center gap-2 pt-2" style="border-top:1px solid var(--line)">
-        <span class="t-mut shrink-0">Nội dung CK:</span>
-        <div class="flex items-center gap-1.5 min-w-0">
-          <code id="upg-memo" class="font-mono font-bold t-ink text-xs truncate">WIKY USER PLUS</code>
-          <button type="button" onclick="copyText($('upg-memo').textContent)" class="icon-btn !w-7 !h-7"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+      <div class="wk-total">
+        <div>
+          <small id="upg-plan-label">Plus · 30 ngày</small>
+          <b id="upg-amount-label">49.000đ</b>
         </div>
+        <span class="text-[11px] font-semibold opacity-75">Cần thanh toán</span>
+      </div>
+
+      <div class="wk-cp-list">
+        <div class="wk-cp">
+          <div><small>Số tiền chuyển</small><p id="upg-copy-amount" data-raw="49000">49.000đ</p></div>
+          <button type="button" onclick="copyText($('upg-copy-amount').getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+        <div class="wk-cp">
+          <div><small>Ngân hàng</small><p id="upg-bank-label">Agribank</p></div>
+        </div>
+        <div class="wk-cp">
+          <div><small>Số tài khoản</small><p id="upg-stk-label" class="font-mono">7105205478044</p></div>
+          <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+        <div class="wk-cp">
+          <div class="min-w-0"><small>Nội dung chuyển khoản</small><code id="upg-memo">KHACH PLUS 2212</code></div>
+          <button type="button" onclick="copyText($('upg-memo').textContent,'Đã sao chép nội dung CK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+      </div>
+
+      <div class="wk-zalo-box">
+        <span>Duyệt thanh toán thủ công nên nếu quá <strong>30 phút</strong> chưa có Gmail phản hồi, bạn có thể inbox qua Zalo.</span>
+        <a id="upg-zalo-link" href="https://zalo.me/0123456789" target="_blank" rel="noopener noreferrer" class="wk-zalo-btn"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Mở Zalo</a>
+      </div>
+
+      <div id="upg-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
+
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button type="button" onclick="closeUpgradeModal()" class="btn-ghost text-xs">Để sau</button>
+        <button type="button" onclick="submitUpgradeRequest()" id="upg-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send" class="w-4 h-4"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
       </div>
     </div>
 
-    <div id="upg-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
+    <div class="wk-r">
+      <p class="wk-ph"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét mã để thanh toán</p>
+      <div class="wk-qr" id="upg-qr-box">
+        <img id="upg-qr-img" src="" alt="Mã QR nâng cấp gói" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('ok');this.alt='Không tải được mã QR'">
+      </div>
+      <button type="button" onclick="downloadPaymentQR('upg')" class="wk-btn"><i data-lucide="download" class="w-4 h-4"></i> Lưu ảnh mã QR</button>
+      <p class="wk-hint">Số tiền và nội dung đã được điền sẵn trong mã</p>
+    </div>
+  </div>
+</div>
 
-    <div class="flex flex-wrap justify-end gap-2">
-      <button onclick="closeUpgradeModal()" class="btn-ghost text-xs">Để sau</button>
-      <button onclick="submitUpgradeRequest()" id="upg-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
+<!-- ==================================================================
+     MODAL MUA THÊM LƯỢT DUYỆT (TỐI ĐA 20 LƯỢT/NGÀY) - 2 CỘT QR KIỂU KTX
+     ================================================================== -->
+<div id="buy-quota-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-3 md:p-6">
+  <div class="wk-m">
+    <button type="button" class="wk-x" onclick="closeBuyQuotaModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div class="wk-l">
+      <div class="flex items-center gap-3 pr-8">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
+        <div>
+          <h3 class="font-bold text-lg t-ink leading-tight">Mua thêm lượt duyệt</h3>
+          <p class="text-xs t-mut">Giới hạn mua thêm tối đa <strong id="bq-max-day-label">20</strong> lượt/ngày · Không mất lượt chưa dùng</p>
+        </div>
+      </div>
+
+      <div class="glass-tile p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold t-ink">Số lượt muốn mua thêm</div>
+            <div class="text-[11px] t-mut">Đơn giá: <b id="bq-unit-price">5.000đ</b> / lượt · Hôm nay: <b id="bq-bought-today">0/20</b></div>
+          </div>
+          <div class="bq-stepper">
+            <button type="button" id="bq-dec" onclick="stepBuyQuota(-1)" class="bq-step-btn" aria-label="Giảm 1 lượt">−</button>
+            <input type="number" id="bq-count-input" min="1" max="20" value="5" class="bq-num-input" oninput="setBuyQuotaCount(this.value)">
+            <button type="button" id="bq-inc" onclick="stepBuyQuota(1)" class="bq-step-btn" aria-label="Tăng 1 lượt">+</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="bq-quick-chips">
+          <button type="button" onclick="setBuyQuotaCount(2)" class="chip !h-7 !px-3 text-xs" data-bq-chip="2">+2 lượt</button>
+          <button type="button" onclick="setBuyQuotaCount(5)" class="chip !h-7 !px-3 text-xs" data-bq-chip="5">+5 lượt</button>
+          <button type="button" onclick="setBuyQuotaCount(10)" class="chip !h-7 !px-3 text-xs" data-bq-chip="10">+10 lượt</button>
+          <button type="button" onclick="setBuyQuotaCount(20)" class="chip !h-7 !px-3 text-xs" data-bq-chip="20">+20 lượt</button>
+        </div>
+      </div>
+
+      <div class="wk-total">
+        <div>
+          <small id="bq-summary-label">Mua thêm +5 lượt duyệt</small>
+          <b id="bq-amount-label">25.000đ</b>
+        </div>
+        <span class="text-[11px] font-semibold opacity-75">Cần thanh toán</span>
+      </div>
+
+      <div class="wk-cp-list">
+        <div class="wk-cp">
+          <div><small>Số tiền chuyển</small><p id="bq-copy-amount" data-raw="25000">25.000đ</p></div>
+          <button type="button" onclick="copyText($('bq-copy-amount').getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+        <div class="wk-cp">
+          <div><small>Ngân hàng</small><p id="bq-bank-label">Agribank</p></div>
+        </div>
+        <div class="wk-cp">
+          <div><small>Số tài khoản</small><p id="bq-stk-label" class="font-mono">7105205478044</p></div>
+          <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+        <div class="wk-cp">
+          <div class="min-w-0"><small>Nội dung chuyển khoản</small><code id="bq-memo">KHACH DUYET 2212</code></div>
+          <button type="button" onclick="copyText($('bq-memo').textContent,'Đã sao chép nội dung CK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
+        </div>
+      </div>
+
+      <div class="wk-zalo-box">
+        <span>Duyệt thanh toán thủ công nên nếu quá <strong>30 phút</strong> chưa có Gmail phản hồi, bạn có thể inbox qua Zalo.</span>
+        <a id="bq-zalo-link" href="https://zalo.me/0123456789" target="_blank" rel="noopener noreferrer" class="wk-zalo-btn"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Mở Zalo</a>
+      </div>
+
+      <div id="bq-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
+
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button type="button" onclick="closeBuyQuotaModal()" class="btn-ghost text-xs">Để sau</button>
+        <button type="button" onclick="submitBuyQuotaRequest()" id="bq-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send" class="w-4 h-4"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
+      </div>
+    </div>
+
+    <div class="wk-r">
+      <p class="wk-ph"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét mã để thanh toán</p>
+      <div class="wk-qr" id="bq-qr-box">
+        <img id="bq-qr-img" src="" alt="Mã QR mua thêm lượt duyệt" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('ok');this.alt='Không tải được mã QR'">
+      </div>
+      <button type="button" id="bq-dl-btn" onclick="downloadPaymentQR('bq')" class="wk-btn"><i data-lucide="download" class="w-4 h-4"></i> Lưu ảnh mã QR</button>
+      <p class="wk-hint">Admin sẽ nhận thông báo và duyệt thêm lượt sau khi xác nhận</p>
     </div>
   </div>
 </div>
@@ -796,9 +970,13 @@ const AUTH_CONFIG = {
 };
 
 const PAYMENT_CONFIG = {
-  bankName: "MB Bank",
-  accountNumber: "0123456789", // Thay bằng STK thật của bạn
-  accountName: "WIKY SPACES"
+  bankBin: "970405",          // Mã BIN Agribank (tham chiếu KTX.html)
+  bankName: "Agribank",
+  accountNumber: "7105205478044",
+  accountName: "WIKY SPACES",
+  extraQuotaPrice: 5000,      // Giá 1 lượt duyệt mua thêm (VNĐ)
+  maxExtraQuotaPerDay: 20,    // Giới hạn mua thêm tối đa 20 lượt/ngày
+  zaloUrl: "https://zalo.me/0123456789" // Thay bằng số Zalo/link Zalo hỗ trợ thật của bạn
 };
 
 const PLAN_LIMITS = {
@@ -1161,8 +1339,10 @@ function syncAuthUI(){
     const rem = currentUser.quotaRemaining ?? Math.max(0, cfg.daily - (currentUser.quotaUsed||0));
     const lim = currentUser.quotaLimit ?? cfg.daily;
 
-    if($('hdr-plan-name')) $('hdr-plan-name').textContent = plan;
+    const extraQ = Math.max(0, Number(currentUser.extraQuota) || 0);
     if($('hdr-quota-text')) $('hdr-quota-text').textContent = `${rem}/${lim} lượt`;
+    const hqBtn = $('hdr-quota-btn');
+    if(hqBtn) hqBtn.title = `Còn ${rem}/${lim} lượt${extraQ > 0 ? ` (gồm +${extraQ} lượt mua thêm)` : ''} · Bấm + để mua thêm`;
     const dot = $('hdr-plan-dot');
     if(dot) dot.style.background = rem>0 ? '#22c55e' : '#ef4444';
 
@@ -1182,6 +1362,10 @@ function syncAuthUI(){
         <div class="space-y-1">
           <div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt duyệt còn lại</span><b class="t-ink">${rem}/${lim} lượt</b></div>
           <div class="tk-bar-bg"><div class="tk-bar-fill ${rem===0?'crit':''}" style="width:${100-pct}%"></div></div>
+          <div class="flex items-center justify-between text-[11px] pt-0.5">
+            <span class="t-mut">${extraQ > 0 ? `Đã gồm +${extraQ} lượt thêm` : 'Hết lượt? Mua lẻ nhanh'}</span>
+            <button type="button" onclick="openBuyQuotaModal()" class="font-semibold t-ink underline">+ Mua thêm lượt</button>
+          </div>
         </div>
         <div class="flex items-center justify-between text-[11px] t-mut">
           <span>${cfg.allowFix?'Đã mở File 2 + File 3':(cfg.allowNote?'Đã mở File 2 Note':'Khóa File 2 Note')}</span>
@@ -1204,8 +1388,9 @@ function syncAuthUI(){
     }
   } else {
     if(lpBtnLabel) lpBtnLabel.textContent = 'Đăng nhập';
-    if($('hdr-plan-name')) $('hdr-plan-name').textContent = 'KHÁCH';
     if($('hdr-quota-text')) $('hdr-quota-text').textContent = '0 lượt';
+    const dot = $('hdr-plan-dot');
+    if(dot) dot.style.background = '#94a3b8';
     const sc = $('sidebar-plan-card');
     if(sc){
       sc.innerHTML = `<div class="space-y-2 text-center"><p class="text-xs t-mut">Đăng nhập & xác thực Gmail để nhận 1 lượt duyệt miễn phí/ngày.</p><button onclick="openAuthModal('login')" class="btn w-full !h-9 text-xs">Đăng nhập ngay</button></div>`;
@@ -1525,6 +1710,62 @@ async function logoutUser(){
   showToast('Đã đăng xuất tài khoản', 'info');
 }
 
+/* ==================== TIỆN ÍCH THANH TOÁN VIETQR (KIỂU KTX) ==================== */
+function removeVietnameseTones(str){
+  if(!str) return '';
+  return String(str)
+    .replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g,'a')
+    .replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g,'e')
+    .replace(/ì|í|ị|ỉ|ĩ/g,'i')
+    .replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g,'o')
+    .replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g,'u')
+    .replace(/ỳ|ý|ỵ|ỷ|ỹ/g,'y')
+    .replace(/đ/g,'d')
+    .replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g,'A')
+    .replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g,'E')
+    .replace(/Ì|Í|Ị|Ỉ|Ĩ/g,'I')
+    .replace(/Ò|Ó|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g,'O')
+    .replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g,'U')
+    .replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g,'Y')
+    .replace(/Đ/g,'D')
+    .replace(/[^a-zA-Z0-9 ]/g,'').trim();
+}
+function getTodayDDMM(){
+  const d = new Date();
+  return String(d.getDate()).padStart(2,'0') + String(d.getMonth()+1).padStart(2,'0');
+}
+function buildTransferMemo(tag){
+  const rawName = currentUser ? (currentUser.name || currentUser.email?.split('@')[0] || '') : '';
+  const clean = removeVietnameseTones(rawName);
+  const parts = clean.split(/\s+/).filter(Boolean);
+  const shortName = parts.length ? parts[parts.length - 1] : 'KHACH';
+  return `${shortName} ${String(tag||'').toUpperCase()} ${getTodayDDMM()}`;
+}
+function buildVietQrUrl(amount, memo){
+  return `https://img.vietqr.io/image/${PAYMENT_CONFIG.bankBin}-${PAYMENT_CONFIG.accountNumber}-compact2.png?amount=${Math.round(amount)}&addInfo=${encodeURIComponent(memo)}`;
+}
+async function downloadPaymentQR(prefix){
+  const memoEl = $(prefix === 'bq' ? 'bq-memo' : 'upg-memo');
+  const amtEl  = $(prefix === 'bq' ? 'bq-copy-amount' : 'upg-copy-amount');
+  const rawText = memoEl ? memoEl.textContent.trim() : 'WIKY';
+  const rawAmount = amtEl ? (Number(amtEl.getAttribute('data-raw')) || 0) : 0;
+  const url = buildVietQrUrl(rawAmount, rawText);
+  try{
+    showToast('Đang tải ảnh mã QR...', 'info');
+    const res = await fetch(url);
+    const blobUrl = window.URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = `QR_${rawText.replace(/\s+/g,'_')}.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.URL.revokeObjectURL(blobUrl);
+    showToast('Đã tải thành công ảnh mã QR!', 'success');
+  }catch(e){
+    window.open(url, '_blank');
+    showToast('Đã mở ảnh QR trong tab mới.', 'info');
+  }
+}
+
 /* ==================== UPGRADE MODAL ==================== */
 function openUpgradeModal(plan='PLUS'){
   selectedUpgradePlan = (plan==='PRO') ? 'PRO' : 'PLUS';
@@ -1537,14 +1778,23 @@ function closeUpgradeModal(){ $('upgrade-modal').classList.add('hidden'); }
 function selectUpgradePlan(plan){
   selectedUpgradePlan = plan;
   const p = PLAN_LIMITS[plan] || PLAN_LIMITS.PLUS;
+  const memo = buildTransferMemo(plan);
   $('upg-sel-PLUS').style.borderColor = plan==='PLUS' ? 'var(--ink)' : 'var(--line)';
   $('upg-sel-PRO').style.borderColor  = plan==='PRO'  ? 'var(--ink)' : 'var(--line)';
-  $('upg-plan-label').textContent = `${p.name} (${p.daily} lượt/ngày · Mở File Note)`;
-  $('upg-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ / 30 ngày`;
+  $('upg-plan-label').textContent = `${p.name} · ${p.daily} lượt/ngày · 30 ngày`;
+  $('upg-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
+  $('upg-copy-amount').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
+  $('upg-copy-amount').setAttribute('data-raw', String(p.price));
   $('upg-bank-label').textContent = PAYMENT_CONFIG.bankName;
   $('upg-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
-  const uid = currentUser ? currentUser.id : 'KHACH';
-  $('upg-memo').textContent = `WIKY ${uid} ${plan}`;
+  $('upg-memo').textContent = memo;
+  if($('upg-zalo-link')) $('upg-zalo-link').href = PAYMENT_CONFIG.zaloUrl || 'https://zalo.me/0123456789';
+  const qrBox = $('upg-qr-box');
+  const qrImg = $('upg-qr-img');
+  if(qrBox && qrImg){
+    qrBox.classList.remove('ok');
+    qrImg.src = buildVietQrUrl(p.price, memo);
+  }
 }
 async function submitUpgradeRequest(){
   if(!currentUser){ closeUpgradeModal(); openAuthModal('login'); showToast('Vui lòng đăng nhập trước khi nâng cấp.', 'warn'); return; }
@@ -1559,7 +1809,118 @@ async function submitUpgradeRequest(){
     const r = await callAuthApi('request_upgrade', {plan: selectedUpgradePlan});
     if(r.ok){
       st.innerHTML = `<span style="color:#16a34a">✓ ${esc(r.message)} (Mã đơn: <strong>${esc(r.orderId)}</strong>)</span>`;
-      showToast('Đã gửi yêu cầu nâng cấp!', 'success');
+      showToast(r.mailSent ? 'Đã tạo đơn & gửi Gmail xác nhận!' : 'Đã gửi yêu cầu nâng cấp!', 'success');
+    } else {
+      st.innerHTML = `<span style="color:#dc2626">${esc(r.error||'Lỗi gửi yêu cầu')}</span>`;
+    }
+  }catch(e){ st.innerHTML = '<span style="color:#dc2626">Không kết nối được máy chủ.</span>'; }
+  finally{ btn.disabled = false; }
+}
+
+/* ==================== MUA THÊM LƯỢT DUYỆT MODAL (MAX 20 LƯỢT/NGÀY) ==================== */
+let selectedBuyQuotaCount = 5;
+function getBuyQuotaLimits(){
+  const maxDay = (currentUser && Number(currentUser.extraQuotaMaxPerDay)) || PAYMENT_CONFIG.maxExtraQuotaPerDay || 20;
+  const boughtToday = currentUser ? Math.max(0, Number(currentUser.extraQuotaBoughtToday) || 0) : 0;
+  const remainToday = Math.max(0, maxDay - boughtToday);
+  return { maxDay, boughtToday, remainToday };
+}
+function openBuyQuotaModal(){
+  const { remainToday } = getBuyQuotaLimits();
+  selectedBuyQuotaCount = remainToday > 0 ? Math.min(5, remainToday) : 0;
+  $('bq-status').classList.add('hidden');
+  $('buy-quota-modal').classList.remove('hidden');
+  syncBuyQuotaUI();
+  refreshIcons();
+}
+function closeBuyQuotaModal(){ $('buy-quota-modal').classList.add('hidden'); }
+function setBuyQuotaCount(val){
+  const { remainToday } = getBuyQuotaLimits();
+  const n = Math.floor(Number(val) || 0);
+  if(remainToday <= 0){ selectedBuyQuotaCount = 0; }
+  else { selectedBuyQuotaCount = Math.max(1, Math.min(remainToday, n || 1)); }
+  syncBuyQuotaUI();
+}
+function stepBuyQuota(delta){
+  setBuyQuotaCount((selectedBuyQuotaCount || 1) + delta);
+}
+function syncBuyQuotaUI(){
+  const { maxDay, boughtToday, remainToday } = getBuyQuotaLimits();
+  const unitPrice = PAYMENT_CONFIG.extraQuotaPrice || 5000;
+  const count = remainToday > 0 ? Math.max(1, Math.min(remainToday, selectedBuyQuotaCount || 1)) : 0;
+  selectedBuyQuotaCount = count;
+  const amount = count * unitPrice;
+  const memo = buildTransferMemo('DUYET');
+
+  if($('bq-max-day-label')) $('bq-max-day-label').textContent = maxDay;
+  if($('bq-unit-price')) $('bq-unit-price').textContent = `${unitPrice.toLocaleString('vi-VN')}đ`;
+  if($('bq-bought-today')) $('bq-bought-today').textContent = `${boughtToday}/${maxDay} lượt`;
+  const inp = $('bq-count-input');
+  if(inp){ inp.value = count; inp.max = Math.max(1, remainToday); inp.disabled = remainToday <= 0; }
+  if($('bq-dec')) $('bq-dec').disabled = remainToday <= 0 || count <= 1;
+  if($('bq-inc')) $('bq-inc').disabled = remainToday <= 0 || count >= remainToday;
+  document.querySelectorAll('[data-bq-chip]').forEach(ch => {
+    const cv = Number(ch.getAttribute('data-bq-chip'));
+    ch.disabled = cv > remainToday;
+    ch.style.opacity = cv > remainToday ? '.4' : '1';
+    ch.style.borderColor = (cv === count && remainToday > 0) ? 'var(--ink)' : 'var(--line)';
+  });
+
+  $('bq-summary-label').textContent = remainToday > 0 ? `Mua thêm +${count} lượt duyệt` : `Đã đạt giới hạn ${maxDay} lượt/ngày`;
+  $('bq-amount-label').textContent = `${amount.toLocaleString('vi-VN')}đ`;
+  $('bq-copy-amount').textContent = `${amount.toLocaleString('vi-VN')}đ`;
+  $('bq-copy-amount').setAttribute('data-raw', String(amount));
+  $('bq-bank-label').textContent = PAYMENT_CONFIG.bankName;
+  $('bq-stk-label').textContent = PAYMENT_CONFIG.accountNumber;
+  $('bq-memo').textContent = memo;
+  if($('bq-zalo-link')) $('bq-zalo-link').href = PAYMENT_CONFIG.zaloUrl || 'https://zalo.me/0123456789';
+
+  const submitBtn = $('bq-submit-btn');
+  const dlBtn = $('bq-dl-btn');
+  if(submitBtn) submitBtn.disabled = remainToday <= 0;
+  if(dlBtn) dlBtn.disabled = remainToday <= 0;
+
+  const qrBox = $('bq-qr-box');
+  const qrImg = $('bq-qr-img');
+  if(qrBox && qrImg){
+    if(remainToday > 0 && amount > 0){
+      qrBox.classList.remove('ok');
+      qrImg.src = buildVietQrUrl(amount, memo);
+    } else {
+      qrBox.classList.add('ok');
+      qrImg.removeAttribute('src');
+      qrImg.alt = `Bạn đã đạt giới hạn ${maxDay} lượt mua thêm hôm nay`;
+    }
+  }
+}
+async function submitBuyQuotaRequest(){
+  if(!currentUser){ closeBuyQuotaModal(); openAuthModal('login'); showToast('Vui lòng đăng nhập trước khi mua thêm lượt.', 'warn'); return; }
+  const { maxDay, remainToday } = getBuyQuotaLimits();
+  if(remainToday <= 0){ showToast(`Bạn đã đạt giới hạn mua thêm ${maxDay} lượt/ngày hôm nay.`, 'warn'); return; }
+  const count = Math.max(1, Math.min(remainToday, selectedBuyQuotaCount || 1));
+  const st = $('bq-status'); st.classList.remove('hidden');
+
+  if(isDemoMode()){
+    currentUser.extraQuota = (Number(currentUser.extraQuota)||0) + count;
+    currentUser.extraQuotaBoughtToday = (Number(currentUser.extraQuotaBoughtToday)||0) + count;
+    const baseLim = (PLAN_LIMITS[String(currentUser.plan||'FREE').toUpperCase()]||PLAN_LIMITS.FREE).daily;
+    currentUser.quotaLimit = baseLim + currentUser.extraQuota;
+    currentUser.quotaRemaining = Math.max(0, baseLim - (Number(currentUser.quotaUsed)||0)) + currentUser.extraQuota;
+    safeLS.set(DEMO_USER_KEY, JSON.stringify(currentUser));
+    syncAuthUI(); syncBuyQuotaUI();
+    st.innerHTML = `<span style="color:#16a34a">✓ [Xem thử] Đã cộng thêm <strong>+${count} lượt duyệt</strong> vào tài khoản test!</span>`;
+    showToast(`Đã cộng +${count} lượt (demo)!`, 'success');
+    return;
+  }
+
+  const btn = $('bq-submit-btn'); btn.disabled = true;
+  try{
+    const r = await callAuthApi('request_buy_quota', { count });
+    if(r.ok){
+      currentUser.extraQuotaBoughtToday = r.extraQuotaBoughtToday ?? ((Number(currentUser.extraQuotaBoughtToday)||0) + count);
+      syncBuyQuotaUI();
+      st.innerHTML = `<span style="color:#16a34a">✓ ${esc(r.message)} (Mã đơn: <strong>${esc(r.orderId)}</strong>)</span>`;
+      showToast(r.mailSent ? `Đã tạo đơn +${count} lượt & gửi Gmail!` : `Đã gửi yêu cầu mua +${count} lượt!`, 'success');
     } else {
       st.innerHTML = `<span style="color:#dc2626">${esc(r.error||'Lỗi gửi yêu cầu')}</span>`;
     }
@@ -2467,7 +2828,7 @@ function renderHist(){
   refreshIcons();
 }
 
-async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}showToast('Đã sao chép','success')}
+async function copyText(t,msg='Đã sao chép'){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}showToast(msg,'success')}
 function triggerDownload(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
 async function dlReportDocx(rep){
   const fname=`Nhan_Xet_${slug((rep.meta||{}).giao_vien)}_${fileStamp(rep.time)}.docx`;
