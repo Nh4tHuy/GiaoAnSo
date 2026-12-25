@@ -65,7 +65,15 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .pill.warn{background:rgba(217,119,6,.14);color:#b45309;border-color:rgba(217,119,6,.25)}.dark .pill.warn{color:#ff9f0a}
 .pill.bad{background:rgba(220,38,38,.13);color:#b91c1c;border-color:rgba(220,38,38,.25)}.dark .pill.bad{color:#ff6961}
 .pill.plus{background:rgba(59,130,246,.14);color:#1d4ed8;border-color:rgba(59,130,246,.3)}.dark .pill.plus{color:#60a5fa}
-.pill.pro{background:rgba(168,85,247,.16);color:#7e22ce;border-color:rgba(168,85,247,.32)}.dark .pill.pro{color:#c084fc}
+.pill.pro{background:rgba(168,85,247,.16);color:#7e22ce;border-color:rgba(168,85,247,.32)}
+.pill.ultra{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(236,72,153,.18));color:#d97706;border:1px solid rgba(245,158,11,.35)}
+.dark .pill.ultra{color:#fbbf24}
+.hwid-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:rgba(99,102,241,.09);border:1px solid rgba(99,102,241,.22);color:#4f46e5;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:.15s}
+.hwid-chip:hover{background:rgba(99,102,241,.16)}
+.dark .hwid-chip{color:#a5b4fc;background:rgba(99,102,241,.18);border-color:rgba(129,140,248,.3)}
+.lic-key-input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:700;text-align:center}
+.plan-card.ultra-card{border:1.5px solid rgba(245,158,11,.45);background:linear-gradient(180deg,rgba(245,158,11,.06),transparent 45%)}
+.dark .pill.pro{color:#c084fc}
 
 /* ===== LANDING PAGE (HOME WIKY SPACE STYLE) ===== */
 .lp-nav{position:sticky;top:14px;z-index:40;max-width:1040px;margin:14px auto 0;padding:8px 12px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:99px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -88,6 +96,15 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .plan-list-price{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:20px;font-size:12.5px}
 .plan-list-price s{color:var(--mut);font-weight:500}
 .disc-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(239,68,68,.14);color:#ef4444;border:1px solid rgba(239,68,68,.28)}
+.consent-row{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;line-height:1.45;color:var(--soft);cursor:pointer;user-select:none}
+.consent-row input[type=checkbox]{width:15px;height:15px;margin-top:2px;accent-color:var(--ink);cursor:pointer;flex:none}
+.consent-row a{color:var(--ink);text-decoration:underline;font-weight:600;cursor:pointer}
+.pol-tab{padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);background:transparent;cursor:pointer;white-space:nowrap;transition:.2s}
+.pol-tab:hover{color:var(--ink);background:var(--tint)}
+.pol-tab.active{background:var(--pri);color:var(--on);border-color:transparent}
+.legal-footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:10px}
+.legal-footer-links button{background:none;border:0;padding:0;color:var(--soft);font-size:12px;cursor:pointer;transition:.18s}
+.legal-footer-links button:hover{color:var(--ink);text-decoration:underline}
 .dark .disc-pill{color:#ff6961;background:rgba(255,105,97,.15);border-color:rgba(255,105,97,.32)}
 .faq-q{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-radius:16px;background:var(--tint);border:1px solid transparent;color:var(--mut);cursor:pointer;transition:.25s;text-align:left;width:100%;font-size:14.5px;font-weight:500}
 .faq-q:hover{color:var(--ink);background:rgba(var(--w),.08)}
@@ -250,7 +267,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="toggleDarkMode()" class="icon-btn !w-9 !h-9" title="Đổi giao diện sáng/tối"><i data-lucide="moon" id="lp-theme-icon"></i></button>
         <button id="lp-auth-btn" onclick="onLandingAuthClick()" class="btn !h-9 !px-4 text-xs sm:text-sm">
-          <i data-lucide="log-in" class="w-4 h-4"></i><span id="lp-auth-label">Đăng nhập</span>
+          <i data-lucide="log-in" class="w-4 h-4"></i><span id="lp-auth-label">Kích hoạt License</span>
         </button>
       </div>
     </nav>
@@ -259,7 +276,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   <!-- Banner thông báo chế độ xem thử nếu chưa dán AUTH_API_URL -->
   <div id="demo-mode-banner" class="hidden max-w-4xl mx-auto px-4 mt-4">
     <div class="glass-card !rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span class="flex items-center gap-2 t-soft"><i data-lucide="info" class="w-4 h-4 shrink-0" style="color:#f59e0b"></i><span>Đang ở <strong class="t-ink">chế độ xem thử cục bộ</strong> (chưa gắn URL Apps Script thật). Bạn có thể đăng ký, mô phỏng xác thực email và test khóa File Note ngay trên giao diện này.</span></span>
+      <span class="flex items-center gap-2 t-soft"><i data-lucide="info" class="w-4 h-4 shrink-0" style="color:#f59e0b"></i><span>Đang ở <strong class="t-ink">chế độ xem thử cục bộ</strong> (chưa gắn URL Apps Script thật). Bạn có thể chuyển nhanh 4 gói Free / Plus / Pro / Ultra và thử nhập khóa License ngay trên giao diện này.</span></span>
       <button onclick="openDemoSwitchModal()" class="chip !h-7 text-[11px]">Đổi gói test</button>
     </div>
   </div>
@@ -268,11 +285,12 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   <header id="lp-top" class="lp-hero">
     <svg class="spk s1" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#8e8e93"/><stop offset="1" stop-color="#e5e5ea"/></linearGradient></defs><path fill="url(#sk1)" d="M12 0c.6 7 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12C7 11.4 11.4 7 12 0z"/></svg>
     <svg class="spk s2" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#sk1)" d="M12 0c.6 7 5 11.4 12 12-7 .6-11.4 5-12 12-.6-7-5-11.4-12-12C7 11.4 11.4 7 12 0z"/></svg>
-    <div class="lp-promo"><b><i data-lucide="sparkles" class="w-3 h-3"></i>Mới</b><span>Xác thực email nhận ngay 1 lượt duyệt miễn phí mỗi ngày</span></div>
+    <div class="lp-promo"><b><i data-lucide="sparkles" class="w-3 h-3"></i>Mới</b><span>Không cần đăng ký tài khoản · Kích hoạt nhanh bằng khóa License theo HWID</span></div>
     <h1>AI Duyệt Giáo Án</h1>
     <p class="t-mut text-base sm:text-lg max-w-2xl mx-auto mb-8">Trợ lý thẩm định giáo án Mầm non toàn diện 4 bước theo chuẩn Chương trình GDMN. Tự động phát hiện lỗi chính tả, mâu thuẫn nội dung và xuất báo cáo Word chuyên nghiệp.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <button onclick="enterWorkspaceOrAuth()" class="btn !h-12 !px-7 text-sm sm:text-base"><i data-lucide="rocket" class="w-4 h-4"></i>Bắt đầu duyệt miễn phí</button>
+      <button onclick="openLicenseModal()" class="btn-soft !h-12 !px-6 text-sm sm:text-base"><i data-lucide="key-round" class="w-4 h-4"></i>Nhập khóa License</button>
       <a href="#lp-pricing" class="btn-soft !h-12 !px-6 text-sm sm:text-base">Xem bảng giá</a>
     </div>
 
@@ -295,23 +313,35 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </header>
 
-  <!-- LỢI ÍCH -->
+  <!-- TÍNH NĂNG ("Bạn làm được gì ở đây" — phong cách imgstudio.site) -->
   <section id="lp-features" class="lp-sec">
     <div class="text-center"><span class="pill">Tính năng nổi bật</span></div>
-    <h2 class="lp-h2">Vì sao giáo viên chọn Wiky</h2>
-    <p class="lp-sub">Tối ưu riêng cho công tác tổ trưởng chuyên môn và giáo viên Mầm non tại Việt Nam.</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="glass-card p-6 space-y-4">
+    <h2 class="lp-h2">Bạn làm được gì ở đây</h2>
+    <p class="lp-sub">Tối ưu riêng cho công tác tổ trưởng chuyên môn và giáo viên Mầm non tại Việt Nam — không cần cài đặt, không cần tài khoản.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="glass-card p-6 space-y-3.5">
         <div class="lp-ib"><i data-lucide="layers" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-lg t-ink mb-1">Toàn diện 4 bước song song</h3><p class="text-sm t-mut">Phân tích sâu cả lĩnh vực phát triển, chương trình GDMN, an toàn giáo dục, chính tả và tính nhất quán nội bộ chỉ trong vài chục giây.</p></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Thẩm định 4 bước song song</h3><p class="text-sm t-mut">Đối chiếu lĩnh vực phát triển, Chương trình GDMN hiện hành, phương pháp lấy trẻ làm trung tâm và an toàn giáo dục.</p></div>
       </div>
-      <div class="glass-card p-6 space-y-4">
-        <div class="lp-ib"><i data-lucide="highlighter" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-lg t-ink mb-1">Tô màu trực tiếp bản gốc</h3><p class="text-sm t-mut">Gói Plus & Pro mở khóa File Note giữ nguyên 100% định dạng Word: tô vàng lỗi chính tả và xanh lá lỗi mâu thuẫn, lặp đoạn.</p></div>
+      <div class="glass-card p-6 space-y-3.5">
+        <div class="lp-ib"><i data-lucide="spell-check" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Chính tả &amp; văn phong chuẩn</h3><p class="text-sm t-mut">Rà soát kỹ dấu thanh, phụ âm đầu, dấu câu, lặp từ và thuật ngữ bậc học mầm non — trích nguyên văn để tìm sửa nhanh.</p></div>
       </div>
-      <div class="glass-card p-6 space-y-4">
+      <div class="glass-card p-6 space-y-3.5">
+        <div class="lp-ib"><i data-lucide="git-compare" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Phát hiện mâu thuẫn &amp; lặp góc</h3><p class="text-sm t-mut">So khớp kế hoạch tuần ↔ ngày, mục tiêu ↔ tiến trình, chuẩn bị ↔ tổ chức và kiểm tra trùng kịch bản khi có tệp tham khảo.</p></div>
+      </div>
+      <div class="glass-card p-6 space-y-3.5">
+        <div class="lp-ib"><i data-lucide="file-badge" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Xuất File &amp; Skill AI theo gói</h3><p class="text-sm t-mut">Free xem nhận xét trên web · Plus xuất File 1 + File 2 · Pro xuất File 1 + File 3 · Ultra xuất đủ 3 file kèm hỗ trợ thiết lập.</p></div>
+      </div>
+      <div class="glass-card p-6 space-y-3.5">
         <div class="lp-ib"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-lg t-ink mb-1">Bảo mật & chống spam</h3><p class="text-sm t-mut">Xác thực email tên miền riêng, chặn IP tạo tài khoản ảo, mã hóa API Key ngay trên trình duyệt bằng AES-256-GCM.</p></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Bảo mật HWID &amp; AES-256</h3><p class="text-sm t-mut">Kích hoạt khóa License gắn chặt thiết bị HWID, tự động khóa khi hết hạn; API Key riêng mã hóa ngay trên trình duyệt.</p></div>
+      </div>
+      <div class="glass-card p-6 space-y-3.5">
+        <div class="lp-ib"><i data-lucide="refresh-cw" class="w-5 h-5"></i></div>
+        <div><h3 class="font-semibold text-base t-ink mb-1">Tự động cập nhật lượt lẻ</h3><p class="text-sm t-mut">Mua thêm lượt lẻ qua Zalo chỉ cần gửi HWID — khi Admin cộng lượt, hệ thống tự động đồng bộ ngay trên màn hình của bạn.</p></div>
       </div>
     </div>
   </section>
@@ -320,64 +350,97 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   <section id="lp-steps" class="lp-sec">
     <div class="text-center"><span class="pill">Cách sử dụng</span></div>
     <h2 class="lp-h2">Bắt đầu chỉ với 3 bước</h2>
-    <p class="lp-sub">Xác thực tài khoản qua Gmail để kích hoạt ngay 1 lượt thẩm định miễn phí mỗi ngày.</p>
+    <p class="lp-sub">Không cần tạo tài khoản hay nhớ mật khẩu — dùng ngay Free hoặc nhập License để mở khóa đầy đủ.</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">01.</div><h3 class="font-semibold text-xl t-ink">Đăng ký & Xác thực</h3><p class="text-sm t-mut">Đăng nhập bằng Google hoặc tạo tài khoản email. Mở Gmail bấm nút xác thực gửi từ tên miền Wiky.</p></div>
+      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">01.</div><h3 class="font-semibold text-xl t-ink">Chọn gói & Lấy License</h3><p class="text-sm t-mut">Gửi mã thiết bị <strong>HWID</strong> qua Zalo để nhận khóa License riêng. Hoặc dùng ngay gói Free (nhận xét trên web).</p></div>
       <div class="glass-card p-6 space-y-2" style="background:var(--pri);color:var(--on);border-color:transparent"><div class="text-2xl font-bold opacity-60">02.</div><h3 class="font-semibold text-xl">Tải lên giáo án (.docx)</h3><p class="text-sm opacity-75">Tải giáo án chính và tệp tham khảo (tùy chọn). Bấm Bắt đầu thẩm định để AI chạy đồng thời 4 bước.</p></div>
-      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">03.</div><h3 class="font-semibold text-xl t-ink">Tải báo cáo Word</h3><p class="text-sm t-mut">Nhận File Báo cáo Nhận xét chuẩn thể thức. Nâng cấp Plus/Pro để tải thêm File Giáo án đã Note màu.</p></div>
+      <div class="glass-card p-6 space-y-2"><div class="text-2xl font-bold t-mut">03.</div><h3 class="font-semibold text-xl t-ink">Xuất File theo gói</h3><p class="text-sm t-mut">Free xem nhận xét trên web · Plus xuất File 1+2 · Pro xuất File 1+3 · Ultra xuất đủ 3 file kèm hỗ trợ thiết lập.</p></div>
     </div>
   </section>
 
-  <!-- BẢNG GIÁ -->
+  <!-- BẢNG GIÁ (4 GÓI LICENSE) -->
   <section id="lp-pricing" class="lp-sec">
-    <div class="text-center"><span class="pill">Gói thành viên</span></div>
+    <div class="text-center"><span class="pill">4 Gói License</span></div>
     <h2 class="lp-h2">Chọn gói phù hợp với bạn</h2>
-    <p class="lp-sub"><strong>Free</strong> reset lúc 00:00 hằng ngày · <strong>Plus / Pro</strong> reset mỗi 7 ngày (không cộng dồn). <strong>Lượt mua thêm</strong> (5.000đ/lượt) không mất khi reset.</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto">
+    <p class="lp-sub">Không cần đăng nhập tài khoản · Mua khóa License qua <strong>Zalo</strong> bằng mã <strong>HWID</strong> · <strong>Lượt mua thêm</strong> (5.000đ/lượt) tự động cập nhật và không mất khi reset.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch max-w-6xl mx-auto">
       <!-- FREE -->
       <div class="glass-card plan-card">
-        <div class="flex items-center justify-between"><b class="text-base t-ink">Free</b><span class="pill">Miễn phí</span></div>
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Free</b><span class="pill">Dùng thử</span></div>
         <div class="plan-list-price"><span class="t-mut">Giá niêm yết: 0đ</span></div>
-        <div class="plan-price t-ink">0đ<small> /tháng</small></div>
-        <p class="text-xs t-mut mb-5">Cần xác thực tài khoản qua Gmail để kích hoạt</p>
+        <div class="plan-price t-ink">0đ<small> /ngày</small></div>
+        <p class="text-xs t-mut mb-5">Trải nghiệm ngay, không cần nhập Key</p>
         <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">1 lượt / ngày</strong> · Reset 00:00 (giờ VN)</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong class="t-ink">10/ngày</strong></span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong class="t-ink">File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
-          <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-500"></i><span>File 2: Note màu & File 3: Đã sửa lỗi (Khóa)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">1 lượt / ngày</strong> · Reset 00:00</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Trả về <strong class="t-ink">nhận xét hiển thị trên web</strong></span></li>
+          <li class="flex items-center gap-2 opacity-60"><i data-lucide="x" class="w-4 h-4 shrink-0 text-rose-500"></i><span>Không xuất File 1 (.docx)</span></li>
+          <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-500"></i><span>Khóa File 2 &amp; File 3 (Skill AI)</span></li>
         </ul>
-        <button onclick="openAuthModal('register')" class="btn-soft w-full">Nhận Free 1 lượt/ngày</button>
+        <button onclick="enterWorkspaceOrAuth()" class="btn-soft w-full">Dùng Free ngay</button>
       </div>
 
       <!-- PLUS -->
       <div class="glass-card plan-card pop">
-        <div class="flex items-center justify-between"><b class="text-base t-ink">Plus</b><span class="pill badge-pri">Đề xuất</span></div>
-        <div class="plan-list-price"><s>99.000đ</s><span class="disc-pill">-40%</span></div>
-        <div class="plan-price t-ink">59.000đ<small> /tháng</small></div>
-        <p class="text-xs t-soft mb-5">Dành cho giáo viên sử dụng thường xuyên</p>
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Plus</b><span class="pill badge-pri">Phổ biến</span></div>
+        <div class="plan-list-price"><s>99.000đ</s><span class="disc-pill">-30%</span></div>
+        <div class="plan-price t-ink">69.000đ<small> /tháng</small></div>
+        <p class="text-xs t-soft mb-5">Kèm File 1 + File 2 (Skill AI)</p>
         <ul class="space-y-2.5 text-sm t-ink flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong>20 lượt / 7 ngày</strong> · Reset mỗi 7 ngày</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong>10/ngày</strong></span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong>File 1: Báo cáo Nhận xét (.docx)</strong></span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong>File 2: Giáo án đã Note màu</strong></span></li>
-          <li class="flex items-center gap-2 opacity-65"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-purple-400"></i><span>File 3: Bản đã sửa sẵn lỗi (Chỉ gói Pro)</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong>20 lượt / 7 ngày</strong> · Reset 7 ngày</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Trả về <strong>nhận xét trên web</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong>File 1: Báo cáo nhận xét</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong>File 2: File Skill cho AI</strong></span></li>
+          <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-purple-400"></i><span>File 3: File Skill AI (Pro / Ultra)</span></li>
         </ul>
-        <button onclick="openUpgradeModal('PLUS')" class="btn w-full">Nâng cấp Plus · 59k</button>
+        <button onclick="openUpgradeModal('PLUS')" class="btn w-full"><i data-lucide="message-circle" class="w-4 h-4"></i>Mua Plus · 69k</button>
       </div>
 
       <!-- PRO -->
       <div class="glass-card plan-card">
-        <div class="flex items-center justify-between"><b class="text-base t-ink">Pro</b><span class="pill pro">Tổ trưởng</span></div>
-        <div class="plan-list-price"><s>199.000đ</s><span class="disc-pill">-40%</span></div>
-        <div class="plan-price t-ink">119.000đ<small> /tháng</small></div>
-        <p class="text-xs t-mut mb-5">Cho Tổ chuyên môn & trường Mầm non</p>
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Pro</b><span class="pill pro">Tối ưu sửa</span></div>
+        <div class="plan-list-price"><s>119.000đ</s><span class="disc-pill">-34%</span></div>
+        <div class="plan-price t-ink">79.000đ<small> /tháng</small></div>
+        <p class="text-xs t-mut mb-5">Kèm File 1 + File 3 (Skill AI)</p>
         <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">60 lượt / 7 ngày</strong> · Reset mỗi 7 ngày</span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Không cộng dồn · Mua lẻ tối đa <strong class="t-ink">10/ngày</strong></span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 1 + File 2 Note màu</strong></span></li>
-          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Mở khóa <strong class="t-ink">File 3: Bản .docx đã sửa sẵn lỗi</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">25 lượt / 7 ngày</strong> · Reset 7 ngày</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Trả về <strong class="t-ink">nhận xét trên web</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong class="t-ink">File 1: Báo cáo nhận xét</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Xuất <strong class="t-ink">File 3: File Skill cho AI</strong></span></li>
+          <li class="flex items-center gap-2 opacity-60"><i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-500"></i><span>File 2: File Skill AI (Plus / Ultra)</span></li>
         </ul>
-        <button onclick="openUpgradeModal('PRO')" class="btn-soft w-full">Nâng cấp Pro · 119k</button>
+        <button onclick="openUpgradeModal('PRO')" class="btn-soft w-full"><i data-lucide="message-circle" class="w-4 h-4"></i>Mua Pro · 79k</button>
+      </div>
+
+      <!-- ULTRA -->
+      <div class="glass-card plan-card ultra-card">
+        <div class="flex items-center justify-between"><b class="text-base t-ink">Ultra</b><span class="pill ultra">Toàn diện</span></div>
+        <div class="plan-list-price"><s>249.000đ</s><span class="disc-pill">-40%</span></div>
+        <div class="plan-price t-ink">149.000đ<small> /tháng</small></div>
+        <p class="text-xs t-mut mb-5">Đủ 3 File Skill + Hỗ trợ thiết lập</p>
+        <ul class="space-y-2.5 text-sm t-soft flex-1 mb-6">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span><strong class="t-ink">60 lượt / 7 ngày</strong> · Reset 7 ngày</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Trả về <strong class="t-ink">nhận xét + File 1 (.docx)</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 shrink-0" style="color:var(--green)"></i><span>Đầy đủ <strong class="t-ink">File 2 + File 3 (Skill AI)</strong></span></li>
+          <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-amber-500"></i><span><strong class="t-ink">Kèm hỗ trợ thiết lập 1-1 qua Zalo</strong></span></li>
+        </ul>
+        <button onclick="openUpgradeModal('ULTRA')" class="btn w-full" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff"><i data-lucide="crown" class="w-4 h-4"></i>Mua Ultra · 149k</button>
+      </div>
+    </div>
+    <div class="glass-card max-w-4xl mx-auto mt-7 p-5 sm:p-6 text-center space-y-3">
+      <div class="text-xs font-semibold uppercase tracking-wider t-mut">Giá rõ ràng, không ràng buộc</div>
+      <p class="text-sm t-ink font-medium">Giá niêm yết bằng <strong>VNĐ</strong> đã bao gồm thuế/phí theo quy định hiện hành, không phí phát sinh ẩn.</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs t-soft pt-1">
+        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5" style="color:var(--green)"></i>Không cần đăng ký tài khoản hay mật khẩu</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5" style="color:var(--green)"></i>Lượt lẻ (5.000đ/lượt) bảo lưu, không mất khi reset</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5" style="color:var(--green)"></i>Gói Ultra kèm hỗ trợ thiết lập 1-1 qua Zalo</span>
+      </div>
+      <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+        <button type="button" onclick="openLicenseModal()" class="btn-soft !h-10 !px-5 text-xs sm:text-sm">
+          <i data-lucide="key-round" class="w-4 h-4"></i>Đã có khóa License? Bấm vào đây để kích hoạt
+        </button>
+        <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-10 !px-5 text-xs sm:text-sm" style="background:#0068ff;color:#fff">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>Liên hệ Zalo tư vấn &amp; mua gói
+        </button>
       </div>
     </div>
   </section>
@@ -406,16 +469,53 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
   <section class="lp-sec !pb-8">
     <div class="lp-cta">
       <h2 class="lp-h2">Sẵn sàng duyệt giáo án nhanh gấp 5 lần?</h2>
-      <p class="t-mut mt-3 mb-7 max-w-xl mx-auto">Đăng ký miễn phí hôm nay, xác thực qua Gmail và trải nghiệm ngay toàn bộ 4 bước thẩm định chuyên sâu.</p>
+      <p class="t-mut mt-3 mb-7 max-w-xl mx-auto">Bắt đầu dùng thử miễn phí ngay mà không cần tạo tài khoản, hoặc nhập khóa License để mở khóa đầy đủ các tệp báo cáo &amp; Skill AI.</p>
       <div class="flex flex-wrap justify-center gap-3">
-        <button onclick="openAuthModal('register')" class="btn !h-12 !px-7">Tạo tài khoản miễn phí</button>
-        <button onclick="enterWorkspaceOrAuth()" class="btn-soft !h-12 !px-6">Mở không gian thẩm định</button>
+        <button onclick="enterWorkspaceOrAuth()" class="btn !h-12 !px-7">Bắt đầu dùng Free ngay</button>
+        <button onclick="openLicenseModal()" class="btn-soft !h-12 !px-6"><i data-lucide="key-round" class="w-4 h-4"></i>Kích hoạt khóa License</button>
       </div>
     </div>
   </section>
 
-  <footer class="max-w-5xl mx-auto px-5 pt-8 pb-4 text-center text-xs t-mut" style="border-top:1px solid var(--line)">
-    &copy; <span id="lp-year">2026</span> <strong class="t-ink">AI Duyệt Giáo Án</strong> · Hệ sinh thái <a href="https://wiky.io.vn" target="_blank" class="t-ink font-semibold hover:underline">Wiky Spaces</a>
+  <!-- CHÂN TRANG CHUẨN PHÁP LÝ (THAM KHẢO IMGSTUDIO.SITE · LUẬT TMĐT 122/2025 & NĐ 248/2026) -->
+  <footer class="max-w-6xl mx-auto px-5 pt-8 pb-8 text-center text-xs t-mut space-y-3.5" style="border-top:1px solid var(--line)">
+    <!-- Hàng 1: Điều hướng nhanh -->
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12.5px]">
+      <a href="#lp-steps" class="hover:text-[var(--ink)] transition">Hướng dẫn bắt đầu</a>
+      <span class="opacity-40">·</span>
+      <a href="#lp-pricing" class="hover:text-[var(--ink)] transition">Bảng giá</a>
+      <span class="opacity-40">·</span>
+      <button type="button" onclick="openLicenseModal()" class="hover:text-[var(--ink)] transition">Kích hoạt License</button>
+      <span class="opacity-40">·</span>
+      <button type="button" onclick="openPolicyModal('terms')" class="hover:text-[var(--ink)] transition">Điều khoản dịch vụ</button>
+      <span class="opacity-40">·</span>
+      <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[var(--ink)] transition">Chính sách bảo mật</button>
+      <span class="opacity-40">·</span>
+      <a id="ft-zalo-link" href="https://zalo.me/0123456789" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] font-semibold transition">Liên hệ admin: Zalo</a>
+    </div>
+
+    <!-- Hàng 2: 8 Chính sách & Điều khoản giao dịch bắt buộc -->
+    <div class="pt-3 space-y-2" style="border-top:1px solid var(--line)">
+      <div class="text-[11px] font-semibold uppercase tracking-wider t-soft">Chính sách &amp; Điều khoản giao dịch:</div>
+      <div class="legal-footer-links !mb-0">
+        <button type="button" onclick="openPolicyModal('terms')">Điều khoản dịch vụ</button>
+        <button type="button" onclick="openPolicyModal('privacy')">Chính sách bảo mật</button>
+        <button type="button" onclick="openPolicyModal('pricing')">Chính sách về giá</button>
+        <button type="button" onclick="openPolicyModal('payment')">Chính sách thanh toán</button>
+        <button type="button" onclick="openPolicyModal('conditions')">Điều kiện cung cấp dịch vụ</button>
+        <button type="button" onclick="openPolicyModal('delivery_refund')">Cung cấp dịch vụ số, chấm dứt &amp; hoàn tiền</button>
+        <button type="button" onclick="openPolicyModal('complaint')">Quy trình giải quyết khiếu nại</button>
+        <button type="button" onclick="openPolicyModal('rights')">Quyền và nghĩa vụ các bên</button>
+      </div>
+    </div>
+
+    <!-- Hàng 3: Thông tin chủ quản nền tảng (lấy từ LEGAL_CONFIG) -->
+    <div id="lp-legal-info" class="text-[11.5px] leading-relaxed t-mut space-y-1 pt-2 max-w-4xl mx-auto"></div>
+
+    <!-- Hàng 4: Huy hiệu Bộ Công Thương -->
+    <div id="lp-bct-badge" class="pt-1"></div>
+
+    <div class="pt-1 text-[11px] opacity-80">&copy; <span id="lp-year">2026</span> <strong class="t-ink">AI Duyệt Giáo Án</strong> · Hệ sinh thái <a href="https://wiky.io.vn" target="_blank" rel="noopener noreferrer" class="t-ink font-semibold hover:underline">Wiky Spaces</a></div>
   </footer>
 </div>
 
@@ -502,14 +602,24 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
           <p class="text-sm t-mut">Toàn diện 4 bước · Chuẩn khung Chương trình GDMN</p>
         </div>
         <div id="workspace-content"></div>
-        <footer class="pt-4 pb-2 text-center text-xs t-mut">&copy; <span id="current-year">2026</span> <strong>Duyệt Giáo Án</strong> · <a href="https://wiky.io.vn" target="_blank" class="t-ink font-semibold hover:underline">Wiky</a></footer>
+        <footer class="pt-4 pb-2 text-center text-xs t-mut space-y-1.5">
+          <div class="legal-footer-links !mb-0">
+            <button type="button" onclick="openPolicyModal('terms')">Điều khoản</button>
+            <button type="button" onclick="openPolicyModal('privacy')">Bảo mật</button>
+            <button type="button" onclick="openPolicyModal('pricing')">Giá</button>
+            <button type="button" onclick="openPolicyModal('payment')">Thanh toán</button>
+            <button type="button" onclick="openPolicyModal('delivery_refund')">Hoàn tiền</button>
+            <button type="button" onclick="openPolicyModal('complaint')">Khiếu nại</button>
+          </div>
+          <div>&copy; <span id="current-year">2026</span> <strong>Duyệt Giáo Án</strong> · <a href="https://wiky.io.vn" target="_blank" class="t-ink font-semibold hover:underline">Wiky</a></div>
+        </footer>
       </div>
     </main>
   </div>
 </div>
 
 <!-- ==================================================================
-     MODAL ĐĂNG NHẬP / ĐĂNG KÝ / XÁC THỰC (PHONG CÁCH MOON & STARS)
+     MODAL KÍCH HOẠT LICENSE KEY & MÃ THIẾT BỊ HWID
      ================================================================== -->
 <div class="lgo" id="auth-modal" role="dialog" aria-modal="true">
   <div class="lgm">
@@ -517,98 +627,35 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
     <section class="lgi">
       <canvas class="lgcv" id="lgcv"></canvas>
       <canvas class="lgmoon" id="lgmn"></canvas>
-      <div class="text-[11px] uppercase tracking-[.16em] text-zinc-400">WIKY SPACES · GIÁO DỤC MẦM NON</div>
-      <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-3 mb-2 text-white">AI Duyệt Giáo Án</h3>
-      <p class="text-sm text-zinc-400 max-w-xs">Xác thực tài khoản qua Gmail để nhận ngay 1 lượt thẩm định miễn phí mỗi ngày (đầy đủ 4 bước).</p>
+      <div class="text-[11px] uppercase tracking-[.16em] text-zinc-400">WIKY SPACES · LICENSE & HWID</div>
+      <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight mt-3 mb-2 text-white">Kích hoạt tiện ích</h3>
+      <p class="text-sm text-zinc-400 max-w-xs">Không cần tạo tài khoản hay mật khẩu. Gửi mã HWID qua Zalo để nhận License Key và nhập tại đây.</p>
     </section>
 
     <div class="lgc space-y-4">
-      <!-- Tabs -->
-      <div id="auth-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-full glass-inset">
-        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="tab-btn active !h-9 text-xs sm:text-sm">Đăng nhập</button>
-        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="tab-btn !h-9 text-xs sm:text-sm">Tạo tài khoản</button>
+      <div class="space-y-1.5">
+        <label class="block text-xs font-semibold t-soft">Mã thiết bị (HWID) của bạn</label>
+        <div class="glass-inset p-3 rounded-2xl flex items-center justify-between gap-2">
+          <code id="lic-modal-hwid" class="font-mono font-bold text-sm t-ink tracking-wider select-all">HWID-....</code>
+          <button type="button" onclick="copyHwid()" class="btn-soft !h-8 !px-3 text-xs shrink-0"><i data-lucide="copy" class="w-3.5 h-3.5"></i>Sao chép</button>
+        </div>
+        <p class="text-[11px] t-mut">Gửi mã HWID này cho Admin qua Zalo khi mua gói hoặc cộng thêm lượt lẻ.</p>
       </div>
 
-      <!-- Form Login / Register -->
-      <form id="auth-form" class="space-y-3" autocomplete="off">
-        <div id="auth-name-wrap" class="hidden">
-          <label class="block text-xs font-semibold t-soft mb-1">Họ và tên giáo viên</label>
-          <input id="auth-name" type="text" class="field w-full px-3.5 rounded-xl" placeholder="VD: Nguyễn Thị Lan">
-        </div>
+      <form id="license-activate-form" class="space-y-3" autocomplete="off">
         <div>
-          <label class="block text-xs font-semibold t-soft mb-1">Email (khuyên dùng Gmail)</label>
-          <input id="auth-email" type="email" class="field w-full px-3.5 rounded-xl" placeholder="giaovien@gmail.com" required>
+          <label class="block text-xs font-semibold t-soft mb-1">Nhập khóa License</label>
+          <input id="lic-key-input" type="text" class="field w-full px-3.5 rounded-xl lic-key-input" placeholder="VD: PLUS-AB123-2412" required>
+          <div class="text-[11px] t-mut mt-1">Định dạng khóa: <code class="font-mono">[GÓI]-[2 CHỮ 3 SỐ]-[DDMM]</code></div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold t-soft mb-1">Mật khẩu</label>
-          <div class="relative">
-            <input id="auth-pass" type="password" class="field w-full px-3.5 pr-11 rounded-xl" placeholder="Tối thiểu 6 ký tự" required>
-            <button type="button" onclick="togglePassVis('auth-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 t-mut hover:text-[var(--ink)]"><i data-lucide="eye" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-        <div id="auth-pass2-wrap" class="hidden">
-          <label class="block text-xs font-semibold t-soft mb-1">Nhập lại mật khẩu</label>
-          <input id="auth-pass2" type="password" class="field w-full px-3.5 rounded-xl" placeholder="Xác nhận mật khẩu">
-        </div>
-
-        <div id="auth-forgot-link-wrap" class="flex justify-end -mt-1">
-          <button type="button" onclick="openForgotPanel()" class="text-xs font-medium t-mut hover:text-[var(--ink)] underline underline-offset-2">Quên mật khẩu?</button>
-        </div>
-        <div id="auth-error" class="text-xs min-h-[16px]" style="color:var(--red)"></div>
-        <button type="submit" id="auth-submit-btn" class="btn w-full">Đăng nhập</button>
-
-        <p class="text-[11px] t-mut leading-relaxed pt-1">
-          <i data-lucide="shield" class="w-3 h-3 inline mr-1"></i>Hệ thống giới hạn số tài khoản miễn phí trên mỗi địa chỉ IP để tránh spam.
-        </p>
+        <div id="lic-activate-err" class="text-xs min-h-[16px]" style="color:var(--red)"></div>
+        <div id="lic-activate-ok" class="hidden glass-inset p-2.5 rounded-xl text-xs" style="color:#16a34a"></div>
+        <button type="submit" id="lic-activate-btn" class="btn w-full"><i data-lucide="key-round" class="w-4 h-4"></i>Kích hoạt License ngay</button>
       </form>
 
-      <!-- Trạng thái chờ xác thực email (Mã OTP 4 số hoặc Link Gmail - hết hạn sau 5 phút) -->
-      <div id="auth-verify-panel" class="hidden space-y-3.5 text-center py-1">
-        <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ibox"><i data-lucide="mail-check" class="w-6 h-6"></i></div>
-        <div class="space-y-1">
-          <h4 class="text-lg font-bold t-ink">Xác thực tài khoản</h4>
-          <p class="text-xs t-soft leading-relaxed">
-            Đã gửi mã OTP 4 số & link xác nhận từ <strong class="t-ink" id="verify-sender-label">Gmail hệ thống</strong> đến <strong class="t-ink" id="verify-email-target"></strong>.
-          </p>
-          <p class="text-[11.5px] t-mut">Nhập mã 4 số bên dưới hoặc bấm <strong>Xác nhận tài khoản</strong> trong Gmail.</p>
-        </div>
-
-        <div class="space-y-2">
-          <input id="verify-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="one-time-code" class="field w-full text-center font-mono font-bold text-2xl tracking-[0.55em] !h-13 rounded-2xl" style="padding-left:0.55em">
-          <div class="flex items-center justify-between text-[11.5px] px-1">
-            <span id="verify-otp-err" style="color:var(--red)"></span>
-            <span class="t-mut shrink-0">Hết hạn sau: <b id="verify-otp-timer" class="font-mono t-ink">05:00</b></span>
-          </div>
-          <button type="button" id="btn-verify-otp" onclick="submitOtpVerify()" class="btn w-full"><i data-lucide="shield-check"></i>Xác nhận mã OTP</button>
-        </div>
-
-        <div class="space-y-1.5 pt-1">
-          <button type="button" onclick="resendVerifyEmail()" class="btn-soft w-full !h-9 text-xs"><i data-lucide="refresh-cw"></i>Gửi lại mã & link xác thực</button>
-          <button type="button" id="btn-demo-verify" onclick="simulateDemoVerify()" class="hidden btn-soft w-full !h-9 text-xs"><i data-lucide="external-link"></i>[Xem thử] Mô phỏng bấm link Gmail</button>
-          <button type="button" onclick="switchAuthTab('login')" class="btn-ghost w-full !h-8 text-xs">Quay lại đăng nhập</button>
-        </div>
-      </div>
-
-      <!-- Trạng thái Quên mật khẩu (gửi email tự động tới Admin) -->
-      <div id="auth-forgot-panel" class="hidden space-y-3.5 py-1">
-        <div class="text-center space-y-1">
-          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center ibox"><i data-lucide="key-round" class="w-6 h-6"></i></div>
-          <h4 class="text-lg font-bold t-ink">Quên mật khẩu?</h4>
-          <p class="text-xs t-soft leading-relaxed">Nhập email đã đăng ký để gửi yêu cầu tự động đến quản trị viên. Admin sẽ kiểm tra tài khoản trên Google Sheet và cấp lại mật khẩu cho bạn.</p>
-        </div>
-        <div class="space-y-2.5">
-          <div>
-            <label class="block text-xs font-semibold t-soft mb-1">Email tài khoản</label>
-            <input id="forgot-email" type="email" class="field w-full px-3.5 rounded-xl" placeholder="giaovien@gmail.com">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold t-soft mb-1">Lời nhắn kèm theo <span class="font-normal t-mut">(không bắt buộc)</span></label>
-            <textarea id="forgot-note" rows="2" class="field w-full px-3.5 py-2 rounded-xl resize-none text-xs" placeholder="VD: Em quên mật khẩu tài khoản lớp Mầm 1, SĐT/Zalo..."></textarea>
-          </div>
-          <div id="forgot-status" class="hidden glass-inset p-2.5 rounded-xl text-xs"></div>
-          <button type="button" id="btn-forgot-send" onclick="submitForgotPassword()" class="btn w-full"><i data-lucide="send"></i>Gửi yêu cầu cho Admin</button>
-          <button type="button" onclick="switchAuthTab('login')" class="btn-ghost w-full !h-8 text-xs">← Quay lại đăng nhập</button>
-        </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeAuthModal();openUpgradeModal('PLUS')" class="btn-soft !h-10 text-xs"><i data-lucide="message-circle" class="w-4 h-4"></i>Mua License Zalo</button>
+        <button type="button" onclick="closeAuthModal();enterWorkspaceOrAuth()" class="btn-ghost !h-10 text-xs">Dùng bản Free →</button>
       </div>
     </div>
   </div>
@@ -634,17 +681,20 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
       <div class="flex items-center justify-between"><span class="t-mut">Gói hiện tại</span><span id="acc-plan-badge" class="pill">FREE</span></div>
       <div class="flex items-center justify-between"><span class="t-mut">Lượt theo gói</span><span id="acc-quota-val" class="font-bold t-ink">1 / 1 lượt</span></div>
       <div id="acc-extra-row" class="hidden flex items-center justify-between"><span class="t-mut">Lượt mua thêm (bảo lưu)</span><span id="acc-extra-val" class="font-bold" style="color:#16a34a">0 / 0 lượt</span></div>
-      <div class="flex items-center justify-between"><span class="t-mut">File 2 (Note màu)</span><span id="acc-note-status" class="text-xs font-semibold"></span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">HWID thiết bị</span><button type="button" onclick="copyHwid()" class="hwid-chip" id="acc-hwid-chip">HWID</button></div>
+      <div class="flex items-center justify-between"><span class="t-mut">Quyền xuất file</span><span id="acc-note-status" class="text-xs font-semibold"></span></div>
+      <div class="flex items-center justify-between"><span class="t-mut">Hạn License</span><span id="acc-exp-val" class="text-xs font-semibold t-ink">Không giới hạn</span></div>
       <div class="flex items-center justify-between"><span class="t-mut" id="acc-reset-label">Reset lượt gói</span><span id="acc-reset-countdown" class="font-mono text-xs font-semibold t-ink">--:--:--</span></div>
     </div>
 
     <!-- Đổi gói nhanh khi ở chế độ demo -->
     <div id="demo-plan-switcher" class="hidden glass-inset p-3 rounded-2xl space-y-2">
       <div class="text-[11px] font-semibold t-mut uppercase tracking-wider">Chế độ xem thử · Chuyển gói để test UI</div>
-      <div class="grid grid-cols-3 gap-1.5">
-        <button onclick="setDemoPlan('FREE')" class="chip !h-8 text-xs">Free (1)</button>
-        <button onclick="setDemoPlan('PLUS')" class="chip !h-8 text-xs">Plus (20/7n)</button>
-        <button onclick="setDemoPlan('PRO')" class="chip !h-8 text-xs">Pro (60/7n)</button>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button onclick="setDemoPlan('FREE')" class="chip !h-8 text-[11px]">Free</button>
+        <button onclick="setDemoPlan('PLUS')" class="chip !h-8 text-[11px]">Plus</button>
+        <button onclick="setDemoPlan('PRO')" class="chip !h-8 text-[11px]">Pro</button>
+        <button onclick="setDemoPlan('ULTRA')" class="chip !h-8 text-[11px]">Ultra</button>
       </div>
     </div>
 
@@ -667,245 +717,127 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
     <div class="grid grid-cols-3 gap-2">
       <button onclick="closeAccountModal();openBuyQuotaModal()" class="btn-soft text-xs !px-2"><i data-lucide="plus-circle"></i>Mua lượt</button>
       <button onclick="closeAccountModal();openUpgradeModal('PLUS')" class="btn text-xs !px-2"><i data-lucide="crown"></i>Nâng cấp</button>
-      <button onclick="logoutUser()" class="btn-soft text-xs !px-2"><i data-lucide="log-out"></i>Thoát</button>
+      <button onclick="closeAccountModal();openLicenseModal()" class="btn-soft text-xs !px-2"><i data-lucide="key-round"></i>Đổi Key</button>
     </div>
   </div>
 </div>
 
 <!-- ==================================================================
-     MODAL NÂNG CẤP PLUS (49K) / PRO (99K) - 2 CỘT QR KIỂU KTX
+     MODAL MUA LICENSE QUA ZALO (4 GÓI: FREE / PLUS / PRO / ULTRA)
      ================================================================== -->
 <div id="upgrade-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-3 md:p-6">
-  <div class="wk-m">
-    <button type="button" class="wk-x" onclick="closeUpgradeModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
-    <div class="wk-l">
-      <div class="flex items-center gap-3 pr-8">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="crown" class="w-5 h-5"></i></div>
-        <div>
-          <h3 class="font-bold text-lg t-ink leading-tight">Nâng cấp tài khoản</h3>
-          <p class="text-xs t-mut">Mở khóa File 2 Note màu &amp; tăng lượt duyệt/ngày</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3 text-left transition">
-          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Plus</b><span class="disc-pill">-40%</span></div>
-          <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">59.000đ</b><s class="text-[11px] t-mut">99.000đ</s></div>
-          <div class="text-[11px] t-soft">20 lượt/7 ngày · File 1 + 2</div>
-        </button>
-        <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3 text-left transition">
-          <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Pro</b><span class="disc-pill">-40%</span></div>
-          <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">119.000đ</b><s class="text-[11px] t-mut">199.000đ</s></div>
-          <div class="text-[11px] t-soft">60 lượt/7 ngày · Đủ 3 file</div>
-        </button>
-      </div>
-
-      <div class="wk-total">
-        <div>
-          <small id="upg-plan-label">Plus · 20 lượt/7 ngày · 30 ngày</small>
-          <div class="flex items-baseline gap-2">
-            <b id="upg-amount-label">59.000đ</b>
-            <s id="upg-list-price-label" style="font-size:13px;opacity:.55">99.000đ</s>
-            <span id="upg-discount-label" class="disc-pill">-40%</span>
-          </div>
-        </div>
-        <button type="button" class="wk-total-cp" id="upg-copy-amount" data-raw="59000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-      </div>
-
-      <div class="wk-cp-list">
-        <div class="wk-cp">
-          <div><small><span id="upg-bank-label">Agribank</span> · Số tài khoản</small><p id="upg-stk-label" class="font-mono">7105205478044</p></div>
-          <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-        <div class="wk-cp">
-          <div class="min-w-0"><small>Nội dung chuyển khoản</small><code id="upg-memo">KHACH PLUS 2212</code></div>
-          <button type="button" onclick="copyText($('upg-memo').textContent,'Đã sao chép nội dung CK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-      </div>
-
-      <div class="wk-zalo-box">
-        <span>Duyệt thanh toán thủ công nên nếu quá <strong>30 phút</strong> chưa có Gmail phản hồi, bạn có thể inbox qua Zalo.</span>
-        <a id="upg-zalo-link" href="https://zalo.me/0123456789" target="_blank" rel="noopener noreferrer" class="wk-zalo-btn"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Mở Zalo</a>
-      </div>
-
-      <div id="upg-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
-
-      <div class="flex flex-wrap justify-end gap-2 pt-1">
-        <button type="button" onclick="closeUpgradeModal()" class="btn-ghost text-xs">Để sau</button>
-        <button type="button" onclick="submitUpgradeRequest()" id="upg-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send" class="w-4 h-4"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
+  <div class="glass-card glass-modal max-w-xl w-full p-5 sm:p-6 space-y-4 relative">
+    <button type="button" class="icon-btn !w-9 !h-9 absolute right-4 top-4" onclick="closeUpgradeModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div class="flex items-center gap-3 pr-10">
+      <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="crown" class="w-5 h-5"></i></div>
+      <div>
+        <h3 class="font-bold text-lg t-ink leading-tight">Liên hệ mua khóa License</h3>
+        <p class="text-xs t-mut">Gửi mã HWID &amp; gói muốn mua qua Zalo để nhận khóa kích hoạt ngay</p>
       </div>
     </div>
 
-    <div class="wk-r">
-      <p class="wk-ph"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét mã để thanh toán</p>
-      <div class="wk-qr" id="upg-qr-box">
-        <img id="upg-qr-img" src="" alt="Mã QR nâng cấp gói" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('ok');this.alt='Không tải được mã QR'">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <button type="button" id="upg-sel-PLUS" onclick="selectUpgradePlan('PLUS')" class="glass-tile p-3 text-left transition">
+        <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Plus</b><span class="disc-pill">-30%</span></div>
+        <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">69.000đ</b><s class="text-[11px] t-mut">99k</s></div>
+        <div class="text-[11px] t-soft">20 lượt/7n · File 1 + 2</div>
+      </button>
+      <button type="button" id="upg-sel-PRO" onclick="selectUpgradePlan('PRO')" class="glass-tile p-3 text-left transition">
+        <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Pro</b><span class="disc-pill">-34%</span></div>
+        <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">79.000đ</b><s class="text-[11px] t-mut">119k</s></div>
+        <div class="text-[11px] t-soft">25 lượt/7n · File 1 + 3</div>
+      </button>
+      <button type="button" id="upg-sel-ULTRA" onclick="selectUpgradePlan('ULTRA')" class="glass-tile p-3 text-left transition">
+        <div class="flex items-center justify-between mb-1"><b class="t-ink text-sm">Ultra</b><span class="disc-pill">-40%</span></div>
+        <div class="flex items-baseline gap-1.5 mb-0.5"><b class="text-sm t-ink">149.000đ</b><s class="text-[11px] t-mut">249k</s></div>
+        <div class="text-[11px] t-soft">60 lượt/7n · Đủ 3 + HT</div>
+      </button>
+    </div>
+
+    <div class="wk-total">
+      <div>
+        <small id="upg-plan-label">Plus · 20 lượt/7 ngày · File 1 + File 2 (Skill AI)</small>
+        <div class="flex items-baseline gap-2">
+          <b id="upg-amount-label">69.000đ</b>
+          <s id="upg-list-price-label" style="font-size:13px;opacity:.55">99.000đ</s>
+          <span id="upg-discount-label" class="disc-pill">-30%</span>
+        </div>
       </div>
-      <button type="button" onclick="downloadPaymentQR('upg')" class="wk-btn"><i data-lucide="download" class="w-4 h-4"></i> Lưu ảnh mã QR</button>
-      <p class="wk-hint">Số tiền và nội dung đã được điền sẵn trong mã</p>
+      <span class="hwid-chip" onclick="copyHwid()" title="Bấm để sao chép HWID"><i data-lucide="cpu" class="w-3 h-3"></i><span id="upg-hwid-val">HWID</span></span>
+    </div>
+
+    <div class="glass-inset p-3.5 rounded-2xl space-y-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-semibold t-ink">Nội dung nhắn Zalo (tự điền sẵn HWID)</span>
+        <button type="button" onclick="copyZaloOrderMsg('upg')" class="font-semibold t-ink underline text-[11px]">Sao chép tin nhắn</button>
+      </div>
+      <pre id="upg-zalo-msg" class="text-[11.5px] t-soft whitespace-pre-wrap font-mono leading-relaxed m-0"></pre>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+      <button type="button" onclick="openZaloWithMsg('upg')" class="btn w-full" style="background:#0068ff;color:#fff"><i data-lucide="message-circle" class="w-4 h-4"></i>Sao chép &amp; Mở Zalo mua ngay</button>
+      <button type="button" onclick="closeUpgradeModal();openLicenseModal()" class="btn-soft w-full"><i data-lucide="key-round" class="w-4 h-4"></i>Tôi đã có Key — Nhập kích hoạt</button>
     </div>
   </div>
 </div>
 
 <!-- ==================================================================
-     MODAL MUA THÊM LƯỢT DUYỆT (TỐI ĐA 20 LƯỢT/NGÀY) - 2 CỘT QR KIỂU KTX
+     MODAL MUA THÊM LƯỢT LẺ QUA ZALO (CỘNG THẲNG VÀO HWID)
      ================================================================== -->
 <div id="buy-quota-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xl z-50 flex items-center justify-center hidden p-3 md:p-6">
-  <div class="wk-m">
-    <button type="button" class="wk-x" onclick="closeBuyQuotaModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
-    <div class="wk-l">
-      <div class="flex items-center gap-3 pr-8">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
+  <div class="glass-card glass-modal max-w-lg w-full p-5 sm:p-6 space-y-4 relative">
+    <button type="button" class="icon-btn !w-9 !h-9 absolute right-4 top-4" onclick="closeBuyQuotaModal()" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div class="flex items-center gap-3 pr-10">
+      <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox shrink-0"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
+      <div>
+        <h3 class="font-bold text-lg t-ink leading-tight">Mua thêm lượt lẻ</h3>
+        <p class="text-xs t-mut">Admin cộng theo mã <strong>HWID</strong> · Hệ thống <strong>tự cập nhật</strong> vào máy bạn</p>
+      </div>
+    </div>
+
+    <div class="glass-tile p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 class="font-bold text-lg t-ink leading-tight">Mua thêm lượt duyệt</h3>
-          <p class="text-xs t-mut"><strong>Không mất khi reset</strong> · Ưu tiên trừ lượt gói trước · Tối đa <strong id="bq-max-day-label">10</strong> lượt/ngày</p>
+          <div class="text-xs font-semibold t-ink">Số lượt muốn mua thêm</div>
+          <div class="text-[11px] t-mut">Đơn giá: <b id="bq-unit-price" class="t-ink">5.000đ</b>/lượt · Không mất khi reset</div>
+        </div>
+        <div class="bq-stepper">
+          <button type="button" onclick="stepBuyQuota(-1)" class="bq-step-btn" aria-label="Giảm 1 lượt">−</button>
+          <input type="number" id="bq-count-input" min="1" max="50" value="5" class="bq-num-input" oninput="setBuyQuotaCount(this.value)">
+          <button type="button" onclick="stepBuyQuota(1)" class="bq-step-btn" aria-label="Tăng 1 lượt">+</button>
         </div>
       </div>
-
-      <div class="glass-tile p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-semibold t-ink">Số lượt muốn mua thêm</div>
-            <div class="text-[11px] t-mut flex items-center flex-wrap gap-1">Đơn giá: <s id="bq-unit-list-price" class="t-mut">7.000đ</s> <b id="bq-unit-price" class="t-ink">5.000đ</b>/lượt <span class="disc-pill">-29%</span> · Hôm nay: <b id="bq-bought-today">0/10</b></div>
-          </div>
-          <div class="bq-stepper">
-            <button type="button" id="bq-dec" onclick="stepBuyQuota(-1)" class="bq-step-btn" aria-label="Giảm 1 lượt">−</button>
-            <input type="number" id="bq-count-input" min="1" max="10" value="3" class="bq-num-input" oninput="setBuyQuotaCount(this.value)">
-            <button type="button" id="bq-inc" onclick="stepBuyQuota(1)" class="bq-step-btn" aria-label="Tăng 1 lượt">+</button>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-1.5" id="bq-quick-chips">
-          <button type="button" onclick="setBuyQuotaCount(1)" class="chip !h-7 !px-3 text-xs" data-bq-chip="1">+1 lượt</button>
-          <button type="button" onclick="setBuyQuotaCount(2)" class="chip !h-7 !px-3 text-xs" data-bq-chip="2">+2 lượt</button>
-          <button type="button" onclick="setBuyQuotaCount(5)" class="chip !h-7 !px-3 text-xs" data-bq-chip="5">+5 lượt</button>
-          <button type="button" onclick="setBuyQuotaCount(10)" class="chip !h-7 !px-3 text-xs" data-bq-chip="10">+10 lượt</button>
-        </div>
-      </div>
-
-      <div class="wk-total">
-        <div>
-          <small id="bq-summary-label">Mua thêm +3 lượt duyệt (bảo lưu)</small>
-          <div class="flex items-baseline gap-2">
-            <b id="bq-amount-label">15.000đ</b>
-            <s id="bq-list-total-label" style="font-size:13px;opacity:.55">21.000đ</s>
-            <span class="disc-pill">-29%</span>
-          </div>
-        </div>
-        <button type="button" class="wk-total-cp" id="bq-copy-amount" data-raw="15000" onclick="copyText(this.getAttribute('data-raw'),'Đã sao chép số tiền!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-      </div>
-
-      <div class="wk-cp-list">
-        <div class="wk-cp">
-          <div><small><span id="bq-bank-label">Agribank</span> · Số tài khoản</small><p id="bq-stk-label" class="font-mono">7105205478044</p></div>
-          <button type="button" onclick="copyText(PAYMENT_CONFIG.accountNumber,'Đã sao chép STK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-        <div class="wk-cp">
-          <div class="min-w-0"><small>Nội dung chuyển khoản</small><code id="bq-memo">KHACH DUYET 2212</code></div>
-          <button type="button" onclick="copyText($('bq-memo').textContent,'Đã sao chép nội dung CK!')"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép</button>
-        </div>
-      </div>
-
-      <div class="wk-zalo-box">
-        <span>Duyệt thanh toán thủ công nên nếu quá <strong>30 phút</strong> chưa có Gmail phản hồi, bạn có thể inbox qua Zalo.</span>
-        <a id="bq-zalo-link" href="https://zalo.me/0123456789" target="_blank" rel="noopener noreferrer" class="wk-zalo-btn"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Mở Zalo</a>
-      </div>
-
-      <div id="bq-status" class="hidden glass-inset p-3 rounded-xl text-xs"></div>
-
-      <div class="flex flex-wrap justify-end gap-2 pt-1">
-        <button type="button" onclick="closeBuyQuotaModal()" class="btn-ghost text-xs">Để sau</button>
-        <button type="button" onclick="submitBuyQuotaRequest()" id="bq-submit-btn" class="btn text-xs sm:text-sm"><i data-lucide="send" class="w-4 h-4"></i>Tôi đã chuyển khoản — Gửi yêu cầu</button>
-      </div>
-    </div>
-
-    <div class="wk-r">
-      <p class="wk-ph"><i data-lucide="qr-code" class="w-4 h-4"></i> Quét mã để thanh toán</p>
-      <div class="wk-qr" id="bq-qr-box">
-        <img id="bq-qr-img" src="" alt="Mã QR mua thêm lượt duyệt" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('ok');this.alt='Không tải được mã QR'">
-      </div>
-      <button type="button" id="bq-dl-btn" onclick="downloadPaymentQR('bq')" class="wk-btn"><i data-lucide="download" class="w-4 h-4"></i> Lưu ảnh mã QR</button>
-      <p class="wk-hint">Admin sẽ nhận thông báo và duyệt thêm lượt sau khi xác nhận</p>
-    </div>
-  </div>
-</div>
-
-<!-- POPUP NHẬP API KEY MODAL (GIỮ NGUYÊN) -->
-<div id="api-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
-  <div class="glass-card glass-modal max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-    <div class="flex items-center justify-between pb-4 mb-4" style="border-bottom:1px solid var(--line)">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center ibox"><i data-lucide="key-round" class="w-5 h-5"></i></div>
-        <div><h3 class="text-base font-bold t-ink">Cấu Hình API Key</h3><p class="text-xs t-mut">Tự nhận diện Gemini · ChatGPT · Claude · DeepSeek · Groq · OpenRouter</p></div>
-      </div>
-      <button onclick="closeApiKeyModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button>
-    </div>
-    <div class="space-y-4 text-sm">
       <div class="flex flex-wrap gap-1.5">
-        <span class="pv-badge pv-gemini">AIza… / AQ.… Gemini</span><span class="pv-badge pv-openai">sk-… ChatGPT</span><span class="pv-badge pv-anthropic">sk-ant-… Claude</span><span class="pv-badge pv-deepseek">DeepSeek</span><span class="pv-badge pv-groq">gsk_… Groq</span><span class="pv-badge pv-openrouter">sk-or-… OpenRouter</span>
+        <button type="button" onclick="setBuyQuotaCount(2)" class="chip !h-7 !px-3 text-xs">+2 lượt</button>
+        <button type="button" onclick="setBuyQuotaCount(5)" class="chip !h-7 !px-3 text-xs">+5 lượt</button>
+        <button type="button" onclick="setBuyQuotaCount(10)" class="chip !h-7 !px-3 text-xs">+10 lượt</button>
+        <button type="button" onclick="setBuyQuotaCount(20)" class="chip !h-7 !px-3 text-xs">+20 lượt</button>
       </div>
-      <details class="glass-inset rounded-xl overflow-hidden group">
-        <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between text-xs font-bold t-ink select-none list-none">
-          <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-3.5 h-3.5"></i>Hướng dẫn chi tiết cách lấy Gemini API Key miễn phí</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 t-mut transition-transform group-open:rotate-180"></i>
-        </summary>
-        <div class="px-4 pb-3.5 pt-1 text-xs t-soft space-y-1.5 leading-relaxed" style="border-top:1px solid var(--line)">
-          <p><strong class="t-ink">Bước 1:</strong> Truy cập <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-semibold t-ink">Google AI Studio (aistudio.google.com/apikey)</a> và đăng nhập bằng Gmail cá nhân.</p>
-          <p><strong class="t-ink">Bước 2:</strong> Bấm nút <strong class="t-ink">Create API key</strong> (Tạo khóa API) → chọn project bất kỳ (hoặc tạo mới).</p>
-          <p><strong class="t-ink">Bước 3:</strong> Sao chép mã Key (bắt đầu bằng <code class="font-mono t-ink">AIza...</code> hoặc <code class="font-mono t-ink">AQ.Ab...</code>).</p>
-          <p><strong class="t-ink">Bước 4:</strong> Dán vào ô <strong class="t-ink">API Key chính</strong> bên dưới → bấm <strong class="t-ink">Lưu Thiết Lập</strong>.</p>
-          <p class="text-[11px] t-mut pt-1">• Hệ thống <strong>ưu tiên dùng API Key cá nhân trước</strong> để hạn chế hao token máy chủ (gói <strong>Pro 119k</strong> có thêm hệ thống 20 API dự phòng khi Key cá nhân hết hạn mức).</p>
-          <p class="text-[11px] pt-0.5" style="color:var(--green)">• <strong>Mẹo ổn định:</strong> Nên tạo khoảng <strong>3–4 API Key</strong> ở các project Google AI Studio khác nhau để thiết lập dự phòng, tránh bị gián đoạn khi duyệt giáo án dài.</p>
-        </div>
-      </details>
-      <div><label class="block font-bold t-soft mb-1.5">API Key chính <span class="text-rose-500">*</span></label><div id="main-key-slot"></div></div>
-      <div id="custom-endpoint-box" class="hidden glass-inset p-3 rounded-xl space-y-2">
-        <div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5"></i>Endpoint OpenAI-compatible tùy chỉnh</div>
-        <input type="url" id="custom-base-url" class="field !min-h-[2.3rem] !h-9 w-full px-3 rounded-lg text-xs font-mono" placeholder="https://api.example.com/v1">
-        <input type="text" id="custom-model-id" class="field !min-h-[2.3rem] !h-9 w-full px-3 rounded-lg text-xs font-mono" placeholder="Tên mô hình (vd: gpt-4o, qwen-plus...)">
-      </div>
+    </div>
+
+    <div class="wk-total">
       <div>
-        <button type="button" onclick="toggleBackupKeys()" class="w-full flex items-center justify-between glass-inset px-4 py-3 rounded-xl font-bold t-ink">
-          <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 t-mut"></i>Key dự phòng <span id="backup-count" class="px-2 py-0.5 rounded-full bg-[var(--tint)] t-ink text-xs">0</span></span>
-          <i data-lucide="chevron-down" id="backup-chevron" class="w-5 h-5 transition-transform"></i>
-        </button>
-        <div id="backup-panel" class="hidden mt-2 space-y-2">
-          <div id="backup-list" class="space-y-2"></div>
-          <button type="button" onclick="addBackupRow()" class="w-full py-2.5 rounded-xl border border-dashed border-[var(--line)] t-mut font-bold flex items-center justify-center gap-2 hover:bg-[var(--tint)]"><i data-lucide="plus" class="w-4 h-4"></i>Thêm Key dự phòng</button>
-          <p class="text-[11px] t-mut px-1">Khuyến nghị thêm <strong>3–4 Key dự phòng</strong>. Hệ thống sẽ lần lượt thử toàn bộ Key của bạn trước khi chuyển sang máy chủ.</p>
-        </div>
+        <small id="bq-summary-label">Mua thêm +5 lượt lẻ (không mất khi reset)</small>
+        <div class="flex items-baseline gap-2"><b id="bq-amount-label">25.000đ</b></div>
       </div>
-      <div>
-        <div class="flex items-center justify-between mb-1.5 gap-2">
-          <label class="font-bold t-soft">Mô Hình AI</label>
-          <button type="button" id="btn-probe-models" onclick="probeModelsFromModal()" class="chip !h-7 !px-3 text-[11px] flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Quét mô hình tối ưu</span></button>
-        </div>
-        <select id="model-select" class="field w-full px-3.5 py-2.5 rounded-xl font-medium text-xs cursor-pointer"></select>
-        <p id="model-hint" class="mt-1.5 text-xs t-mut leading-relaxed"></p>
-        <div id="model-probe-status" class="hidden mt-2 glass-inset px-3 py-2 rounded-xl text-xs"></div>
+      <span class="hwid-chip" onclick="copyHwid()"><i data-lucide="cpu" class="w-3 h-3"></i><span id="bq-hwid-val">HWID</span></span>
+    </div>
+
+    <div class="glass-inset p-3.5 rounded-2xl space-y-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-semibold t-ink">Nội dung nhắn Zalo</span>
+        <button type="button" onclick="copyZaloOrderMsg('bq')" class="font-semibold t-ink underline text-[11px]">Sao chép tin nhắn</button>
       </div>
-      <div class="flex justify-end gap-2 pt-3" style="border-top:1px solid var(--line)">
-        <button onclick="closeApiKeyModal()" class="btn-ghost">Hủy Bỏ</button>
-        <button onclick="saveApiKey()" class="btn"><i data-lucide="check" class="w-4 h-4"></i><span>Lưu Thiết Lập</span></button>
-      </div>
+      <pre id="bq-zalo-msg" class="text-[11.5px] t-soft whitespace-pre-wrap font-mono leading-relaxed m-0"></pre>
+    </div>
+
+    <div class="flex flex-wrap justify-end gap-2">
+      <button type="button" onclick="closeBuyQuotaModal()" class="btn-ghost text-xs">Đóng</button>
+      <button type="button" onclick="openZaloWithMsg('bq')" class="btn text-xs sm:text-sm" style="background:#0068ff;color:#fff"><i data-lucide="message-circle" class="w-4 h-4"></i>Sao chép &amp; Mở Zalo mua lượt</button>
     </div>
   </div>
 </div>
 
-<!-- POPUP HƯỚNG DẪN -->
-<div id="guide-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
-  <div class="glass-card glass-modal max-w-md w-full p-6 space-y-4">
-    <div class="flex items-center justify-between"><h3 class="font-bold text-base t-ink">HƯỚNG DẪN NHANH</h3><button onclick="closeGuideModal()" class="icon-btn !w-9 !h-9"><i data-lucide="x"></i></button></div>
-    <ol class="space-y-2 text-sm t-soft list-decimal pl-5">
-      <li>Đăng ký bằng Email & mật khẩu và <strong class="t-ink">xác thực OTP 4 số / link trong Gmail</strong> để nhận Free 1 lượt/ngày (làm mới sau 24 giờ).</li>
-      <li>Bấm biểu tượng chìa khóa để nhập API Key (hỗ trợ Gemini, ChatGPT, Claude, DeepSeek, Groq, OpenRouter).</li>
-      <li>Tải giáo án chính (ưu tiên <strong class="t-ink">.docx</strong>) và bấm <strong class="t-ink">Bắt đầu thẩm định</strong>.</li>
-      <li>Tài khoản <strong class="t-ink">Free (1 lượt/ngày, reset 00:00)</strong> tải được File 1. Gói <strong class="t-ink">Plus (59k · 20 lượt/7 ngày)</strong> xuất File 1 + 2. Gói <strong class="t-ink">Pro (119k · 60 lượt/7 ngày)</strong> xuất đủ 3 file. Lượt mua thêm (5k/lượt) không mất khi reset và trừ sau lượt gói.</li>
-    </ol>
-    <button onclick="closeGuideModal()" class="btn w-full">Đã hiểu</button>
-  </div>
-</div>
-
-<!-- POPUP HỖ TRỢ / BÁO LỖI / GÓP Ý -->
 <div id="support-modal" class="fixed inset-0 bg-black/55 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
   <div class="glass-card glass-modal max-w-md w-full p-6 space-y-4">
     <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--line)">
@@ -965,7 +897,7 @@ const AUTH_CONFIG = {
 };
 
 const PAYMENT_CONFIG = {
-  bankBin: "970405",          // Mã BIN Agribank (tham chiếu KTX.html)
+  bankBin: "970405",          // Agribank: "970405" | MBBank: "970422" (đổi khi chốt STK MBBank mới)
   bankName: "Agribank",
   accountNumber: "7105205478044",
   accountName: "WIKY SPACES",
@@ -975,10 +907,25 @@ const PAYMENT_CONFIG = {
   zaloUrl: "https://zalo.me/0123456789" // Thay bằng số Zalo/link Zalo hỗ trợ thật của bạn
 };
 
+// Điền thông tin Hộ kinh doanh thật sau khi đăng ký tháng 1/2027 (trường để trống sẽ tự ẩn trên chân trang)
+const LEGAL_CONFIG = {
+  businessName: "AI Duyệt Giáo Án · Wiky Spaces", // Ví dụ: "Hộ kinh doanh Wiky Spaces"
+  ownerName: "",            // Họ tên chủ hộ kinh doanh
+  address: "",              // Địa chỉ trụ sở ghi trên Giấy CN ĐKHKD
+  taxId: "",                // Mã số thuế
+  licenseNo: "",            // Số Giấy CN ĐKHKD
+  licenseIssued: "",        // Ngày cấp & nơi cấp (vd: "15/01/2027 · Cơ quan ĐKKD cấp xã")
+  phone: "",                // SĐT / Zalo hỗ trợ chính thức
+  email: "nh4thuy206@gmail.com",
+  bctEnabled: false,        // Đổi thành true sau khi được duyệt tích xanh Bộ Công Thương
+  bctUrl: ""                // Link xác nhận trên online.gov.vn
+};
+
 const PLAN_LIMITS = {
-  FREE: { name: "Free", daily: 1, resetDays: 1, cycleLabel: 'ngày', maxBuyPerDay: 10, price: 0, listPrice: 0, discount: 0, allowNote: false, allowFix: false, outputMode: 'report_only' },
-  PLUS: { name: "Plus", daily: 20, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 59000, listPrice: 99000, discount: 40, allowNote: true, allowFix: false, outputMode: 'report_note' },
-  PRO:  { name: "Pro", daily: 60, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 119000, listPrice: 199000, discount: 40, allowNote: true, allowFix: true, outputMode: 'report_note_fix' }
+  FREE:  { name: "Free",  daily: 1,  resetDays: 1, cycleLabel: 'ngày',   maxBuyPerDay: 10, price: 0,      listPrice: 0,      discount: 0,  allowReport: false, allowNote: false, allowFix: false, supportSetup: false, outputMode: 'report_only',     filesDesc: 'Chỉ hiển thị nhận xét trên web' },
+  PLUS:  { name: "Plus",  daily: 20, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 69000,  listPrice: 99000,  discount: 30, allowReport: true,  allowNote: true,  allowFix: false, supportSetup: false, outputMode: 'report_note',     filesDesc: 'Nhận xét + File 1 + File 2 (Skill AI)' },
+  PRO:   { name: "Pro",   daily: 25, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 79000,  listPrice: 119000, discount: 34, allowReport: true,  allowNote: false, allowFix: true,  supportSetup: false, outputMode: 'report_fix',      filesDesc: 'Nhận xét + File 1 + File 3 (Skill AI)' },
+  ULTRA: { name: "Ultra", daily: 60, resetDays: 7, cycleLabel: '7 ngày', maxBuyPerDay: 10, price: 149000, listPrice: 249000, discount: 40, allowReport: true,  allowNote: true,  allowFix: true,  supportSetup: true,  outputMode: 'report_note_fix', filesDesc: 'Đủ File 1 + 2 + 3 + Hỗ trợ thiết lập' }
 };
 
 /* ==================== TIỆN ÍCH CƠ BẢN ==================== */
@@ -1012,10 +959,10 @@ function fmtRemain(iso){
 
 /* ==================== FAQ LANDING PAGE ==================== */
 const LP_FAQS = [
-  ["Tại sao tôi phải xác thực email mới nhận lượt Free?","Để đảm bảo công bằng và chống tạo tài khoản ảo hàng loạt, hệ thống gửi một đường dẫn xác thực từ email tên miền của Wiky về Gmail của bạn. Sau khi bấm vào link, tài khoản được kích hoạt ngay 1 lượt duyệt miễn phí/ngày."],
-  ["Gói Free có khác gì gói Plus (59k) và Pro (119k)?","Gói Free có 1 lượt/ngày (reset 00:00, không cộng dồn) và xuất File 1. Gói Plus có 20 lượt/7 ngày (không cộng dồn) và xuất File 1 + File 2 Note màu. Gói Pro có 60 lượt/7 ngày (không cộng dồn) và xuất đủ 3 file. Mọi gói đều mua thêm tối đa 10 lượt/ngày (5.000đ/lượt, không mất khi reset)."],
-  ["Lượt duyệt trong ngày được làm mới khi nào?","Hệ thống tự động làm mới hạn mức sau đúng 24 giờ kể từ chu kỳ bắt đầu của tài khoản. Bạn luôn thấy đồng hồ đếm ngược trực tiếp trong thanh công cụ và mục Tài khoản."],
-  ["Mạng trường học dùng chung Wi-Fi có bị chặn IP không?","Hệ thống giới hạn số tài khoản miễn phí trên cùng một địa chỉ IP để chống spam. Nếu nhiều giáo viên trong cùng một trường muốn dùng riêng, bạn có thể liên hệ hỗ trợ hoặc dùng chung 1 gói Pro (60 lượt/7 ngày, có thể mua thêm 10 lượt/ngày)."]
+  ["Tôi có cần đăng ký hay đăng nhập tài khoản không?","Không cần! Bạn chỉ cần mở web là dùng ngay được gói Free. Khi muốn nâng cấp, bạn gửi mã HWID thiết bị qua Zalo để nhận khóa License rồi dán vào web là kích hoạt xong."],
+  ["4 gói Free, Plus, Pro và Ultra khác nhau như thế nào?","Free (0đ): trả nhận xét trên web, không xuất File 1. Plus (69k): nhận xét + File 1 + File 2 (File Skill cho AI). Pro (79k): nhận xét + File 1 + File 3 (File Skill cho AI). Ultra (149k): đủ nhận xét + File 1 + File 2 + File 3 kèm hỗ trợ thiết lập 1-1 qua Zalo."],
+  ["Mua thêm lượt lẻ có cần nhập lại khóa License không?","Không cần! Bạn chỉ cần gửi mã HWID qua Zalo. Khi Admin cộng lượt lẻ theo HWID, web app sẽ tự động đồng bộ và cập nhật số lượt mới ngay cho bạn."],
+  ["Khóa License có thời hạn bao lâu?","Khi cấp khóa qua Zalo, Admin sẽ thiết lập rõ thời hạn (7 ngày, 30 ngày, 90 ngày hoặc 1 năm). Khi hết hạn, khóa tự động chuyển về chế độ Free và bạn có thể nhắn Zalo để gia hạn bất cứ lúc nào."]
 ];
 let lpFaqIdx = 0;
 function renderFaq(){
@@ -1046,16 +993,16 @@ function hideLoading(){
 }
 function normalizeUserPerms(u){
   if(!u) return null;
-  const plan = String(u.plan || 'FREE').toUpperCase();
-  const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+  const rawPlan = String(u.plan || 'FREE').toUpperCase();
+  const plan = PLAN_LIMITS[rawPlan] ? rawPlan : 'FREE';
+  const cfg = PLAN_LIMITS[plan];
   u.plan = plan;
-  u.allowNote = (u.allowNote !== undefined) ? !!u.allowNote : cfg.allowNote;
-  u.allowFix  = (u.allowFix  !== undefined) ? !!u.allowFix  : cfg.allowFix;
-  // Luôn đảm bảo gói PRO có allowFix và PLUS/PRO có allowNote
-  if(plan === 'PRO'){ u.allowNote = true; u.allowFix = true; }
-  else if(plan === 'PLUS'){ u.allowNote = true; u.allowFix = false; }
-  u.outputMode = cfg.outputMode;
-  u.quotaLimit = u.quotaLimit || cfg.daily;
+  u.allowReport  = !!cfg.allowReport;
+  u.allowNote    = !!cfg.allowNote;
+  u.allowFix     = !!cfg.allowFix;
+  u.supportSetup = !!cfg.supportSetup;
+  u.outputMode   = cfg.outputMode;
+  u.quotaLimit   = Number(u.quotaLimit) || cfg.daily;
   return u;
 }
 const PRO_OPTS_KEY = 'wk_pro_output_opts_v1';
@@ -1074,12 +1021,13 @@ function saveProOutputOpts(opts){
 function getEffectiveOutputPrefs(){
   const u = normalizeUserPerms(currentUser);
   const plan = u?.plan || 'FREE';
-  if (plan === 'PRO') {
+  if (plan === 'ULTRA') {
     const o = getProOutputOpts();
     const outputMode = (o.note && o.fix) ? 'report_note_fix' : (o.note ? 'report_note' : (o.fix ? 'report_fix' : 'report_only'));
     return { wantNote: o.note, wantFix: o.fix, outputMode };
   }
-  if (plan === 'PLUS') return { wantNote: true, wantFix: false, outputMode: 'report_note' };
+  if (plan === 'PRO')  return { wantNote: false, wantFix: true,  outputMode: 'report_fix' };
+  if (plan === 'PLUS') return { wantNote: true,  wantFix: false, outputMode: 'report_note' };
   return { wantNote: false, wantFix: false, outputMode: 'report_only' };
 }
 function toggleProOpt(kind, checked){
@@ -1090,8 +1038,10 @@ function toggleProOpt(kind, checked){
   renderUpload();
   showToast(checked ? (kind === 'note' ? 'Đã bật xuất File 2 (Note màu)' : 'Đã bật xuất File 3 (Sửa lỗi)') : (kind === 'note' ? 'Đã tắt File 2 Note để tiết kiệm token' : 'Đã tắt File 3 Sửa lỗi để tiết kiệm token'), 'info');
 }
+function canUseReport(){ return !!normalizeUserPerms(currentUser)?.allowReport; }
 function canUseNote(){ return !!normalizeUserPerms(currentUser)?.allowNote; }
 function canUseFix(){ return !!normalizeUserPerms(currentUser)?.allowFix; }
+function canUseBothFiles(){ return canUseNote() && canUseFix(); }
 
 /* ==================== LƯU TRỮ LOCAL VĨNH VIỄN (INDEXEDDB) ==================== */
 const LocalFileStore = (() => {
@@ -1469,6 +1419,7 @@ function switchAuthTab(tab){
   $('auth-tab-register').classList.toggle('active', tab==='register');
   $('auth-name-wrap').classList.toggle('hidden', tab!=='register');
   $('auth-pass2-wrap').classList.toggle('hidden', tab!=='register');
+  $('auth-consent-wrap')?.classList.toggle('hidden', tab!=='register');
   $('auth-submit-btn').textContent = tab==='register' ? 'Tạo tài khoản & Gửi link xác thực' : 'Đăng nhập';
 }
 let otpTimerId = null, otpExpiresAt = 0, demoOtpCode = '';
@@ -1574,6 +1525,7 @@ $('auth-form').addEventListener('submit', async e=>{
     if(name.length < 2){ errEl.textContent = 'Vui lòng nhập họ tên hợp lệ.'; return; }
     if(password.length < 6){ errEl.textContent = 'Mật khẩu cần tối thiểu 6 ký tự.'; return; }
     if(password !== pass2){ errEl.textContent = 'Mật khẩu nhập lại không khớp.'; return; }
+    if($('auth-consent-chk') && !$('auth-consent-chk').checked){ errEl.textContent = 'Vui lòng đồng ý với Điều khoản sử dụng & Chính sách bảo mật.'; return; }
     if(isDemoMode()){
       demoOtpCode = String(Math.floor(1000 + Math.random() * 9000));
       safeLS.set(DEMO_PENDING_KEY, JSON.stringify({name, email, password, plan:'FREE', otp:demoOtpCode}));
@@ -1678,7 +1630,7 @@ async function submitSupportTicket(){
     return;
   }
   try{
-    const r = await callAuthApi('submit_support', { category: _supportCat, message: msg });
+    const r = await callAuthApi('submit_license_support', { category: _supportCat, message: msg, hwid: getDeviceHwid(), licenseKey: getSavedLicenseKey() });
     if(!r.ok){ st.innerHTML = '<span style="color:#dc2626">'+esc(r.error||'Không gửi được yêu cầu.')+'</span>'; return; }
     if(!r.ticketId){
       st.innerHTML = '<span style="color:#d97706">⚠ Máy chủ phản hồi bản cũ (chưa trả về mã phiếu ticketId). Vui lòng deploy lại phiên bản mới của Code.gs.</span>';
@@ -1782,9 +1734,22 @@ async function downloadPaymentQR(prefix){
 }
 
 /* ==================== UPGRADE MODAL ==================== */
+function syncUpgradeConsent(){
+  const btn = $('upg-submit-btn');
+  const chk = $('upg-consent-chk');
+  if(btn) btn.disabled = !(chk && chk.checked);
+}
+function syncBuyQuotaConsent(){
+  const { remainToday } = getBuyQuotaLimits();
+  const btn = $('bq-submit-btn');
+  const chk = $('bq-consent-chk');
+  if(btn) btn.disabled = remainToday <= 0 || !(chk && chk.checked);
+}
 function openUpgradeModal(plan='PLUS'){
   selectedUpgradePlan = (plan==='PRO') ? 'PRO' : 'PLUS';
   selectUpgradePlan(selectedUpgradePlan);
+  if($('upg-consent-chk')) $('upg-consent-chk').checked = false;
+  syncUpgradeConsent();
   $('upg-status').classList.add('hidden');
   $('upgrade-modal').classList.remove('hidden');
   refreshIcons();
@@ -1814,6 +1779,7 @@ function selectUpgradePlan(plan){
 }
 async function submitUpgradeRequest(){
   if(!currentUser){ closeUpgradeModal(); openAuthModal('login'); showToast('Vui lòng đăng nhập trước khi nâng cấp.', 'warn'); return; }
+  if($('upg-consent-chk') && !$('upg-consent-chk').checked){ showToast('Vui lòng tích đồng ý chính sách trước khi gửi yêu cầu.', 'warn'); return; }
   const st = $('upg-status'); st.classList.remove('hidden');
   if(isDemoMode()){
     setDemoPlan(selectedUpgradePlan);
@@ -1847,6 +1813,7 @@ function getBuyQuotaLimits(){
 function openBuyQuotaModal(){
   const { remainToday } = getBuyQuotaLimits();
   selectedBuyQuotaCount = remainToday > 0 ? Math.min(5, remainToday) : 0;
+  if($('bq-consent-chk')) $('bq-consent-chk').checked = false;
   $('bq-status').classList.add('hidden');
   $('buy-quota-modal').classList.remove('hidden');
   syncBuyQuotaUI();
@@ -1899,7 +1866,7 @@ function syncBuyQuotaUI(){
 
   const submitBtn = $('bq-submit-btn');
   const dlBtn = $('bq-dl-btn');
-  if(submitBtn) submitBtn.disabled = remainToday <= 0;
+  syncBuyQuotaConsent();
   if(dlBtn) dlBtn.disabled = remainToday <= 0;
 
   const qrBox = $('bq-qr-box');
@@ -1917,6 +1884,7 @@ function syncBuyQuotaUI(){
 }
 async function submitBuyQuotaRequest(){
   if(!currentUser){ closeBuyQuotaModal(); openAuthModal('login'); showToast('Vui lòng đăng nhập trước khi mua thêm lượt.', 'warn'); return; }
+  if($('bq-consent-chk') && !$('bq-consent-chk').checked){ showToast('Vui lòng tích đồng ý chính sách trước khi gửi yêu cầu.', 'warn'); return; }
   const { maxDay, remainToday } = getBuyQuotaLimits();
   if(remainToday <= 0){ showToast(`Bạn đã đạt giới hạn mua thêm ${maxDay} lượt/ngày hôm nay.`, 'warn'); return; }
   const count = Math.max(1, Math.min(remainToday, selectedBuyQuotaCount || 1));
@@ -2679,7 +2647,7 @@ async function startReview(){
     saveDemoUser(u);
   } else {
     try{
-      const q = await callAuthApi('consume_quota');
+      const q = await callAuthApi('consume_license_quota', { hwid: getDeviceHwid(), licenseKey: getSavedLicenseKey() });
       if(!q.ok){
         if(q.user){ saveAuthSession(authToken, q.user); syncAuthUI(); }
         if(q.code==='QUOTA_EXCEEDED') openUpgradeModal('PLUS');
@@ -2732,7 +2700,7 @@ function renderUpload(){
   }
   a.innerHTML=`<div class="glass-card p-4 space-y-3"><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="file-check-2" class="w-4 h-4"></i>Giáo án cần thẩm định</div>${files.main?chip(files.main,'m'):dz('dz-main',false,'Chọn hoặc kéo thả tệp giáo án','Ưu tiên Word (.docx) · Hỗ trợ thêm PDF, ảnh, .txt')}</div>
   <div class="glass-card p-4 space-y-3"><div><div class="flex items-center gap-2 text-sm font-semibold t-soft"><i data-lucide="files" class="w-4 h-4"></i>Giáo án tham khảo <span class="text-xs font-normal">(không bắt buộc)</span></div><p class="text-xs t-mut mt-1">Có từ 1 tệp tham khảo sẽ mở mục 5.5 đối chiếu trùng lặp.</p></div>${files.refs.map((f,i)=>chip(f,i)).join('')}${running?'':dz('dz-ref',true,'Thêm tệp tham khảo','Có thể chọn nhiều tệp')}</div>
-  ${canUseFix() ? (()=>{const po=getProOutputOpts();return`<div class="glass-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0"><div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Tùy chọn xuất file (Pro · Tiết kiệm token)</div><div class="text-[11px] t-mut mt-0.5">Tắt mục không cần để AI không sinh dữ liệu thừa và giảm hao token.</div></div><div class="flex flex-wrap items-center gap-3 shrink-0 text-xs font-medium t-ink"><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.note?'checked':''} onchange="toggleProOpt('note',this.checked)" class="w-4 h-4 accent-emerald-500" ${running?'disabled':''}><span>File 2: Note lỗi</span></label><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.fix?'checked':''} onchange="toggleProOpt('fix',this.checked)" class="w-4 h-4 accent-purple-500" ${running?'disabled':''}><span>File 3: Sửa lỗi</span></label></div></div>`})() : ''}
+  ${canUseBothFiles() ? (()=>{const po=getProOutputOpts();return`<div class="glass-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0"><div class="text-xs font-bold t-ink flex items-center gap-1.5"><i data-lucide="sliders" class="w-3.5 h-3.5"></i>Tùy chọn xuất file (Ultra · Tiết kiệm token)</div><div class="text-[11px] t-mut mt-0.5">Tắt mục không cần để AI không sinh dữ liệu thừa và giảm hao token.</div></div><div class="flex flex-wrap items-center gap-3 shrink-0 text-xs font-medium t-ink"><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.note?'checked':''} onchange="toggleProOpt('note',this.checked)" class="w-4 h-4 accent-emerald-500" ${running?'disabled':''}><span>File 2: Note lỗi</span></label><label class="inline-flex items-center gap-1.5 cursor-pointer select-none"><input type="checkbox" ${po.fix?'checked':''} onchange="toggleProOpt('fix',this.checked)" class="w-4 h-4 accent-purple-500" ${running?'disabled':''}><span>File 3: Sửa lỗi</span></label></div></div>`})() : ''}
   <div class="flex flex-wrap items-center justify-end gap-2">${running?`<button type="button" data-stop class="btn-stop"><i data-lucide="square" class="w-4 h-4 fill-current"></i>Dừng</button>`:''}<button id="btn-start" data-start class="btn" ${running?'disabled':''}><i data-lucide="${running?'loader':'sparkles'}" class="${running?'animate-spin':''}"></i><span>${running?'Đang thẩm định...':'Bắt đầu thẩm định'}</span></button></div>`;
   [['dz-main','main'],['dz-ref','ref']].forEach(([id,k])=>{const l=$(id);if(!l)return;$('in-'+id).onchange=e=>{addFiles(e.target.files,k);e.target.value=''};['dragover','dragenter'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.add('over')}));['dragleave','drop'].forEach(ev=>l.addEventListener(ev,e=>{e.preventDefault();l.classList.remove('over')}));l.addEventListener('drop',e=>addFiles(e.dataTransfer.files,k))});
   refreshIcons();
@@ -2761,65 +2729,75 @@ function resHtml(rep){
   const noteObj=noteCache.get(rep.id), fixObj=fixCache.get(rep.id), repSize=reportSizeCache.get(rep.id);
   const hlItems=collectHighlightItems(rep), estYellow=hlItems.filter(x=>x.color==='yellow').length, estGreen=hlItems.filter(x=>x.color==='green').length;
   const fixItems=collectFixItems(rep), estFixes=fixObj?fixObj.fixedCount:fixItems.length;
+  const allowReport=canUseReport();
   const allowNote=canUseNote();
   const allowFix=canUseFix();
+  const planName=String(currentUser?.plan||'FREE').toUpperCase();
 
   let h=`<div class="glass-card p-4 sm:p-5 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="min-w-0"><div class="font-bold text-base t-ink truncate">${esc(m.giao_vien||'Báo cáo thẩm định giáo án')}</div><div class="text-xs t-mut">${new Date(rep.time).toLocaleString('vi-VN')} · Gói ${esc(String(currentUser?.plan||'FREE').toUpperCase())}</div></div>
+      <div class="min-w-0"><div class="font-bold text-base t-ink truncate">${esc(m.giao_vien||'Báo cáo thẩm định giáo án')}</div><div class="text-xs t-mut">${new Date(rep.time).toLocaleString('vi-VN')} · Gói ${esc(planName)}${planName==='ULTRA'?' · Hỗ trợ thiết lập 1-1':''}</div></div>
       <button type="button" class="btn-soft !h-9 !px-3.5 text-xs" data-all><i data-lucide="copy"></i>Sao chép tất cả</button>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-      <!-- FILE 1: MỞ KHÓA CHO TẤT CẢ GÓI (FREE / PLUS / PRO) -->
+      <!-- FILE 1: PLUS / PRO / ULTRA (KHÔNG XUẤT Ở FREE) -->
       <div class="dl-card">
         <div class="space-y-2">
           <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center ibox shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 1 · Báo cáo nhận xét</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(reportFileName)}</div></div></div>
-          <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Số phần</span><span class="dl-meta-val">${secCount}/${FRAME.length} phần</span></div><div class="dl-meta-item"><span class="dl-meta-label">Dung lượng</span><span class="dl-meta-val">${repSize?fmtBytes(repSize):'Tạo khi tải'}</span></div></div>
+          <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Số phần</span><span class="dl-meta-val">${secCount}/${FRAME.length} phần</span></div><div class="dl-meta-item"><span class="dl-meta-label">Dung lượng</span><span class="dl-meta-val">${allowReport?(repSize?fmtBytes(repSize):'Tạo khi tải'):'Khóa Free'}</span></div></div>
         </div>
-        <button type="button" class="btn w-full !h-9 text-xs" data-docx><i data-lucide="file-down"></i>Tải file Nhận xét</button>
+        ${allowReport
+          ? `<button type="button" class="btn w-full !h-9 text-xs" data-docx><i data-lucide="file-down"></i>Tải file Nhận xét</button>`
+          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Không xuất ở gói Free</button>`}
+        ${!allowReport ? `
+          <div class="dl-lock-overlay">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(217,119,6,.16);color:#f59e0b"><i data-lucide="lock" class="w-4 h-4"></i></div>
+            <div class="text-[11.5px] font-bold t-ink text-center">Gói Free chỉ xem trên web</div>
+            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="message-circle" class="w-3 h-3"></i>Plus 69k / Pro 79k</button>
+          </div>` : ''}
       </div>
 
-      <!-- FILE 2: CHỈ PLUS & PRO -->
+      <!-- FILE 2: PLUS & ULTRA (FILE SKILL CHO AI - NOTE MÀU) -->
       <div class="dl-card">
         <div class="space-y-2">
-          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(48,209,88,.18);color:#22c55e"><i data-lucide="highlighter" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 2 · Đã Note màu</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(noteFileName)}</div></div></div>
+          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(48,209,88,.18);color:#22c55e"><i data-lucide="highlighter" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 2 · Skill AI (Note màu)</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(noteFileName)}</div></div></div>
           <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot yellow"></span>Chính tả</span><span class="dl-meta-val">${allowNote?estYellow:'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label flex items-center gap-1"><span class="hl-dot green"></span>Mâu thuẫn</span><span class="dl-meta-val">${allowNote?estGreen:'—'}</span></div></div>
         </div>
         ${allowNote
           ? (rep.wantNote === false && !noteObj
               ? `<button type="button" class="btn-soft w-full !h-9 text-[11px]" disabled>Đã tắt để tiết kiệm token</button>`
               : (noteObj
-                  ? `<button type="button" class="btn-note w-full !h-9 text-xs" data-note-docx><i data-lucide="file-down"></i>Tải file đã Note</button>`
+                  ? `<button type="button" class="btn-note w-full !h-9 text-xs" data-note-docx><i data-lucide="file-down"></i>Tải File 2 (Note màu)</button>`
                   : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-note><i data-lucide="upload"></i>Chọn .docx gốc để Note</button>`))
-          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Khóa ở gói Free</button>`
+          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Plus / Ultra mới có</button>`
         }
         ${!allowNote ? `
           <div class="dl-lock-overlay">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(217,119,6,.16);color:#f59e0b"><i data-lucide="lock" class="w-4 h-4"></i></div>
-            <div class="text-[11.5px] font-bold t-ink">Cần nâng cấp tài khoản mới được</div>
-            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="crown" class="w-3 h-3"></i>Plus 59k / Pro 119k</button>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(34,197,94,.16);color:#16a34a"><i data-lucide="lock" class="w-4 h-4"></i></div>
+            <div class="text-[11.5px] font-bold t-ink text-center">Cần gói Plus hoặc Ultra</div>
+            <button type="button" onclick="openUpgradeModal('PLUS')" class="btn !h-7 !px-3.5 text-[11px]"><i data-lucide="crown" class="w-3 h-3"></i>Plus 69k / Ultra 149k</button>
           </div>` : ''}
       </div>
 
-      <!-- FILE 3: ĐÃ SỬA SẴN LỖI (CHỈ GÓI PRO) -->
+      <!-- FILE 3: PRO & ULTRA (FILE SKILL CHO AI - ĐÃ SỬA LỖI) -->
       <div class="dl-card">
         <div class="space-y-2">
-          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(168,85,247,.18);color:#a855f7"><i data-lucide="wand-2" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 3 · Đã sửa lỗi (Pro)</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(fixFileName)}</div></div></div>
+          <div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(168,85,247,.18);color:#a855f7"><i data-lucide="wand-2" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10.5px] font-semibold t-mut uppercase">File 3 · Skill AI (Đã sửa lỗi)</div><div class="text-[12.5px] font-bold t-ink truncate">${esc(fixFileName)}</div></div></div>
           <div class="dl-meta-grid"><div class="dl-meta-item"><span class="dl-meta-label">Mục đã sửa</span><span class="dl-meta-val">${allowFix?estFixes+' chỗ':'—'}</span></div><div class="dl-meta-item"><span class="dl-meta-label">Định dạng</span><span class="dl-meta-val">Giữ gốc .docx</span></div></div>
         </div>
         ${allowFix
           ? (rep.wantFix === false && !fixObj
               ? `<button type="button" class="btn-soft w-full !h-9 text-[11px]" disabled>Đã tắt để tiết kiệm token</button>`
               : (fixObj
-                  ? `<button type="button" class="btn w-full !h-9 text-xs" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff" data-fix-docx><i data-lucide="file-down"></i>Tải file đã sửa lỗi</button>`
+                  ? `<button type="button" class="btn w-full !h-9 text-xs" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff" data-fix-docx><i data-lucide="file-down"></i>Tải File 3 (Đã sửa lỗi)</button>`
                   : `<button type="button" class="btn-soft w-full !h-9 text-[11px]" data-reattach-fix><i data-lucide="upload"></i>Chọn .docx gốc để sửa</button>`))
-          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Chỉ dành cho Pro</button>`
+          : `<button type="button" class="btn-soft w-full !h-9 text-xs" disabled>Pro / Ultra mới có</button>`
         }
         ${!allowFix ? `
           <div class="dl-lock-overlay">
             <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(168,85,247,.18);color:#a855f7"><i data-lucide="crown" class="w-4 h-4"></i></div>
-            <div class="text-[11.5px] font-bold t-ink">Chỉ dành cho gói Pro (99k/tháng)</div>
-            <button type="button" onclick="openUpgradeModal('PRO')" class="btn !h-7 !px-3.5 text-[11px]">Nâng cấp Pro</button>
+            <div class="text-[11.5px] font-bold t-ink text-center">Cần gói Pro hoặc Ultra</div>
+            <button type="button" onclick="openUpgradeModal('PRO')" class="btn !h-7 !px-3.5 text-[11px]">Pro 79k / Ultra 149k</button>
           </div>` : ''}
       </div>
     </div>
@@ -2848,7 +2826,7 @@ async function pushReviewHistoryToSheet(rep, status='COMPLETED'){
     durationSec: runElapsedSec || 0,
     status
   };
-  try{ await callAuthApi('save_review_history', entry); }catch(e){}
+  try{ await callAuthApi('save_license_review', { ...entry, hwid: getDeviceHwid(), licenseKey: getSavedLicenseKey() }); }catch(e){}
 }
 function syncHistoryFromSheet(){ /* Chuyển toàn bộ nhật ký hệ thống sang Admin Dashboard */ }
 function renderHist(){
@@ -2957,6 +2935,152 @@ document.addEventListener('click',e=>{
   else if('hd' in d){const rm=hist.splice(+d.hd,1)[0];if(rm){noteCache.delete(rm.id);fixCache.delete(rm.id);reportSizeCache.delete(rm.id);LocalFileStore.deleteReport(rm.id)}saveHist();badge();renderHist();lucide.createIcons()}
 });
 
+
+/* ==================== CHÍNH SÁCH & THÔNG TIN PHÁP LÝ ==================== */
+function renderLegalFooter(){
+  const zl = $('ft-zalo-link');
+  if(zl && PAYMENT_CONFIG && PAYMENT_CONFIG.zaloUrl) zl.href = PAYMENT_CONFIG.zaloUrl;
+
+  const box = $('lp-legal-info');
+  if(box){
+    const line1Parts = [];
+    if(LEGAL_CONFIG.businessName) line1Parts.push(`Chủ quản nền tảng: <strong class="t-ink">${esc(LEGAL_CONFIG.businessName)}</strong>`);
+    if(LEGAL_CONFIG.ownerName) line1Parts.push(`Người đại diện theo pháp luật / Chịu trách nhiệm quản lý: <strong class="t-ink">${esc(LEGAL_CONFIG.ownerName)}</strong>`);
+    const line1 = line1Parts.join(' · ');
+
+    const line2Parts = [];
+    if(LEGAL_CONFIG.taxId) line2Parts.push(`Mã số thuế: <strong class="t-ink">${esc(LEGAL_CONFIG.taxId)}</strong>`);
+    if(LEGAL_CONFIG.licenseNo) line2Parts.push(`Số GCN ĐKHKD / Đăng ký thuế: <strong class="t-ink">${esc(LEGAL_CONFIG.licenseNo)}</strong>`);
+    if(LEGAL_CONFIG.licenseIssued) line2Parts.push(`Ngày cấp &amp; Nơi cấp: ${esc(LEGAL_CONFIG.licenseIssued)}`);
+    const line2 = line2Parts.join(' · ');
+
+    const line3Parts = [];
+    if(LEGAL_CONFIG.address) line3Parts.push(`Địa chỉ: ${esc(LEGAL_CONFIG.address)}`);
+    if(LEGAL_CONFIG.phone) line3Parts.push(`Điện thoại: ${esc(LEGAL_CONFIG.phone)}`);
+    if(LEGAL_CONFIG.email) line3Parts.push(`Email: <a href="mailto:${esc(LEGAL_CONFIG.email)}" class="underline t-ink">${esc(LEGAL_CONFIG.email)}</a>`);
+    const line3 = line3Parts.join(' · ');
+
+    const lines = [line1, line2, line3].filter(Boolean);
+    if(lines.length){
+      box.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+    }
+  }
+
+  const bct = $('lp-bct-badge');
+  if(bct){
+    bct.classList.remove('hidden');
+    if(LEGAL_CONFIG.bctEnabled && LEGAL_CONFIG.bctUrl){
+      bct.innerHTML = `<a href="${esc(LEGAL_CONFIG.bctUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold" style="background:rgba(16,185,129,.12);color:#059669;border:1px solid rgba(16,185,129,.35)"><i data-lucide="badge-check" class="w-4 h-4"></i>Đã xác nhận với Bộ Công Thương</a>`;
+    } else {
+      bct.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-medium t-mut" style="background:var(--tint);border:1px dashed var(--line)"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>Hồ sơ thông báo nền tảng TMĐT (Luật 122/2025 &amp; NĐ 248/2026) — đang cập nhật liên kết online.gov.vn</span>`;
+    }
+  }
+}
+
+function getPolicyContent(tab){
+  const email = esc(LEGAL_CONFIG.email || 'nh4thuy206@gmail.com');
+  const phone = LEGAL_CONFIG.phone ? esc(LEGAL_CONFIG.phone) : 'kênh Zalo hỗ trợ trên hệ thống';
+  const biz = esc(LEGAL_CONFIG.businessName || 'AI Duyệt Giáo Án · Wiky Spaces');
+  const zaloHref = esc((PAYMENT_CONFIG && PAYMENT_CONFIG.zaloUrl) || 'https://zalo.me/0123456789');
+
+  if(tab === 'privacy') return `
+    <h4 class="font-bold text-sm t-ink">1. Dữ liệu thu thập</h4>
+    <p>${biz} không yêu cầu tạo tài khoản hay mật khẩu. Hệ thống chỉ xử lý dữ liệu tối thiểu để vận hành dịch vụ gồm: mã thiết bị ẩn danh (<strong>HWID</strong>), khóa <strong>License Key</strong>, thông tin liên hệ Zalo/SĐT khi bạn chủ động đặt mua, và nội dung tệp giáo án bạn tải lên để AI thẩm định.</p>
+    <h4 class="font-bold text-sm t-ink">2. Bảo mật &amp; mã hóa</h4>
+    <p>API Key cá nhân (nếu bạn tự nhập) được mã hóa trực tiếp trên trình duyệt bằng chuẩn <strong>AES-256-GCM</strong>. Chúng tôi tuân thủ nguyên tắc bảo vệ dữ liệu cá nhân theo <strong>Luật Bảo vệ dữ liệu cá nhân</strong> và quy định pháp luật Việt Nam hiện hành.</p>
+    <h4 class="font-bold text-sm t-ink">3. Cam kết không chia sẻ trái phép</h4>
+    <p>Không mua bán, cho thuê hoặc tiết lộ thông tin cá nhân và tệp giáo án của người dùng cho bên thứ ba, ngoại trừ xử lý kỹ thuật (gọi API AI theo chính yêu cầu thẩm định của bạn) hoặc theo yêu cầu hợp pháp của cơ quan nhà nước.</p>
+    <h4 class="font-bold text-sm t-ink">4. Quyền của chủ thể dữ liệu</h4>
+    <p>Bạn có quyền yêu cầu kiểm tra, cập nhật hoặc xóa thông tin License/HWID liên quan qua email <strong class="t-ink">${email}</strong> hoặc ${phone}.</p>`;
+
+  if(tab === 'pricing') return `
+    <h4 class="font-bold text-sm t-ink">1. Niêm yết giá minh bạch (VNĐ)</h4>
+    <p>Toàn bộ giá hiển thị trên nền tảng là đồng Việt Nam (<strong>VNĐ</strong>), đã bao gồm thuế/phí theo quy định hiện hành, không phát sinh phụ phí ẩn:</p>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><strong>Gói Free:</strong> 0đ — 1 lượt/ngày (reset 00:00). Chỉ trả nhận xét hiển thị trên web, <strong>không xuất File 1</strong>.</li>
+      <li><strong>Gói Plus:</strong> <strong>69.000đ/30 ngày</strong> (giá gốc 99.000đ) — 20 lượt/7 ngày. Nhận xét + File 1 + File 2 (Skill AI).</li>
+      <li><strong>Gói Pro:</strong> <strong>79.000đ/30 ngày</strong> (giá gốc 119.000đ) — 25 lượt/7 ngày. Nhận xét + File 1 + File 3 (Skill AI).</li>
+      <li><strong>Gói Ultra:</strong> <strong>149.000đ/30 ngày</strong> (giá gốc 249.000đ) — 60 lượt/7 ngày. Đủ File 1 + File 2 + File 3 kèm hỗ trợ thiết lập 1-1.</li>
+      <li><strong>Lượt lẻ mua thêm:</strong> <strong>5.000đ/lượt</strong> (bảo lưu, không mất khi reset chu kỳ gói).</li>
+    </ul>
+    <h4 class="font-bold text-sm t-ink">2. Điều chỉnh giá</h4>
+    <p>Mọi thay đổi về giá hoặc ưu đãi sẽ được cập nhật công khai trên trang Bảng giá trước khi áp dụng và không ảnh hưởng tới các khóa License đang còn hạn.</p>`;
+
+  if(tab === 'payment') return `
+    <h4 class="font-bold text-sm t-ink">1. Quy trình đặt mua &amp; thanh toán</h4>
+    <p>Người dùng chọn gói License (hoặc số lượt lẻ) trên website, sao chép mã <strong>HWID</strong> và bấm <strong>Liên hệ mua qua Zalo</strong> (<a href="${zaloHref}" target="_blank" rel="noopener noreferrer" class="underline t-ink">mở Zalo</a>). Giao dịch được xác nhận trực tiếp qua chuyển khoản ngân hàng.</p>
+    <h4 class="font-bold text-sm t-ink">2. Xác nhận &amp; cấp khóa</h4>
+    <p>Sau khi nhận được thanh toán, Admin tạo khóa License gắn đúng mã HWID (định dạng <code>[GÓI]-[2 CHỮ 3 SỐ]-[DDMM]</code>) và gửi lại qua Zalo để bạn kích hoạt ngay trên website. Đối với lượt lẻ, Admin cộng trực tiếp theo HWID và web app tự động cập nhật.</p>
+    <h4 class="font-bold text-sm t-ink">3. Hỗ trợ giao dịch</h4>
+    <p>Nếu cần đối soát hoặc hỗ trợ hóa đơn/chứng từ theo quy định, vui lòng liên hệ <strong class="t-ink">${email}</strong> hoặc ${phone}.</p>`;
+
+  if(tab === 'conditions') return `
+    <h4 class="font-bold text-sm t-ink">1. Điều kiện sử dụng</h4>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Thiết bị có trình duyệt hiện đại (Chrome, Edge, Safari) và kết nối Internet ổn định.</li>
+      <li>Mỗi khóa License chỉ gắn với <strong>01 mã HWID</strong> thiết bị duy nhất để đảm bảo công bằng và chống chia sẻ trái phép.</li>
+      <li>Trường hợp đổi máy hoặc cài lại trình duyệt làm thay đổi HWID, vui lòng nhắn Zalo để Admin hỗ trợ chuyển đổi.</li>
+    </ul>
+    <h4 class="font-bold text-sm t-ink">2. Giới hạn sử dụng</h4>
+    <p>Tệp tải lên nên là giáo án định dạng <code>.docx</code> (ưu tiên), <code>.pdf</code>, <code>.txt</code> hoặc ảnh chụp rõ nét. Không tải lên nội dung vi phạm pháp luật hoặc chứa mã độc.</p>`;
+
+  if(tab === 'delivery_refund' || tab === 'delivery' || tab === 'refund') return `
+    <h4 class="font-bold text-sm t-ink">1. Cung cấp dịch vụ số</h4>
+    <p>AI Duyệt Giáo Án là dịch vụ phần mềm trực tuyến (SaaS). Khóa License được cấp ngay sau khi xác nhận thanh toán; lượt lẻ cộng theo HWID sẽ tự động hiển thị trên giao diện người dùng (tối đa vài chục giây hoặc bấm <em>Làm mới</em>).</p>
+    <h4 class="font-bold text-sm t-ink">2. Thời hạn &amp; tự động khóa</h4>
+    <p>Mỗi khóa có thời hạn cụ thể (7, 30, 90 hoặc 365 ngày). Khi hết hạn, khóa <strong>tự động chuyển về chế độ Free</strong> cho tới khi gia hạn.</p>
+    <h4 class="font-bold text-sm t-ink">3. Chấm dứt &amp; hoàn tiền</h4>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Hoàn tiền 100% hoặc cấp bù lượt nếu chuyển nhầm/trùng tiền hoặc lỗi kỹ thuật hệ thống không thể kích hoạt dịch vụ sau khi xác minh.</li>
+      <li>Do đặc thù dịch vụ số kích hoạt ngay, các khóa License đã sử dụng bình thường không áp dụng hoàn tiền theo nhu cầu chủ quan.</li>
+      <li>Liên hệ yêu cầu hoàn tiền qua <strong class="t-ink">${email}</strong> hoặc ${phone} (xử lý trong 3–5 ngày làm việc).</li>
+    </ul>`;
+
+  if(tab === 'complaint') return `
+    <h4 class="font-bold text-sm t-ink">Quy trình tiếp nhận &amp; giải quyết khiếu nại</h4>
+    <p>Theo tinh thần <strong>Luật Thương mại điện tử 122/2025/QH15</strong> và <strong>Nghị định 248/2026/NĐ-CP</strong>, mọi phản ánh được xử lý theo 3 bước:</p>
+    <ol class="list-decimal pl-5 space-y-1">
+      <li><strong>Bước 1 — Tiếp nhận:</strong> Gửi mã <strong>HWID</strong>, khóa <strong>License</strong> (nếu có), mô tả lỗi và ảnh chụp màn hình qua mục <em>Hỗ trợ</em>, Zalo hoặc email <strong class="t-ink">${email}</strong>.</li>
+      <li><strong>Bước 2 — Kiểm tra &amp; phản hồi:</strong> Bộ phận quản trị xác minh log hệ thống và phản hồi phương án xử lý trong vòng <strong>24 giờ làm việc</strong>.</li>
+      <li><strong>Bước 3 — Hoàn tất:</strong> Thực hiện bù lượt, gia hạn bù thời gian, mở lại khóa hoặc hoàn tiền (nếu đủ điều kiện) và thông báo kết quả trực tiếp qua Zalo/email.</li>
+    </ol>`;
+
+  if(tab === 'rights') return `
+    <h4 class="font-bold text-sm t-ink">1. Quyền và nghĩa vụ của chủ quản nền tảng</h4>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Cung cấp đúng quyền lợi theo gói License (Free / Plus / Pro / Ultra) đã công bố.</li>
+      <li>Bảo mật thông tin HWID, License và tệp giáo án của người dùng.</li>
+      <li>Có quyền tạm khóa các khóa License phát hiện chia sẻ trái phép, gian lận hoặc tấn công hệ thống.</li>
+    </ul>
+    <h4 class="font-bold text-sm t-ink">2. Quyền và nghĩa vụ của người sử dụng</h4>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Sử dụng đúng phạm vi cá nhân/chuyên môn đã đăng ký và bảo mật khóa License được cấp.</li>
+      <li>Được hỗ trợ kỹ thuật, giải đáp khiếu nại và bảo lưu quyền lợi lượt lẻ đã mua.</li>
+      <li>Tự chịu trách nhiệm rà soát chuyên môn đối với nội dung giáo án cuối cùng trước khi áp dụng giảng dạy.</li>
+    </ul>`;
+
+  return `
+    <h4 class="font-bold text-sm t-ink">1. Phạm vi dịch vụ</h4>
+    <p>${biz} cung cấp tiện ích hỗ trợ thẩm định, rà soát lỗi chính tả và nhận xét giáo án mầm non bằng AI. Kết quả do AI đề xuất mang tính chất tham khảo chuyên môn; giáo viên và tổ chuyên môn giữ quyền kiểm tra, quyết định cuối cùng.</p>
+    <h4 class="font-bold text-sm t-ink">2. Cơ chế License &amp; HWID</h4>
+    <p>Nền tảng không yêu cầu đăng ký tài khoản. Quyền sử dụng được xác định bằng khóa License gắn với mã thiết bị <strong>HWID</strong> theo 4 gói: <strong>Free</strong> (chỉ xem nhận xét trên web), <strong>Plus</strong> (File 1 + File 2), <strong>Pro</strong> (File 1 + File 3), <strong>Ultra</strong> (đủ 3 file kèm hỗ trợ thiết lập).</p>
+    <h4 class="font-bold text-sm t-ink">3. Tuân thủ pháp lý &amp; liên hệ</h4>
+    <p>Điều khoản được xây dựng tham chiếu <strong>Luật Thương mại điện tử số 122/2025/QH15</strong> và <strong>Nghị định 248/2026/NĐ-CP</strong>. Mọi thắc mắc vui lòng liên hệ <strong class="t-ink">${email}</strong> hoặc ${phone}.</p>`;
+}
+
+function openPolicyModal(tab='terms'){
+  const m = $('policy-modal'); if(!m) return;
+  m.classList.remove('hidden');
+  renderPolicyTab(tab);
+  refreshIcons();
+}
+function closePolicyModal(){ $('policy-modal')?.classList.add('hidden'); }
+function renderPolicyTab(tab){
+  document.querySelectorAll('#policy-tabs .pol-tab').forEach(b=>b.classList.toggle('active', b.dataset.pol===tab));
+  const body = $('policy-body');
+  if(body) body.innerHTML = getPolicyContent(tab);
+}
+
 window.addEventListener('DOMContentLoaded', async()=>{
   $('verify-otp-input')?.addEventListener('input', e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,4); });
   $('verify-otp-input')?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); submitOtpVerify(); } });
@@ -2974,6 +3098,7 @@ window.addEventListener('DOMContentLoaded', async()=>{
   const isDark=document.documentElement.classList.contains('dark');
   ['dark-mode-icon','lp-theme-icon'].forEach(id=>{const el=$(id);if(el)el.setAttribute('data-lucide',isDark?'sun':'moon')});
   $('current-year').innerText=new Date().getFullYear(); $('lp-year').innerText=new Date().getFullYear();
+  renderLegalFooter();
   try{hist=JSON.parse(safeLS.get('mn_td_hist')||'[]')}catch(e){hist=[]}
   try{
     const idbReports = await LocalFileStore.getAllReports();
@@ -2996,5 +3121,410 @@ window.addEventListener('DOMContentLoaded', async()=>{
   refreshIcons();
 });
 </script>
+
+<script>
+/* =====================================================================
+ * HỆ THỐNG LICENSE KEY & HWID (TỰ ĐỘNG CẬP NHẬT LƯỢT LẺ)
+ * ===================================================================== */
+const HWID_LS_KEY = 'wk_device_hwid_v1';
+const LIC_KEY_LS  = 'wk_license_key_v1';
+const LIC_CACHE_LS = 'wk_license_cache_v1';
+let _licPollTimer = null;
+
+function hashStr32(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+}
+
+function getDeviceHwid() {
+  let saved = safeLS.get(HWID_LS_KEY);
+  if (saved && /^HWID-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(saved)) return saved;
+  const sig = [
+    navigator.userAgent || '',
+    navigator.language || '',
+    screen.width + 'x' + screen.height + 'x' + (screen.colorDepth || 24),
+    Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+    navigator.hardwareConcurrency || 0,
+    Math.random().toString(36).slice(2, 10),
+    Date.now().toString(36)
+  ].join('|');
+  const hx = hashStr32(sig);
+  saved = 'HWID-' + hx.slice(0, 4) + '-' + hx.slice(4, 8);
+  safeLS.set(HWID_LS_KEY, saved);
+  return saved;
+}
+
+function getSavedLicenseKey() {
+  return String(safeLS.get(LIC_KEY_LS) || '').trim().toUpperCase();
+}
+
+function copyHwid() {
+  const h = getDeviceHwid();
+  copyText(h, 'Đã sao chép mã HWID: ' + h);
+}
+
+function licenseToUser(lic) {
+  const hwid = getDeviceHwid();
+  const rawPlan = String(lic?.plan || 'FREE').toUpperCase();
+  const plan = PLAN_LIMITS[rawPlan] ? rawPlan : 'FREE';
+  const cfg = PLAN_LIMITS[plan];
+  const baseLim = Number(lic?.quotaLimit) || cfg.daily;
+  const used = Math.max(0, Number(lic?.quotaUsed) || 0);
+  const baseRem = (lic?.quotaRemain !== undefined && lic?.quotaRemain !== null)
+    ? Math.max(0, Number(lic.quotaRemain))
+    : Math.max(0, baseLim - used);
+  const extraQ = Math.max(0, Number(lic?.extraQuota) || 0);
+  const extraTotal = Math.max(extraQ, Number(lic?.extraQuotaTotal) || extraQ);
+  return normalizeUserPerms({
+    name: lic?.customerName || ('Gói ' + cfg.name),
+    email: lic?.licenseKey || hwid,
+    hwid: hwid,
+    licenseKey: lic?.licenseKey || '',
+    plan: plan,
+    quotaUsed: used,
+    quotaLimit: baseLim,
+    baseQuotaLimit: baseLim,
+    baseQuotaRemaining: baseRem,
+    extraQuota: extraQ,
+    extraQuotaTotal: extraTotal,
+    quotaResetAt: lic?.quotaResetAt || new Date(Date.now() + 86400000).toISOString(),
+    expiresAt: lic?.expiresAt || '',
+    daysLeft: lic?.daysLeft !== undefined ? lic.daysLeft : null,
+    status: lic?.status || 'active',
+    allowReport: cfg.allowReport,
+    allowNote: cfg.allowNote,
+    allowFix: cfg.allowFix,
+    supportSetup: cfg.supportSetup,
+    outputMode: cfg.outputMode
+  });
+}
+
+function updateLicenseSidebarUI() {
+  const hwid = getDeviceHwid();
+  if ($('lic-modal-hwid')) $('lic-modal-hwid').textContent = hwid;
+  if ($('acc-hwid-chip')) $('acc-hwid-chip').textContent = hwid;
+  if ($('upg-hwid-val')) $('upg-hwid-val').textContent = hwid;
+  if ($('bq-hwid-val')) $('bq-hwid-val').textContent = hwid;
+
+  const u = normalizeUserPerms(currentUser);
+  if (!u) return;
+  const plan = u.plan || 'FREE';
+  const cfg = PLAN_LIMITS[plan] || PLAN_LIMITS.FREE;
+  const baseLim = Math.max(1, Number(u.baseQuotaLimit) || cfg.daily);
+  const baseRem = Math.max(0, Number(u.baseQuotaRemaining) ?? (baseLim - (Number(u.quotaUsed) || 0)));
+  const extraQ = Math.max(0, Number(u.extraQuota) || 0);
+  const extraTotal = extraQ > 0 ? Math.max(extraQ, Number(u.extraQuotaTotal) || extraQ) : 0;
+  const totalRem = baseRem + extraQ;
+  const totalLim = baseLim + extraTotal;
+
+  if ($('lp-auth-label')) $('lp-auth-label').textContent = u.licenseKey ? `${plan} · ${totalRem} lượt` : 'Kích hoạt License';
+  if ($('hdr-quota-text')) $('hdr-quota-text').textContent = `${totalRem}/${totalLim} lượt`;
+  const dot = $('hdr-plan-dot');
+  if (dot) dot.style.background = totalRem > 0 ? '#22c55e' : '#ef4444';
+
+  const expLabel = u.expiresAt
+    ? (new Date(u.expiresAt).toLocaleDateString('vi-VN') + (u.daysLeft !== null ? ` (${u.daysLeft > 0 ? 'còn ' + u.daysLeft + ' ngày' : 'Hết hạn'})` : ''))
+    : (plan === 'FREE' ? 'Dùng thử miễn phí' : 'Không giới hạn');
+  if ($('acc-exp-val')) $('acc-exp-val').textContent = expLabel;
+  if ($('acc-note-status')) {
+    $('acc-note-status').innerHTML =
+      plan === 'ULTRA' ? '<span style="color:#d97706">File 1+2+3 + HT</span>'
+      : plan === 'PRO' ? '<span style="color:#7e22ce">File 1 + File 3</span>'
+      : plan === 'PLUS' ? '<span style="color:#16a34a">File 1 + File 2</span>'
+      : '<span style="color:#64748b">Chỉ xem trên web</span>';
+  }
+
+  const sc = $('sidebar-plan-card');
+  if (sc) {
+    const badgeCls = plan==='ULTRA'?'ultra':plan==='PRO'?'pro':plan==='PLUS'?'plus':'';
+    const basePct = Math.min(100, Math.round((baseRem / Math.max(1, baseLim)) * 100));
+    sc.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <span class="pill ${badgeCls}">${esc(plan)}</span>
+        <button type="button" onclick="syncLicenseFromServer(false)" class="text-[11px] font-semibold t-mut hover:text-[var(--ink)] flex items-center gap-1" title="Cập nhật lượt lẻ mới nhất">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>Làm mới
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-2 text-[11px]">
+        <span class="t-mut">HWID:</span>
+        <button type="button" onclick="copyHwid()" class="hwid-chip !text-[10.5px] !py-0.5 !px-2">${esc(hwid)} <i data-lucide="copy" class="w-2.5 h-2.5"></i></button>
+      </div>
+      ${u.licenseKey ? `<div class="flex items-center justify-between text-[11px]"><span class="t-mut">Key:</span><code class="font-mono font-semibold t-ink text-[10.5px]">${esc(u.licenseKey)}</code></div>` : ''}
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt gói ${esc(plan)}</span><b class="t-ink">${baseRem}/${baseLim}</b></div>
+        <div class="tk-bar-bg"><div class="tk-bar-fill ${baseRem===0?'crit':''}" style="width:${basePct}%"></div></div>
+        ${extraQ > 0 ? `<div class="flex justify-between text-[11.5px]"><span class="t-mut">Lượt lẻ (tự động)</span><b style="color:#16a34a">+${extraQ} lượt</b></div>` : ''}
+      </div>
+      <div class="flex items-center justify-between text-[10.5px] t-mut">
+        <span>${esc(cfg.filesDesc)}</span>
+      </div>
+      ${u.expiresAt ? `<div class="flex items-center justify-between text-[11px]"><span class="t-mut">Hết hạn:</span><span class="font-semibold ${u.daysLeft!==null && u.daysLeft<=3?'text-rose-500':'t-ink'}">${esc(expLabel)}</span></div>` : ''}
+      <div class="grid grid-cols-2 gap-1.5 pt-1">
+        <button type="button" onclick="openLicenseModal()" class="btn-soft !h-8 text-[11px]"><i data-lucide="key-round" class="w-3 h-3"></i>${u.licenseKey?'Đổi Key':'Nhập Key'}</button>
+        <button type="button" onclick="openUpgradeModal('${plan==='FREE'?'PLUS':plan==='PLUS'?'PRO':'ULTRA'}')" class="btn !h-8 text-[11px]"><i data-lucide="message-circle" class="w-3 h-3"></i>Mua Zalo</button>
+      </div>`;
+    refreshIcons();
+  }
+}
+
+function openLicenseModal() {
+  if ($('lic-modal-hwid')) $('lic-modal-hwid').textContent = getDeviceHwid();
+  if ($('lic-key-input')) $('lic-key-input').value = getSavedLicenseKey();
+  if ($('lic-activate-err')) $('lic-activate-err').textContent = '';
+  if ($('lic-activate-ok')) $('lic-activate-ok').classList.add('hidden');
+  openAuthModal('login');
+  refreshIcons();
+}
+
+async function syncLicenseFromServer(silent = true) {
+  const hwid = getDeviceHwid();
+  const key = getSavedLicenseKey();
+  if (isDemoMode()) {
+    const cached = JSON.parse(safeLS.get(LIC_CACHE_LS) || 'null');
+    if (cached) {
+      currentUser = licenseToUser(cached);
+    } else if (!currentUser) {
+      currentUser = licenseToUser({ plan: 'FREE', quotaUsed: 0, quotaLimit: 1, extraQuota: 0, hwid });
+    }
+    syncAuthUI();
+    updateLicenseSidebarUI();
+    return;
+  }
+  try {
+    const prevExtra = currentUser ? (Number(currentUser.extraQuota) || 0) : 0;
+    const prevPlan = currentUser ? currentUser.plan : 'FREE';
+    const r = await callAuthApi('check_license', { hwid, licenseKey: key }, { silent });
+    if (r && r.ok && r.license) {
+      safeLS.set(LIC_CACHE_LS, JSON.stringify(r.license));
+      if (r.license.licenseKey && r.license.status === 'active') {
+        safeLS.set(LIC_KEY_LS, r.license.licenseKey);
+      }
+      currentUser = licenseToUser(r.license);
+      syncAuthUI();
+      updateLicenseSidebarUI();
+      if (Number(currentUser.extraQuota) > prevExtra && prevPlan !== undefined) {
+        showToast(`Đã tự động cập nhật +${Number(currentUser.extraQuota) - prevExtra} lượt lẻ từ Admin!`, 'success');
+      }
+      if (!silent) showToast('Đã đồng bộ thông tin License & lượt mới nhất!', 'success');
+    }
+  } catch (e) {
+    if (!silent) showToast('Không thể kết nối máy chủ để làm mới.', 'error');
+  }
+}
+
+async function activateLicenseSubmit(e) {
+  if (e) e.preventDefault();
+  const key = String($('lic-key-input')?.value || '').trim().toUpperCase();
+  const hwid = getDeviceHwid();
+  const errEl = $('lic-activate-err');
+  const okEl = $('lic-activate-ok');
+  if (errEl) errEl.textContent = '';
+  if (okEl) okEl.classList.add('hidden');
+  if (!key) {
+    if (errEl) errEl.textContent = 'Vui lòng nhập khóa License.';
+    return;
+  }
+
+  // Hỗ trợ kiểm thử nhanh định dạng [PLAN]-[2CHU3SO]-[DDMM] ở chế độ Demo local
+  if (isDemoMode()) {
+    const m = key.match(/^(FREE|PLUS|PRO|ULTRA)-[A-Z0-9]{5}-[0-9]{4}$/);
+    if (!m) {
+      if (errEl) errEl.textContent = 'Sai định dạng! VD hợp lệ: PLUS-AB123-2412, PRO-KQ482-2412, ULTRA-MN307-2412';
+      return;
+    }
+    const p = m[1];
+    const exp = new Date(Date.now() + 30 * 86400000).toISOString();
+    const demoLic = { licenseKey: key, hwid, plan: p, quotaUsed: 0, quotaLimit: PLAN_LIMITS[p].daily, extraQuota: 0, expiresAt: exp, daysLeft: 30, status: 'active' };
+    safeLS.set(LIC_KEY_LS, key);
+    safeLS.set(LIC_CACHE_LS, JSON.stringify(demoLic));
+    currentUser = licenseToUser(demoLic);
+    syncAuthUI();
+    updateLicenseSidebarUI();
+    if (okEl) { okEl.textContent = `✓ [Xem thử] Kích hoạt thành công gói ${p}!`; okEl.classList.remove('hidden'); }
+    showToast(`Đã kích hoạt gói ${p}!`, 'success');
+    setTimeout(() => { closeAuthModal(); showWorkspace(); }, 650);
+    return;
+  }
+
+  const btn = $('lic-activate-btn');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await callAuthApi('activate_license', { licenseKey: key, hwid });
+    if (r && r.ok && r.license) {
+      safeLS.set(LIC_KEY_LS, r.license.licenseKey);
+      safeLS.set(LIC_CACHE_LS, JSON.stringify(r.license));
+      currentUser = licenseToUser(r.license);
+      syncAuthUI();
+      updateLicenseSidebarUI();
+      if (okEl) { okEl.textContent = `✓ ${r.message || ('Đã kích hoạt gói ' + currentUser.plan + '!')}`; okEl.classList.remove('hidden'); }
+      showToast(r.message || ('Kích hoạt thành công gói ' + currentUser.plan + '!'), 'success');
+      setTimeout(() => { closeAuthModal(); showWorkspace(); }, 700);
+    } else {
+      if (errEl) errEl.textContent = (r && r.error) || 'Khóa License không hợp lệ hoặc sai HWID.';
+    }
+  } catch (err) {
+    if (errEl) errEl.textContent = 'Lỗi kết nối máy chủ: ' + (err.message || err);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// Zalo Order Message Builder
+function buildZaloOrderMsg(kind) {
+  const hwid = getDeviceHwid();
+  if (kind === 'bq') {
+    const cnt = Math.max(1, Number($('bq-count-input')?.value) || 5);
+    const total = cnt * (PAYMENT_CONFIG.extraQuotaPrice || 5000);
+    return `Xin chào Admin, tôi muốn mua thêm +${cnt} lượt lẻ (AI Duyệt Giáo Án)\n• Mã HWID: ${hwid}\n• Tạm tính: ${total.toLocaleString('vi-VN')}đ\nNhờ Admin cộng lượt giúp mình nhé!`;
+  }
+  const pKey = selectedUpgradePlan || 'PLUS';
+  const p = PLAN_LIMITS[pKey] || PLAN_LIMITS.PLUS;
+  return `Xin chào Admin, tôi muốn mua khóa License AI Duyệt Giáo Án\n• Gói chọn: ${p.name} (${p.price.toLocaleString('vi-VN')}đ / 30 ngày)\n• Quyền lợi: ${p.filesDesc}\n• Mã HWID: ${hwid}\nNhờ Admin cấp khóa kích hoạt giúp mình nhé!`;
+}
+
+function refreshZaloMsgPreviews() {
+  if ($('upg-hwid-val')) $('upg-hwid-val').textContent = getDeviceHwid();
+  if ($('bq-hwid-val')) $('bq-hwid-val').textContent = getDeviceHwid();
+  if ($('upg-zalo-msg')) $('upg-zalo-msg').textContent = buildZaloOrderMsg('upg');
+  if ($('bq-zalo-msg')) $('bq-zalo-msg').textContent = buildZaloOrderMsg('bq');
+}
+
+function copyZaloOrderMsg(kind) {
+  copyText(buildZaloOrderMsg(kind), 'Đã sao chép nội dung nhắn Zalo (có kèm HWID)!');
+}
+
+function openZaloWithMsg(kind) {
+  const msg = buildZaloOrderMsg(kind);
+  copyText(msg, 'Đã sao chép tin nhắn! Hãy dán gửi Admin trên Zalo nhé.');
+  const url = PAYMENT_CONFIG.zaloUrl || 'https://zalo.me/0123456789';
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+// Override selectUpgradePlan & openUpgradeModal to support 4 tiers cleanly
+const _origSyncAuthUI = typeof syncAuthUI === 'function' ? syncAuthUI : null;
+if (_origSyncAuthUI) {
+  syncAuthUI = function() {
+    _origSyncAuthUI();
+    updateLicenseSidebarUI();
+  };
+}
+const _origSelectUpgrade = typeof selectUpgradePlan === 'function' ? selectUpgradePlan : null;
+selectUpgradePlan = function(plan) {
+  const pKey = ['PLUS', 'PRO', 'ULTRA'].includes(String(plan).toUpperCase()) ? String(plan).toUpperCase() : 'PLUS';
+  selectedUpgradePlan = pKey;
+  ['PLUS', 'PRO', 'ULTRA'].forEach(k => {
+    const el = $('upg-sel-' + k);
+    if (el) el.style.outline = k === pKey ? '2px solid var(--pri)' : 'none';
+  });
+  const p = PLAN_LIMITS[pKey];
+  if ($('upg-plan-label')) $('upg-plan-label').textContent = `${p.name} · ${p.daily} lượt/${p.cycleLabel} · ${p.filesDesc}`;
+  if ($('upg-amount-label')) $('upg-amount-label').textContent = p.price.toLocaleString('vi-VN') + 'đ';
+  if ($('upg-list-price-label')) $('upg-list-price-label').textContent = p.listPrice.toLocaleString('vi-VN') + 'đ';
+  if ($('upg-discount-label')) $('upg-discount-label').textContent = '-' + p.discount + '%';
+  refreshZaloMsgPreviews();
+};
+
+openUpgradeModal = function(plan = 'PLUS') {
+  const m = $('upgrade-modal');
+  if (!m) return;
+  m.classList.remove('hidden');
+  selectUpgradePlan(plan);
+  refreshIcons();
+};
+
+openBuyQuotaModal = function() {
+  const m = $('buy-quota-modal');
+  if (!m) return;
+  m.classList.remove('hidden');
+  setBuyQuotaCount($('bq-count-input')?.value || 5);
+  refreshIcons();
+};
+
+setBuyQuotaCount = function(v) {
+  const n = Math.max(1, Math.min(50, Math.floor(Number(v) || 1)));
+  if ($('bq-count-input')) $('bq-count-input').value = n;
+  const price = n * (PAYMENT_CONFIG.extraQuotaPrice || 5000);
+  if ($('bq-summary-label')) $('bq-summary-label').textContent = `Mua thêm +${n} lượt lẻ (không mất khi reset)`;
+  if ($('bq-amount-label')) $('bq-amount-label').textContent = price.toLocaleString('vi-VN') + 'đ';
+  refreshZaloMsgPreviews();
+};
+
+// Override entry points: no login wall!
+enterWorkspaceOrAuth = function() {
+  if (!currentUser) {
+    currentUser = licenseToUser({ plan: 'FREE', quotaUsed: 0, quotaLimit: 1, extraQuota: 0, hwid: getDeviceHwid() });
+  }
+  syncAuthUI();
+  updateLicenseSidebarUI();
+  showWorkspace();
+  syncLicenseFromServer(true);
+};
+
+onLandingAuthClick = function() {
+  openLicenseModal();
+};
+
+// Override setDemoPlan to support ULTRA as well
+setDemoPlan = function(plan) {
+  const p = PLAN_LIMITS[String(plan).toUpperCase()] ? String(plan).toUpperCase() : 'FREE';
+  const exp = p === 'FREE' ? '' : new Date(Date.now() + 30 * 86400000).toISOString();
+  const lic = {
+    licenseKey: p === 'FREE' ? '' : `${p}-DM123-${String(new Date().getDate()).padStart(2,'0')}${String(new Date().getMonth()+1).padStart(2,'0')}`,
+    hwid: getDeviceHwid(),
+    plan: p,
+    quotaUsed: 0,
+    quotaLimit: PLAN_LIMITS[p].daily,
+    extraQuota: 0,
+    expiresAt: exp,
+    daysLeft: p === 'FREE' ? null : 30,
+    status: 'active'
+  };
+  safeLS.set(LIC_CACHE_LS, JSON.stringify(lic));
+  if (lic.licenseKey) safeLS.set(LIC_KEY_LS, lic.licenseKey); else safeLS.del(LIC_KEY_LS);
+  currentUser = licenseToUser(lic);
+  syncAuthUI();
+  updateLicenseSidebarUI();
+  showToast(`Đã chuyển sang gói xem thử: ${p}`, 'info');
+};
+
+// Hook into restoreAuthSession & boot
+window.addEventListener('DOMContentLoaded', () => {
+  const frm = $('license-activate-form');
+  if (frm) frm.addEventListener('submit', activateLicenseSubmit);
+
+  // Override File 1 download button guard (FREE cannot export File 1)
+  document.addEventListener('click', ev => {
+    const btn = ev.target.closest('[data-docx]');
+    if (btn && !canUseReport()) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      showToast('Gói Free chỉ hiển thị nhận xét trên web. Nâng cấp Plus / Pro / Ultra để tải File 1!', 'warn');
+      openUpgradeModal('PLUS');
+    }
+  }, true);
+
+  // Khởi tạo trạng thái Free/License ngay khi mở trang
+  try {
+    const cached = JSON.parse(safeLS.get(LIC_CACHE_LS) || 'null');
+    currentUser = cached ? licenseToUser(cached) : licenseToUser({ plan: 'FREE', quotaUsed: 0, quotaLimit: 1, extraQuota: 0, hwid: getDeviceHwid() });
+  } catch (e) {
+    currentUser = licenseToUser({ plan: 'FREE', quotaUsed: 0, quotaLimit: 1, extraQuota: 0, hwid: getDeviceHwid() });
+  }
+  syncAuthUI();
+  updateLicenseSidebarUI();
+  syncLicenseFromServer(true);
+
+  // Tự động đồng bộ lượt lẻ mỗi 30 giây khi người dùng đang mở tab
+  if (_licPollTimer) clearInterval(_licPollTimer);
+  _licPollTimer = setInterval(() => {
+    if (!document.hidden && !isDemoMode()) syncLicenseFromServer(true);
+  }, 30000);
+});
+</script>
+
 </body>
 </html>
